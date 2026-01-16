@@ -6,14 +6,17 @@ description: Develop, test, verify, and git commit a user story (with or without
 # Develop User Story Skill (Best Practice + TDD Routing)
 
 ## Trigger Format
+
 develop <STORY_ID> from <path/to/userstories.md>
 
 Example:
+
 - develop US-12 from docs/user_stories.md
 
 ---
 
 ## Inputs / Assumptions
+
 - The markdown file contains user stories with IDs like `US-12`.
 - A user story may contain sub-tasks like `TASK-12.1`, `TASK-12.2`, etc.
 - Each TASK may optionally include:
@@ -24,40 +27,38 @@ Example:
 ---
 
 ## Outputs
+
 1) Implemented code + tests (as appropriate)
 2) Updated story markdown checkboxes (TASK and US marked [x] when done)
-3) Git commits following rules:
-   - Normal tasks: 1 commit per TASK
-   - TDD tasks: 1 commit per GREEN iteration (mandatory), plus optional REFACTOR commits
-   - Final story completion commit
-4) Completion report:
-   - TASK table (TDD decision, risk, commits)
-   - Acceptance criteria mapping to evidence (tests/commands/logs)
+3) Git commits per Section 5
+4) Brief completion report (Section 6)
 
 ---
 
-## 0) Preflight (Required)
-### 0.1 Clean working state
-- Ensure working tree is clean (or commit/stash changes).
-- Ensure on a feature branch (recommended):
-  - `us/<STORY_ID>-short-title`
+## 0) Quick Preflight (Required)
+
+### 0.1 Working state
+
+- Ensure working tree is clean (or note existing changes).
 
 ### 0.2 Identify test commands (fast feedback)
-- Determine:
+
+- Identify:
   - Fast unit test command (subset/pattern)
   - Full test command (if reasonably fast)
   - Lint/format command (if standard in repo)
 
-### 0.3 Baseline verification
+### 0.3 Baseline verification (if quick)
+
 - Run baseline fast tests once to confirm the repo starts green.
-- Record any constraints:
+- Note constraints:
   - Architecture boundaries
   - Existing style/testing conventions
   - Performance/security constraints
   - Dependencies / external services
 
 ### Output: Preflight Note (short)
-- Branch name
+
 - Test commands detected
 - Relevant modules/files to touch
 - Constraints discovered
@@ -65,7 +66,9 @@ Example:
 ---
 
 ## 1) Parse Story from Markdown
+
 ### 1.1 Locate and extract story
+
 - Find the story by `<STORY_ID>`:
   - Title
   - Description
@@ -74,14 +77,18 @@ Example:
   - Sub-tasks (TASK-XX.X) and their details
 
 ### 1.2 Normalize TASK fields
+
 For each TASK:
+
 - `TDD` default: `auto`
 - `风险` default: `medium`
 
 ---
 
 ## 2) Define Story-Level Test Strategy (Required)
+
 Keep it explicit but short:
+
 - Primary test layer:
   - unit / component / integration / e2e
 - Which acceptance criteria require:
@@ -93,49 +100,55 @@ Keep it explicit but short:
 ## 3) Execute Implementation
 
 ### Case A: No sub-tasks
+
 - Treat the story as a single synthetic task: `TASK-<STORY_ID>`
 - Run TDD Decision:
   - If TDD chosen: call `tdd-task`
   - Else: use Normal Task Flow (Section 3.2)
-- After done:
-  - Run story-level acceptance verification
-  - Mark US [x]
-  - Final story commit
+- Proceed to Sections 4-7 to complete acceptance verification, commits, reporting, and markdown updates.
 
 ### Case B: Has sub-tasks
+
 For each TASK in order:
 
 #### 3.1 TDD Decision (Explicit Override + Gate)
+
 Run the decision in this order:
 
 **Step 0: Explicit override**
-- If `TDD: yes` → MUST use TDD (call `tdd-task`)
-- If `TDD: no` → MUST NOT use TDD (Normal Task Flow)
-- Else (`TDD: auto`) → proceed to Step 1
+
+- If `TDD: yes` -> MUST use TDD (call `tdd-task`)
+- If `TDD: no` -> MUST NOT use TDD (Normal Task Flow)
+- Else (`TDD: auto`) -> proceed to Step 1
 
 **Step 1: Auto Gate (TDD Gate)**
 Select TDD if ANY high-value trigger is true, with risk weighting:
 
 High-value triggers (any one tends to be enough):
+
 - Non-trivial branching / many edge cases
 - High bug cost (money/security/irreversible state/trading/billing/auth)
 - Concurrency/time ordering/retry/idempotency complexity
 - Complex state transitions / invariants (FSM, ledger consistency)
 - Hard-to-debug behavior but isolatable behind seams/mocks
-- Requirements ambiguous → need executable spec
+- Requirements ambiguous -> need executable spec
 
 Risk weighting:
-- `风险: high` → bias toward TDD (treat as +1 trigger)
-- `风险: low`  → require at least 2 triggers to choose TDD
-- `风险: medium` → no adjustment
+
+- `风险: high` -> bias toward TDD (treat as +1 trigger)
+- `风险: low`  -> require at least 2 triggers to choose TDD
+- `风险: medium` -> no adjustment
 
 Record the decision:
+
 - `TDD = yes/no` and a one-line reason.
 
 #### 3.2 Normal Task Flow (when TDD is not used)
+
 For this TASK:
+
 1) Implement minimal code for the TASK
-2) Add/adjust tests “as appropriate” (unit/component preferred)
+2) Add/adjust tests "as appropriate" (unit/component preferred)
 3) Run fastest relevant tests (subset)
 4) If relevant, run full unit suite / repo standard checks
 5) Update docs/config if needed
@@ -144,6 +157,7 @@ For this TASK:
    - `完成 TASK-XX.X: <desc>`
 
 #### 3.3 TDD Task Flow (when TDD is used)
+
 - Call `tdd-task` skill with:
   - story path
   - story id
@@ -153,63 +167,73 @@ For this TASK:
   - optional refactor commits are allowed but must remain green
 - After tdd-task completes:
   - Mark TASK checkbox [x] in markdown
-  - (Optional) If you need a non-TDD “task wrap-up” commit (e.g., docs only), do it only if it adds value and tests remain green.
+  - (Optional) If you need a non-TDD "task wrap-up" commit (e.g., docs only), do it only if it adds value and tests remain green.
   - Otherwise, do not add a redundant extra commit.
 
 ---
 
 ## 4) Story-Level Acceptance Verification (Required)
+
 After all TASKs are complete:
+
 1) Verify acceptance criteria (Given/When/Then)
 2) Run appropriate test commands:
    - At minimum: fast unit/component
    - If required by AC: integration/e2e
 3) Prepare evidence mapping:
-   - Each AC → which test(s)/command(s) proves it
+   - Each AC -> which test(s)/command(s) proves it
 
 ---
 
 ## 5) Git Commit Rules (Hard Rules)
+
 ### Normal Flow
+
 - Exactly 1 commit per TASK:
   - `完成 TASK-XX.X: <desc>`
 
 ### TDD Flow
+
 - Each GREEN iteration: 1 commit (mandatory):
   - `TDD GREEN TASK-XX.X: <behavior short phrase>`
 - Optional refactor commit(s):
   - `TDD REFACTOR TASK-XX.X: <refactor summary>`
 
 ### Story completion
+
 - One final story commit (mandatory):
   - `完成 US-XX: <title>`
   - Includes checkbox updates and final acceptance evidence updates
 
 ---
 
-## 6) Completion Report (Required)
+## 6) Completion Report (Required, brief)
+
 Include:
+
 1) TASK Summary Table
    - TASK id
    - TDD field (auto/yes/no)
    - 风险 (high/medium/low)
    - Decision (TDD yes/no + reason)
    - Commit(s) (hash + message)
-2) Acceptance criteria mapping
-   - AC item → Evidence (test name + command + outcome)
+2) Acceptance criteria mapping (only what is needed to prove AC)
+   - AC item -> Evidence (test name + command + outcome)
 3) Files changed (high-level list)
 4) Tests run (commands)
 
 ---
 
 ## 7) Update Story Markdown
-- Mark each TASK: `[ ]` → `[x]`
-- Mark the US: `[ ]` → `[x]`
+
+- Mark each TASK: `[ ]` -> `[x]`
+- Mark the US: `[ ]` -> `[x]`
 - Ensure formatting and indentation remain consistent with the file.
 
 ---
 
 ## 8) Done
+
 - Working tree clean
 - All tests green
 - Story and tasks are checked [x]
