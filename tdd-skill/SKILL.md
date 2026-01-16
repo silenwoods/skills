@@ -1,104 +1,152 @@
 ---
 name: tdd-task
-description: Apply TDD (Red-Green-Refactor) to implement a single sub-task (TASK-XX.X). After each GREEN iteration, create a git commit. Use when TDD Gate says TDD is needed.
+description: Apply TDD (Red-Green-Refactor) to implement a single complex/high-risk sub-task (TASK-XX.X). After each GREEN iteration, create a git commit. Respects explicit fields TDD:auto|yes|no and risk high|medium|low. Use when called by develop-user-story or when user says: "tdd TASK-XX.X from path/to/file.md".
 ---
 
-# TDD Task Skill (Red-Green-Refactor + Green-Commit)
+# TDD Task Skill (Red-Green-Refactor + GREEN-Commit)
 
 ## Trigger Format
-tdd TASK-XX.X from <path/to/userstories.md>
+tdd <TASK_ID> from <path/to/userstories.md>
 
-Or called internally by develop-user-story with:
-- story id, task id, DoD, acceptance criteria context
+Examples:
+- tdd TASK-12.3 from docs/user_stories.md
+
+(When called internally by develop-user-story, it passes story/task context.)
 
 ---
 
 ## Core Principles (Best Practice)
-- Keep feedback fast: prefer unit/component tests; avoid slow integration in the inner loop.
+- Fast feedback first: unit/component tests as the INNER LOOP.
 - One failing reason at a time: each RED should fail for the intended reason only.
 - Smallest change to go GREEN.
 - Refactor only under GREEN.
-- Tests specify behavior, not implementation details.
+- Tests should specify behavior, avoid brittle implementation coupling.
 
 ---
 
 ## Inputs
-From the user story markdown:
+From markdown:
+- Story ID and title (if present)
 - TASK id + description
-- TASK DoD
-- Related acceptance criteria context (Given/When/Then) if relevant
-- Any constraints (security/perf/concurrency/invariants)
+- TASK DoD (if present)
+- Relevant acceptance criteria context (Given/When/Then) if related
+- Optional fields:
+  - `TDD: auto|yes|no` (missing means `auto`)
+  - `风险: high|medium|low` (missing means `medium`)
 
 ---
 
-## 0. Setup
-1) Identify test framework and fastest test command subset (e.g., pytest -k, cargo test <module>, npm test -- <pattern>).
-2) Identify unit boundary + seams:
-   - What can be pure function?
-   - What needs interface/trait to mock?
-   - What invariants must hold?
-
-Define a short "TDD Plan":
-- Target behavior list (bullets)
-- Candidate edge cases (bullets)
-- What is OUT of scope for this TASK
+## Output
+- Production code + tests implementing the TASK
+- A sequence of git commits:
+  - Each GREEN iteration: mandatory commit
+  - Optional REFACTOR commits (only if meaningful)
+- A short evidence block for develop-user-story completion report:
+  - list of GREEN commits and what each proves
+  - tests added
+  - commands run
 
 ---
 
-## 1. TDD Iteration Loop (Repeat)
-Each iteration MUST follow:
+## 0) Entry Rules (Explicit Field)
+1) Read `TDD` field:
+   - If `TDD: no`:
+     - STOP TDD immediately.
+     - Output: "TDD prohibited by task field; use Normal Task Flow."
+     - Return control to develop-user-story.
+   - If `TDD: yes`: proceed (no further decision)
+   - If `TDD: auto`: proceed (develop-user-story already decided TDD, or if called directly run Gate once)
 
-### Step 1: RED (Write a failing test)
-- Write ONE new test case representing next smallest behavior.
-- Ensure it fails for the intended reason.
-- Run the smallest test command that proves RED.
+2) If called directly and `TDD: auto`:
+   - Run a single TDD Gate pass (same criteria as develop-user-story).
+   - If decision is NO:
+     - STOP and output: "Gate suggests Normal Flow; not running TDD."
+     - Return.
 
-### Step 2: GREEN (Make it pass)
-- Implement the minimal production code to pass.
-- Run tests (at least the focused subset; ideally full unit suite if fast).
-- When green, STOP adding features.
+Record:
+- `TDD field`, `风险`, and final `Decision`.
 
-✅ **After GREEN: Git Commit is mandatory**
+---
+
+## 1) Setup (Required)
+### 1.1 Identify fastest test loop
+- Determine the smallest test command subset for this TASK:
+  - e.g., `pytest -k <pattern>`, `cargo test <module>`, `npm test -- <pattern>`
+- Determine broader test command (if needed)
+
+### 1.2 Choose boundaries and seams (testability)
+- Decide where to put the logic:
+  - pure function? service class? module?
+- Identify seams for isolation:
+  - interfaces/traits/adapters to mock external IO
+- Identify invariants and critical edge cases (write them down)
+
+### 1.3 Write a tiny TDD Plan
+- Behaviors to implement (ordered smallest-first)
+- Edge cases to cover
+- Out-of-scope for this TASK
+
+---
+
+## 2) TDD Iteration Loop (Repeat)
+Repeat until TASK DoD is satisfied.
+
+### Iteration Template (Hard Order)
+#### Step A: RED
+1) Add ONE new test for the next smallest behavior.
+2) Ensure it fails for the intended reason.
+3) Run the focused test command to prove RED.
+
+#### Step B: GREEN
+1) Implement the minimal production code to pass.
+2) Run tests:
+   - At least the focused subset
+   - If fast, run the full unit suite
+3) Stop once it’s green (no extra features).
+
+✅ **After GREEN: Git commit is mandatory**
 Commit message format:
-TDD GREEN TASK-XX.X: <behavior short phrase>
+- `TDD GREEN TASK-XX.X: <behavior short phrase>`
 
-Commit content:
-- the new test(s)
-- the minimal production code to pass
+Commit must include:
+- the new/updated test(s)
+- the minimal production code that makes it pass
 
-### Step 3: REFACTOR (Optional but recommended)
-- Improve code structure, naming, duplication, dependency seams.
-- Keep behavior unchanged; tests stay green.
-- If refactor is non-trivial, run broader tests.
-
-Refactor commit rule:
-- If refactor is meaningful, do an extra commit:
-  TDD REFACTOR TASK-XX.X: <refactor summary>
-- If refactor is tiny, you may fold it into the next GREEN iteration (but keep changes disciplined).
+#### Step C: REFACTOR (Optional but Recommended)
+1) Improve structure/naming/duplication/seams.
+2) Keep tests green.
+3) If refactor is meaningful, do a separate commit:
+   - `TDD REFACTOR TASK-XX.X: <refactor summary>`
+4) If refactor is tiny and obviously safe, you may defer it to a later iteration, but do not mix big refactors into GREEN.
 
 ---
 
-## 2. Definition of Done for the TASK (Exit Conditions)
-Stop iterating when:
-- TASK DoD satisfied
-- Key edge cases covered (as listed in plan)
-- Tests are maintainable (no brittle assertions, no over-mocking)
-- Story-level acceptance criteria related to this TASK remain satisfiable
+## 3) Exit Conditions (Definition of Done for TASK)
+Stop iterating when all are true:
+- TASK DoD is satisfied
+- Key edge cases listed in TDD Plan are covered
+- Tests are maintainable:
+  - no brittle assertions
+  - no excessive over-mocking
+  - clear naming and intent
+- Inner loop remains fast (no slow integration tests blocking iteration)
 
 ---
 
-## 3. Evidence Output (for develop-user-story completion report)
-Provide:
-- List of GREEN commits for this TASK (hash + behavior)
+## 4) Evidence Output (for develop-user-story)
+Provide a compact summary:
+- Decision:
+  - `TDD field`, `风险`, `Decision` + reason
+- GREEN commits (hash + what behavior they prove)
 - Tests added (names)
-- Command(s) used
-- Notes on seams/invariants (if relevant)
+- Commands run (focused + broader)
+- Notes on invariants/seams (if relevant)
 
 ---
 
-## 4. Guardrails (Anti-pattern Prevention)
+## 5) Guardrails (Anti-pattern Prevention)
 Avoid:
-- Writing tests after code (unless doing characterization tests during refactor of legacy code)
-- Over-mocking internal implementation
-- One test covering too many behaviors
-- Making integration/E2E the inner loop (can be added as outer loop verification)
+- Writing tests after production code (except characterization tests for legacy)
+- Over-mocking internals / testing implementation details
+- One test covering many behaviors at once
+- Using integration/e2e as INNER LOOP (put them in OUTER LOOP verification)

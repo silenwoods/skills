@@ -1,124 +1,216 @@
 ---
 name: develop-user-story
-description: Develop, test, verify, and git commit a user story with or without sub-tasks from a markdown file. For complex sub-tasks, run TDD Gate and optionally call tdd-task skill. Use when user says "develop US-XX from path/to/file.md".
+description: Develop, test, verify, and git commit a user story (with or without sub-tasks) from a markdown file. For complex/high-risk tasks, decide whether to use TDD (explicit override + gate). If TDD is chosen, call tdd-task skill. Use when user says: "develop US-XX from path/to/file.md".
 ---
 
-# Develop User Story (Improved)
+# Develop User Story Skill (Best Practice + TDD Routing)
 
 ## Trigger Format
 develop <STORY_ID> from <path/to/userstories.md>
 
-## Workflow Overview
-1) Preflight → 2) Parse Story → 3) Plan test strategy → 4) Implement (per TASK: TDD Gate → TDD or Normal) → 5) Story-level acceptance verification → 6) Completion report → 7) Mark [x] → 8) Git commits
+Example:
+- develop US-12 from docs/user_stories.md
 
 ---
 
-## 0. Preflight (Best Practice)
-- Ensure working tree clean (or commit/stash).
-- Ensure on a feature branch (e.g., us/US-XX-short-title).
-- Identify project test command (auto-detect or read docs/Makefile/package.json).
-- Run baseline tests once to confirm green:
-  - (project default) + lint/format if standard in repo.
-- Capture constraints:
-  - Architecture boundaries, existing patterns, dependencies, performance/security constraints.
-
-Output a brief "Preflight Note":
-- detected test command
-- relevant modules/files
-- any constraints found
+## Inputs / Assumptions
+- The markdown file contains user stories with IDs like `US-12`.
+- A user story may contain sub-tasks like `TASK-12.1`, `TASK-12.2`, etc.
+- Each TASK may optionally include:
+  - `TDD: auto|yes|no` (missing means `auto`)
+  - `风险: high|medium|low` (missing means `medium`)
+- The repository has a standard way to run tests (Makefile, package.json scripts, cargo, pytest, etc.).
 
 ---
 
-## 1. Parse and Load Story
-- Read markdown file
-- Find story by ID (US-XX)
-- Extract: title, acceptance criteria (Given/When/Then), sub-tasks, DoD
+## Outputs
+1) Implemented code + tests (as appropriate)
+2) Updated story markdown checkboxes (TASK and US marked [x] when done)
+3) Git commits following rules:
+   - Normal tasks: 1 commit per TASK
+   - TDD tasks: 1 commit per GREEN iteration (mandatory), plus optional REFACTOR commits
+   - Final story completion commit
+4) Completion report:
+   - TASK table (TDD decision, risk, commits)
+   - Acceptance criteria mapping to evidence (tests/commands/logs)
 
 ---
 
-## 2. Define Test Strategy (Story-level)
-For this user story, declare:
-- Primary test layer (unit/component/integration/e2e)
-- What must be covered by tests vs can be verified manually
-- If any acceptance criteria require end-to-end validation
+## 0) Preflight (Required)
+### 0.1 Clean working state
+- Ensure working tree is clean (or commit/stash changes).
+- Ensure on a feature branch (recommended):
+  - `us/<STORY_ID>-short-title`
 
-Keep it short, but explicit.
+### 0.2 Identify test commands (fast feedback)
+- Determine:
+  - Fast unit test command (subset/pattern)
+  - Full test command (if reasonably fast)
+  - Lint/format command (if standard in repo)
+
+### 0.3 Baseline verification
+- Run baseline fast tests once to confirm the repo starts green.
+- Record any constraints:
+  - Architecture boundaries
+  - Existing style/testing conventions
+  - Performance/security constraints
+  - Dependencies / external services
+
+### Output: Preflight Note (short)
+- Branch name
+- Test commands detected
+- Relevant modules/files to touch
+- Constraints discovered
 
 ---
 
-## 3. Execute Implementation
+## 1) Parse Story from Markdown
+### 1.1 Locate and extract story
+- Find the story by `<STORY_ID>`:
+  - Title
+  - Description
+  - Acceptance Criteria (prefer Given/When/Then)
+  - DoD (if present)
+  - Sub-tasks (TASK-XX.X) and their details
 
-### Case A: NO sub-tasks
-- Run TDD Gate on the story itself
-  - If TDD needed: call `tdd-task` with a synthetic TASK (TASK-US-XX)
-  - Else: implement normally → tests → mark [x] → commit
-
-### Case B: HAS sub-tasks
+### 1.2 Normalize TASK fields
 For each TASK:
-1) Run TDD Gate
-2) If TDD required → call `tdd-task` skill for that TASK
-3) Else → Normal Task Flow:
-   - Implement → run tests (fastest relevant) → update docs/config if needed → mark TASK [x] → git commit
-
-After all TASK done:
-- Run story-level acceptance verification against Given/When/Then
-- Add evidence mapping (which test(s)/command proves each AC)
-- Mark US [x]
-- Final story commit
+- `TDD` default: `auto`
+- `风险` default: `medium`
 
 ---
 
-## 4. TDD Gate (Decision: Does this TASK need TDD?)
-Use the following checklist. If ANY of these are true, choose TDD:
-
-### High value for TDD
-- Algorithm/logic branching is non-trivial (many edge cases)
-- Bug cost is high (money, security, irreversible state, trading execution, billing, auth)
-- Concurrency/time ordering issues (async, retries, idempotency)
-- Complex state transitions / invariants (FSM, ledger-like consistency)
-- Hard-to-debug integration behavior but can be isolated behind seams/mocks
-- Requirements ambiguous → need executable spec to converge
-
-### Low value for TDD (prefer Normal Flow)
-- Pure wiring/glue code with minimal logic
-- Mostly UI/layout copy changes
-- One-off scripts where correctness is easily observable + low risk
-- Existing stable abstraction already covered by tests, only small call-site change
-
-Record the Gate result in the completion report:
-- TASK-XX.X: TDD (yes/no) + reason (1 line)
+## 2) Define Story-Level Test Strategy (Required)
+Keep it explicit but short:
+- Primary test layer:
+  - unit / component / integration / e2e
+- Which acceptance criteria require:
+  - tests (preferred) vs manual verification (only if justified)
+- Any slow tests should be OUTER LOOP only (not inner dev loop)
 
 ---
 
-## 5. Git Commit Rules
+## 3) Execute Implementation
+
+### Case A: No sub-tasks
+- Treat the story as a single synthetic task: `TASK-<STORY_ID>`
+- Run TDD Decision:
+  - If TDD chosen: call `tdd-task`
+  - Else: use Normal Task Flow (Section 3.2)
+- After done:
+  - Run story-level acceptance verification
+  - Mark US [x]
+  - Final story commit
+
+### Case B: Has sub-tasks
+For each TASK in order:
+
+#### 3.1 TDD Decision (Explicit Override + Gate)
+Run the decision in this order:
+
+**Step 0: Explicit override**
+- If `TDD: yes` → MUST use TDD (call `tdd-task`)
+- If `TDD: no` → MUST NOT use TDD (Normal Task Flow)
+- Else (`TDD: auto`) → proceed to Step 1
+
+**Step 1: Auto Gate (TDD Gate)**
+Select TDD if ANY high-value trigger is true, with risk weighting:
+
+High-value triggers (any one tends to be enough):
+- Non-trivial branching / many edge cases
+- High bug cost (money/security/irreversible state/trading/billing/auth)
+- Concurrency/time ordering/retry/idempotency complexity
+- Complex state transitions / invariants (FSM, ledger consistency)
+- Hard-to-debug behavior but isolatable behind seams/mocks
+- Requirements ambiguous → need executable spec
+
+Risk weighting:
+- `风险: high` → bias toward TDD (treat as +1 trigger)
+- `风险: low`  → require at least 2 triggers to choose TDD
+- `风险: medium` → no adjustment
+
+Record the decision:
+- `TDD = yes/no` and a one-line reason.
+
+#### 3.2 Normal Task Flow (when TDD is not used)
+For this TASK:
+1) Implement minimal code for the TASK
+2) Add/adjust tests “as appropriate” (unit/component preferred)
+3) Run fastest relevant tests (subset)
+4) If relevant, run full unit suite / repo standard checks
+5) Update docs/config if needed
+6) Mark TASK checkbox [x] in markdown
+7) Git commit (mandatory):
+   - `完成 TASK-XX.X: <desc>`
+
+#### 3.3 TDD Task Flow (when TDD is used)
+- Call `tdd-task` skill with:
+  - story path
+  - story id
+  - task id
+- Ensure that during TDD:
+  - each GREEN iteration produces a git commit (mandatory)
+  - optional refactor commits are allowed but must remain green
+- After tdd-task completes:
+  - Mark TASK checkbox [x] in markdown
+  - (Optional) If you need a non-TDD “task wrap-up” commit (e.g., docs only), do it only if it adds value and tests remain green.
+  - Otherwise, do not add a redundant extra commit.
+
+---
+
+## 4) Story-Level Acceptance Verification (Required)
+After all TASKs are complete:
+1) Verify acceptance criteria (Given/When/Then)
+2) Run appropriate test commands:
+   - At minimum: fast unit/component
+   - If required by AC: integration/e2e
+3) Prepare evidence mapping:
+   - Each AC → which test(s)/command(s) proves it
+
+---
+
+## 5) Git Commit Rules (Hard Rules)
 ### Normal Flow
-- One commit per TASK:
-  完成 TASK-XX.X: <desc>
+- Exactly 1 commit per TASK:
+  - `完成 TASK-XX.X: <desc>`
 
 ### TDD Flow
-- Follow `tdd-task` rules: each GREEN iteration => one commit
-- After TASK done, optionally add a "TASK completion" commit ONLY if it adds value (docs/refactor) and tests remain green.
+- Each GREEN iteration: 1 commit (mandatory):
+  - `TDD GREEN TASK-XX.X: <behavior short phrase>`
+- Optional refactor commit(s):
+  - `TDD REFACTOR TASK-XX.X: <refactor summary>`
 
-### Story completion commit
-完成 US-XX: <title>
-- 验收标准达成: ...
-- 完成的子任务: ...
-- 测试覆盖: ...
+### Story completion
+- One final story commit (mandatory):
+  - `完成 US-XX: <title>`
+  - Includes checkbox updates and final acceptance evidence updates
 
 ---
 
-## 6. Completion Report (Improved)
+## 6) Completion Report (Required)
 Include:
-- Task table: status, commit(s), TDD yes/no
-- Acceptance criteria mapping:
-  - Given/When/Then → Evidence (test name / command / output snippet)
-- Files changed
-- Tests run (commands)
+1) TASK Summary Table
+   - TASK id
+   - TDD field (auto/yes/no)
+   - 风险 (high/medium/low)
+   - Decision (TDD yes/no + reason)
+   - Commit(s) (hash + message)
+2) Acceptance criteria mapping
+   - AC item → Evidence (test name + command + outcome)
+3) Files changed (high-level list)
+4) Tests run (commands)
 
 ---
 
-## 7. Mark Completion
-Update the markdown checkboxes:
-- TASK [ ] → [x]
-- US [ ] → [x]
-Commit checkbox changes with the final story commit (or with each TASK, consistent with repo convention).
+## 7) Update Story Markdown
+- Mark each TASK: `[ ]` → `[x]`
+- Mark the US: `[ ]` → `[x]`
+- Ensure formatting and indentation remain consistent with the file.
+
+---
+
+## 8) Done
+- Working tree clean
+- All tests green
+- Story and tasks are checked [x]
+- Completion report produced
