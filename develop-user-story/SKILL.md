@@ -31,7 +31,7 @@ Example:
 1) Implemented code + tests (as appropriate)
 2) Updated story markdown checkboxes (TASK and US marked [x] when done)
 3) Git commits per Section 5
-4) Brief completion report (Section 6)
+4) Brief completion report markdown file(Section 6)
 
 ---
 
@@ -207,7 +207,7 @@ After all TASKs are complete:
 
 ---
 
-## 6) Completion Report (Required, brief)
+## 6) Completion Report Markdown File US-XX-completion-report.md (Required, brief)
 
 Include:
 

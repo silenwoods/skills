@@ -22,6 +22,7 @@ Examples:
 - Fast feedback first: unit/component tests as the INNER LOOP.
 - One failing reason at a time: each RED should fail for the intended reason only.
 - Smallest change to go GREEN.
+- git commit after GREEN.
 - Refactor only under GREEN.
 - Tests should specify behavior, avoid brittle implementation coupling.
 
