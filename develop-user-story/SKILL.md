@@ -1,6 +1,6 @@
 ---
 name: develop-user-story
-description: Develop, test, verify, and git commit a user story (with or without sub-tasks) from a markdown file. For complex/high-risk tasks, decide whether to use TDD (explicit override + gate). If TDD is chosen, call tdd-task skill. Use when user says: "develop US-XX from path/to/file.md".
+description: 'Develop, test, verify, and git commit a user story (with or without sub-tasks) from a markdown file. For complex/high-risk tasks, decide whether to use TDD (explicit override + gate). If TDD is chosen, call tdd-task skill. Use when user says: "develop US-XX from path/to/file.md".'
 ---
 
 # Develop User Story Skill (Best Practice + TDD Routing)
