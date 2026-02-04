@@ -1,6 +1,6 @@
 ---
 name: tdd-task
-description: Apply TDD (Red-Green-Refactor) to implement a single complex/high-risk sub-task (TASK-XX.X). After each GREEN iteration, create a git commit. Respects explicit fields `TDD:auto|yes|no` and `风险:high|medium|low`. Use when called by develop-user-story or when user says: "tdd TASK-XX.X from path/to/file.md".
+description: 'Apply TDD (Red-Green-Refactor) to implement a single complex/high-risk sub-task (TASK-XX.X). After each GREEN iteration, create a git commit. Respects explicit fields `TDD:auto|yes|no` and `风险:high|medium|low`. Use when called by develop-user-story or when user says: "tdd TASK-XX.X from path/to/file.md".'
 ---
 
 # TDD Task Skill (Red-Green-Refactor + GREEN-Commit)

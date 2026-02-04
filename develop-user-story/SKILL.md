@@ -1,6 +1,6 @@
 ---
 name: develop-user-story
-description: Develop, test, verify, and git commit a user story (with or without sub-tasks) from a markdown file. For complex/high-risk tasks, decide whether to use TDD (explicit override + gate). If TDD is chosen, call tdd-task skill. Use when user says: "develop US-XX from path/to/file.md".
+description: 'Develop, test, verify, and git commit a user story (with or without sub-tasks) from a markdown file. For complex/high-risk tasks, decide whether to use TDD (explicit override + gate). If TDD is chosen, call tdd-task skill. Use when user says: "develop US-XX from path/to/file.md".'
 ---
 
 # Develop User Story Skill (Best Practice + TDD Routing)
@@ -149,12 +149,13 @@ For this TASK:
 
 1) Implement minimal code for the TASK
 2) Add/adjust tests "as appropriate" (unit/component preferred)
-3) Run fastest relevant tests (subset)
-4) If relevant, run full unit suite / repo standard checks
-5) Update docs/config if needed
-6) Mark TASK checkbox [x] in markdown
-7) Git commit (mandatory):
-   - `完成 TASK-XX.X: <desc>`
+3) Run dual sub-agent reviews (Required, before any tests)
+4) Run fastest relevant tests (subset)
+5) If relevant, run full unit suite / repo standard checks
+6) Update docs/config if needed
+7) Mark TASK checkbox [x] in markdown
+8) Git commit (mandatory):
+   - `?? TASK-XX.X: <desc>`
 
 #### 3.3 TDD Task Flow (when TDD is used)
 
@@ -166,11 +167,28 @@ For this TASK:
   - each GREEN iteration produces a git commit (mandatory)
   - optional refactor commits are allowed but must remain green
 - After tdd-task completes:
+  - Run dual sub-agent reviews (Required, before any additional tests)
   - Mark TASK checkbox [x] in markdown
   - (Optional) If you need a non-TDD "task wrap-up" commit (e.g., docs only), do it only if it adds value and tests remain green.
   - Otherwise, do not add a redundant extra commit.
 
 ---
+
+## 3.4 Dual Sub-Agent Reviews (Required, before tests)
+
+After code changes are complete for a TASK and before running any tests:
+
+If TDD was used, run these reviews after `tdd-task` completes and before any additional verification tests.
+
+1) Create a new sub-agent for Review #1
+2) Provide the code diff + task context
+3) Collect findings (bugs, edge cases, missed requirements, test gaps)
+4) Apply fixes as needed
+5) Create a new sub-agent for Review #2 (fresh, independent)
+6) Provide the updated diff + task context
+7) Collect findings and apply fixes as needed
+
+Do not run tests until both reviews are complete.
 
 ## 4) Story-Level Acceptance Verification (Required)
 
