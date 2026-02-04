@@ -19,6 +19,8 @@ Examples:
 
 ## Core Principles (Best Practice)
 
+- Before any test run in the TDD loop, create a NEW sub-agent to review the changes made since the previous test run. Apply fixes if needed, then proceed to tests.
+
 - Fast feedback first: unit/component tests as the INNER LOOP.
 - One failing reason at a time: each RED should fail for the intended reason only.
 - Smallest change to go GREEN.
@@ -110,16 +112,19 @@ Repeat until TASK DoD is satisfied.
 #### Step A: RED
 
 1) Add ONE new test for the next smallest behavior.
-2) Ensure it fails for the intended reason.
-3) Run the focused test command to prove RED.
+2) Create a NEW sub-agent review of the new/changed test code.
+3) Apply fixes if needed.
+4) Run the focused test command to prove RED (it should fail for the intended reason only).
 
 #### Step B: GREEN
 
 1) Implement the minimal production code to pass.
-2) Run tests:
+2) Create a NEW sub-agent review of the production code changes.
+3) Apply fixes if needed.
+4) Run tests:
    - At least the focused subset
    - If fast, run the full unit suite
-3) Stop once it's green (no extra features).
+5) Stop once it's green (no extra features).
 
 After GREEN: git commit is mandatory.
 Commit message format:
@@ -134,10 +139,12 @@ Commit must include:
 #### Step C: REFACTOR (Optional but Recommended)
 
 1) Improve structure/naming/duplication/seams.
-2) Keep tests green.
-3) If refactor is meaningful, do a separate commit:
+2) Create a NEW sub-agent review of the refactor changes.
+3) Apply fixes if needed.
+4) Keep tests green.
+5) If refactor is meaningful, do a separate commit:
    - `TDD REFACTOR TASK-XX.X: <refactor summary>`
-4) If refactor is tiny and obviously safe, you may defer it to a later iteration, but do not mix big refactors into GREEN.
+6) If refactor is tiny and obviously safe, you may defer it to a later iteration, but do not mix big refactors into GREEN.
 
 ---
 
