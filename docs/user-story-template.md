@@ -1,6 +1,7 @@
 # User Story Template
 
 > 说明：
+>
 > - 本模板是“格式权威（source of truth）”，所有 user story 建议遵循此结构。
 > - `TDD` 与 `风险` 为可选字段：
 >   - 未填写 `TDD` 视为 `auto`
@@ -9,6 +10,7 @@
 ---
 
 ## Meta（可选）
+
 - Story Owner：@<name>
 - Stakeholders：@<name1> @<name2>
 - 创建日期：YYYY-MM-DD
@@ -46,24 +48,30 @@
 ---
 
 ### 验收标准（Given / When / Then）
+
 > 建议写 1~5 条，每条尽量“可验证、可测试”。
 
-- Given <前置条件/上下文>
-  When <触发动作/用户操作/系统事件>
-  Then <可观察结果> ✅
+- 验收标准描述
+  - Given <前置条件/上下文>
+  - When <触发动作/用户操作/系统事件>
+  - Then <可观察结果> ✅
 
-- Given ...
-  When ...
-  Then ... ✅
+- 验收标准描述
+  - Given <前置条件/上下文>
+  - When <触发动作/用户操作/系统事件>
+  - Then <可观察结果> ✅
 
-- Given ...
-  When ...
-  Then ... ✅
+- 验收标准描述
+  - Given <前置条件/上下文>
+  - When <触发动作/用户操作/系统事件>
+  - Then <可观察结果> ✅
 
 ---
 
 ### 子任务（Tasks）
+
 > 说明：
+>
 > - 每个 TASK 建议可独立交付并可测试。
 > - 每个 TASK 必须有 DoD。
 > - 新增字段（可选）：
@@ -76,6 +84,7 @@
 >     - low：偏向常规任务流
 
 #### [ ] TASK-XX.1 子任务描述（可交付、可验证）
+
 - 估算：<Xh>
 - TDD: auto
 - 风险: medium
@@ -94,6 +103,7 @@
 ---
 
 #### [ ] TASK-XX.2 子任务描述（复杂逻辑/高风险示例）
+
 - 估算：<Xh>
 - TDD: yes
 - 风险: high
@@ -118,6 +128,7 @@
 ---
 
 #### [ ] TASK-XX.3 子任务描述（明确不需要 TDD 的示例）
+
 - 估算：<Xh>
 - TDD: no
 - 风险: low
@@ -130,9 +141,11 @@
 ---
 
 ### Definition of Done（Story 级 DoD，可选但推荐）
+
 > story 完成时必须满足的统一标准（适合团队固化）
 
 - [ ] 所有 TASK 标记为 [x]
+- [ ] 所有 TASK 中的 DoD 标记为 [x]
 - [ ] 验收标准全部满足（给出证据：测试名/命令/日志）
 - [ ] 关键路径有测试覆盖（至少单测/组件测）
 - [ ] 无明显技术债（或已记录 tech-debt issue）
@@ -142,6 +155,7 @@
 ---
 
 ## Appendix: Acceptance Evidence（可选，推荐在完成时补齐）
+
 > 完成 US 时可在这里补充“验收标准 → 证据”的映射，便于评审。
 
 - AC1（Given/When/Then 简述）：

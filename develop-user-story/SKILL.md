@@ -29,7 +29,7 @@ Example:
 ## Outputs
 
 1) Implemented code + tests (as appropriate)
-2) Updated story markdown checkboxes (TASK and US marked [x] when done)
+2) Updated story markdown checkboxes (TASK DoD items, TASK, and US marked [x] when done)
 3) Git commits per Section 5
 4) Brief completion report markdown file(Section 6)
 
@@ -75,6 +75,7 @@ Example:
   - Acceptance Criteria (prefer Given/When/Then)
   - DoD (if present)
   - Sub-tasks (TASK-XX.X) and their details
+  - For each TASK: DoD checklist items (if present)
 
 ### 1.2 Normalize TASK fields
 
@@ -153,9 +154,12 @@ For this TASK:
 4) Run fastest relevant tests (subset)
 5) If relevant, run full unit suite / repo standard checks
 6) Update docs/config if needed
-7) Mark TASK checkbox [x] in markdown
-8) Git commit (mandatory):
-   - `?? TASK-XX.X: <desc>`
+7) Verify TASK DoD progress (Required)
+   - For each DoD checklist item under this TASK: confirm it is actually satisfied
+   - Mark each satisfied DoD checkbox: `[ ]` -> `[x]`
+8) Mark TASK checkbox [x] in markdown
+9) Git commit (mandatory):
+   - `完成 TASK-XX.X: <desc>`
 
 #### 3.3 TDD Task Flow (when TDD is used)
 
@@ -168,6 +172,9 @@ For this TASK:
   - optional refactor commits are allowed but must remain green
 - After tdd-task completes:
   - Run dual sub-agent reviews (Required, before any additional tests)
+  - Verify TASK DoD progress (Required)
+    - For each DoD checklist item under this TASK: confirm it is actually satisfied
+    - Mark each satisfied DoD checkbox: `[ ]` -> `[x]`
   - Mark TASK checkbox [x] in markdown
   - (Optional) If you need a non-TDD "task wrap-up" commit (e.g., docs only), do it only if it adds value and tests remain green.
   - Otherwise, do not add a redundant extra commit.
@@ -234,6 +241,7 @@ Include:
    - TDD field (auto/yes/no)
    - 风险 (high/medium/low)
    - Decision (TDD yes/no + reason)
+   - DoD status (all DoD items checked [x], or list remaining)
    - Commit(s) (hash + message)
 2) Acceptance criteria mapping (only what is needed to prove AC)
    - AC item -> Evidence (test name + command + outcome)
@@ -244,6 +252,7 @@ Include:
 
 ## 7) Update Story Markdown
 
+- Mark each TASK DoD checklist item: `[ ]` -> `[x]` (only when verified satisfied)
 - Mark each TASK: `[ ]` -> `[x]`
 - Mark the US: `[ ]` -> `[x]`
 - Ensure formatting and indentation remain consistent with the file.
@@ -254,5 +263,5 @@ Include:
 
 - Working tree clean
 - All tests green
-- Story and tasks are checked [x]
+- Story, tasks, and TASK DoD items are checked [x]
 - Completion report produced
