@@ -13,8 +13,7 @@ Assume the implementer has limited context. Every sprint file must be self-conta
 
 **Announce at start:** "I'm using the writing-agile-plan skill to create a sprint-based agile plan."
 
-**Required resource (primary):** `writing-agile-plan/resources/user-story-template.md`
-**Fallback resource (repo-level):** `docs/user-story-template.md`
+**Required resource (primary):** `resources/user-story-template.md`
 
 When writing user stories, always read the primary template first.
 
@@ -35,7 +34,7 @@ When writing user stories, always read the primary template first.
 
 2. Build backlog as user stories
 - Decompose requirements into small, testable user stories.
-- Every story MUST follow `writing-agile-plan/resources/user-story-template.md`.
+- Every story MUST follow `resources/user-story-template.md`.
 - Use unique IDs such as `US-01`, `US-02`.
 - Write acceptance criteria in Given/When/Then format.
 
@@ -61,7 +60,7 @@ When writing user stories, always read the primary template first.
 Each sprint file must include:
 - Sprint Goal
 - Sprint Window and Capacity Assumptions
-- Committed User Stories (full content using `writing-agile-plan/resources/user-story-template.md`)
+- Committed User Stories (full content using `resources/user-story-template.md`)
 - Story Dependency Notes
 - Test and Acceptance Plan
 - Risks and Mitigations
@@ -70,14 +69,14 @@ Each sprint file must include:
 ## Example Output
 
 Reference implementation:
-- `writing-agile-plan/examples/2026-02-06-checkout-notifications/sprint-01.md`
-- `writing-agile-plan/examples/2026-02-06-checkout-notifications/sprint-02.md`
-- `writing-agile-plan/examples/2026-02-06-checkout-notifications/README.md`
+- `examples/2026-02-06-checkout-notifications/sprint-01.md`
+- `examples/2026-02-06-checkout-notifications/sprint-02.md`
+- `examples/2026-02-06-checkout-notifications/README.md`
 
 ## Quality Checks Before Handoff
 
 - Every sprint has its own `.md` file.
-- Every user story follows `writing-agile-plan/resources/user-story-template.md` exactly.
+- Every user story follows `resources/user-story-template.md` exactly.
 - Story order is dependency-correct and sprint allocation is capacity-realistic.
 - Every sprint has clear, testable outcomes.
 
