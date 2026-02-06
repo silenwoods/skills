@@ -1,8 +1,8 @@
-# User Story Template
+# Epic User Story Template
 
 <!--
   说明：
-   - 本模板是“格式权威（source of truth）”，所有 user story 建议遵循此结构。
+  - 本模板是“格式权威（source of truth）”，所有 user story 建议遵循此结构。
   - `TDD` 与 `风险` 为可选字段：
     - 未填写 `TDD` 视为 `auto`
     - 未填写 `风险` 视为 `medium`
@@ -12,7 +12,7 @@
 
 ## Meta（可选）
 
-- Story Owner：@<name>
+- Owner：@<name>
 - Stakeholders：@<name1> @<name2>
 - 创建日期：YYYY-MM-DD
 - 目标版本 / Milestone：vX.Y / M<n>
@@ -46,7 +46,7 @@
   - 兼容：例如 向后兼容旧接口
   - 可观测性：例如 metrics/log/tracing 必须补齐
 
-<!-- 验收标准建议写 1~5 条验收标准，每条尽量“可验证、可测试”。 !-->
+<!-- 验收标准采用 BDD (Behavior-Driven Development) 模式编写，建议写 1~5 条验收标准，可根据实际情况调整数量。每条尽量“可验证、可测试”。 !-->
 
 - 验收标准（Given / When / Then）
   - Scenario: 验收标准说明一
