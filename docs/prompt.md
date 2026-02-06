@@ -9,3 +9,21 @@
 ## 3
 
 在develop user story skill中，和tdd-task skill 中，目前是不是没有说明对DoD需要标记？请加入对子任务的DoD行进验证并标记为完成的要求。
+
+## 4
+使用 writing-skill 这个skill，编写一个writing-agile-plan skill，保存在writing-agile-plan中。要求writing-agile-plan skill 包括但不限于下面几条内容，具体内容，请
+  按敏捷开发的实际最佳实践编写。
+  1、这个skill 参考reference/superpowers/skills/writing-plan中的开发计划的skill，借鉴他的优秀规划，前提设置。将这个写开发计划的skill，改写成我们需要的敏捷开发计划的skill。
+  2、writing-agile-plan skill中，需要明确，计划需要分成Sprint，开发任务拆解成user story，分配到sprint中去，顺序要符合逻辑。
+  3、writing-agile-plan skill中，需要明确user story的编写规范：sprint 中的 user story必须按照user-story-template.md模型编写。docs/user-story-template.md作为这个skill的资源文件。
+  4、writing-agile-plan skill中，需要明确，每个sprint一个单独md文件。writing-agile-plan skill完成后，保存到writing-agile-plan这个目录中。
+
+
+  最后，writing-agile-plan skill完成后，保存到writing-agile-plan这个目录中。
+
+## 5
+
+阅读 writing-plans/SKILL.md，看看还有什么值得借鉴的地方吗？比如下面这段，可以合理的吸收吗?
+Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+
+Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
