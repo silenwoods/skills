@@ -19,6 +19,12 @@ Examples:
 
 ## Core Principles (Best Practice)
 
+- Before any test run in the TDD loop, create a NEW sub-agent to review the changes made since the previous test run. Apply fixes if needed, then proceed to tests.
+
+- Treat TASK DoD as a checklist gate:
+  - Verify progress against DoD continuously (not only at the end).
+  - Mark DoD checkbox lines `[ ]` -> `[x]` only when the item is truly satisfied (or explicitly return a list for develop-user-story to mark in the final story commit).
+
 - Fast feedback first: unit/component tests as the INNER LOOP.
 - One failing reason at a time: each RED should fail for the intended reason only.
 - Smallest change to go GREEN.
@@ -97,6 +103,7 @@ Record:
 
 - Behaviors to implement (ordered smallest-first)
 - Edge cases to cover
+- Map each TASK DoD checklist item to how/when it will be satisfied (and how you will verify it)
 - Out-of-scope for this TASK
 
 ---
@@ -110,16 +117,21 @@ Repeat until TASK DoD is satisfied.
 #### Step A: RED
 
 1) Add ONE new test for the next smallest behavior.
-2) Ensure it fails for the intended reason.
-3) Run the focused test command to prove RED.
+2) Create a NEW sub-agent review of the new/changed test code.
+3) Apply fixes if needed.
+4) Run the focused test command to prove RED (it should fail for the intended reason only).
 
 #### Step B: GREEN
 
 1) Implement the minimal production code to pass.
-2) Run tests:
+2) Create a NEW sub-agent review of the production code changes.
+3) Apply fixes if needed.
+4) Verify TASK DoD progress
+   - If a DoD checklist item is now satisfied, mark it `[ ]` -> `[x]` (or record it to be marked by develop-user-story)
+5) Run tests:
    - At least the focused subset
    - If fast, run the full unit suite
-3) Stop once it's green (no extra features).
+6) Stop once it's green (no extra features).
 
 After GREEN: git commit is mandatory.
 Commit message format:
@@ -134,10 +146,14 @@ Commit must include:
 #### Step C: REFACTOR (Optional but Recommended)
 
 1) Improve structure/naming/duplication/seams.
-2) Keep tests green.
-3) If refactor is meaningful, do a separate commit:
+2) Create a NEW sub-agent review of the refactor changes.
+3) Apply fixes if needed.
+4) Verify TASK DoD progress
+   - If a DoD checklist item is now satisfied, mark it `[ ]` -> `[x]` (or record it to be marked by develop-user-story)
+5) Keep tests green.
+6) If refactor is meaningful, do a separate commit:
    - `TDD REFACTOR TASK-XX.X: <refactor summary>`
-4) If refactor is tiny and obviously safe, you may defer it to a later iteration, but do not mix big refactors into GREEN.
+7) If refactor is tiny and obviously safe, you may defer it to a later iteration, but do not mix big refactors into GREEN.
 
 ---
 
@@ -145,7 +161,7 @@ Commit must include:
 
 Stop iterating when all are true:
 
-- TASK DoD is satisfied
+- TASK DoD is satisfied and DoD checkbox lines are marked `[x]` (or the items-to-mark list is returned to develop-user-story)
 - Key edge cases listed in TDD Plan are covered
 - Tests are maintainable:
   - no brittle assertions
@@ -162,6 +178,7 @@ Provide a compact summary:
 - Decision:
   - `TDD field`, `风险`, `Decision` + reason
 - GREEN commits (hash + what behavior they prove)
+- DoD checklist status (checked vs remaining; and what to mark in the story markdown)
 - Tests added (names)
 - Commands run (focused + broader)
 - Notes on invariants/seams (if relevant)
