@@ -9,6 +9,8 @@ description: Use when receiving code review feedback, before implementing sugges
 
 Code review requires technical evaluation, not emotional performance.
 
+**Announce at start:** "I'm using the receiving-code-review skill to review the code received."
+
 **Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.
 
 ## The Response Pattern

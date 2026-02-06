@@ -5,6 +5,10 @@ description: 'Apply TDD (Red-Green-Refactor) to implement a single complex/high-
 
 # TDD Task Skill (Red-Green-Refactor + GREEN-Commit)
 
+## Overview
+
+**Announce at start:** "I'm using the tdd-task skill to develop a tdd task."
+
 ## Trigger Format
 
 tdd <TASK_ID> from <path/to/userstories.md>

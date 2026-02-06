@@ -11,6 +11,8 @@ Help turn ideas into fully formed designs and specs through natural collaborativ
 
 Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design in small sections (200-300 words, more if needed), checking after each section whether it looks right so far.
 
+**Announce at start:** "I'm using the Brainstorming Skill to design."
+
 ## The Process
 
 **Understanding the idea:**

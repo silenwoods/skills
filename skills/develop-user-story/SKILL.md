@@ -5,6 +5,10 @@ description: 'Develop, test, verify, and git commit a user story (with or withou
 
 # Develop User Story Skill (Best Practice + TDD Routing)
 
+## Overview
+
+**Announce at start:** "I'm using the develop-user-story skill to develop a user story."
+
 ## Trigger Format
 
 develop <STORY_ID> from <path/to/userstories.md>

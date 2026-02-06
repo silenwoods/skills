@@ -7,6 +7,10 @@ description: Use when completing tasks, implementing major features, or before m
 
 Dispatch superpowers:code-reviewer subagent to catch issues before they cascade.
 
+## Overview
+
+**Announce at start:** "I'm using the requesting-code-review skill to review the code requested."
+
 **Core principle:** Review early, review often.
 
 ## When to Request Review
