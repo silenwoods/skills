@@ -74,6 +74,7 @@ Do not use this skill for:
 ### ID normalization rules
 - Sprint TC ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>` (example: `TC-SP02-FUNC-001`).
 - Story TC ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>` (example: `TC-US25-NEG-003`).
+- In templates, `XX` is a placeholder. Replace it with real sprint/story numbers before handoff.
 - AC IDs should be stable and explicit (`AC-01`, `AC-02`, ...).
 - Risk IDs should be stable (`R-01`, `R-02`, ...).
 - Keep one TC ID format per file. Do not mix styles like `TC-US-25-*` and `TC-US25-*`.
@@ -162,6 +163,7 @@ If business priority intentionally overrides score mapping, record the rationale
 This skill output is done only when:
 - Required markdown file exists with the correct naming format.
 - File path is under a `testcases/` subdirectory.
+- No placeholder token such as `XX` remains in IDs or file metadata.
 - Traceability matrix is complete.
 - Critical path has `P0/P1` coverage.
 - Risk table includes impact, likelihood, score, and priority.

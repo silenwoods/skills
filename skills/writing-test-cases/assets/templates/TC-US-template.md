@@ -21,18 +21,20 @@
 | AC ID | Description |
 |---|---|
 | AC-01 | `<criterion>` |
+| AC-02 | `<criterion>` |
 
 ## 4. Risk Assessment
 
 | Risk ID | Description | Impact (1-3) | Likelihood (1-3) | Score | Priority | Mitigation via TC |
 |---|---|---|---|---|---|---|
-| R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-USXX-SEC-004` |
+| R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-USXX-NEG-002` |
 
 ## 5. Traceability Matrix
 
 | AC ID | Related TC IDs | Coverage Types | Highest Priority |
 |---|---|---|---|
 | AC-01 | `TC-USXX-FUNC-001, TC-USXX-NEG-002` | `FUNC, NEG` | P0 |
+| AC-02 | `TC-USXX-BND-003, TC-USXX-RCV-004` | `BND, RCV` | P1 |
 
 ## 6. Test Cases
 
@@ -57,6 +59,7 @@
 - [ ] All ACs mapped to TCs
 - [ ] P0/P1 complete
 - [ ] Risk score and priority are consistent
+- [ ] Placeholder tokens (for example `XX`) replaced with real IDs
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] Assumptions documented

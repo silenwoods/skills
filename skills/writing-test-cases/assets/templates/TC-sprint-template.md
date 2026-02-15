@@ -45,6 +45,7 @@
 | AC ID | Acceptance Criterion | Related TC IDs | Coverage Types | Highest Priority |
 |---|---|---|---|---|
 | AC-01 | `<criterion>` | `TC-SPXX-FUNC-001, TC-SPXX-NEG-002` | `FUNC, NEG` | P0 |
+| AC-02 | `<criterion>` | `TC-SPXX-BND-003` | `BND` | P1 |
 
 ## 7. Test Cases
 
@@ -61,6 +62,7 @@
   - Environment reachable and seed data ready.
 - Exit Criteria:
   - All P0/P1 passed.
+  - Placeholder tokens (for example `XX`) replaced with real IDs.
   - No unresolved Critical/High defects for this sprint scope.
 
 ## 9. Defect and Evidence Rules
