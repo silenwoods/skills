@@ -100,7 +100,8 @@ If business priority intentionally overrides score mapping, record the rationale
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
 - Identify all acceptance criteria in scope.
-- If acceptance criteria are missing or ambiguous, do not invent them; record the gap in Open Questions, request clarification, and stop test-case generation until clarified.
+- If ALL acceptance criteria are missing, do not invent them; stop and request clarification — there is no test basis.
+- If SOME acceptance criteria are ambiguous, do not invent the unclear ones; proceed with clear ACs, record ambiguous ones in Open Questions, and flag partial coverage in the Handoff Summary.
 - Check for related design/requirements docs referenced in the source.
 - For non-AC context gaps (environment details, test data, tooling), state assumptions explicitly and proceed.
 
@@ -165,6 +166,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Prefer one assertion theme per case; split when a case becomes too broad.
 - Keep IDs stable (`TC-US25-FUNC-001`, `TC-SP02-NEG-003`).
 - Steps should be reproducible and concise (usually 3-8 steps per case).
+- Each test case must be independently executable; do not rely on another test case's side effects or execution order.
 - Preconditions should describe system state, not just "logged in".
 - Do not fabricate requirements, APIs, or behaviors not present in the source or referenced docs.
 - Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
