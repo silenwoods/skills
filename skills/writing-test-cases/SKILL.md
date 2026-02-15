@@ -144,6 +144,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Every AC is traced.
 - Every test case has clear preconditions, data, and pass/fail oracle.
 - Priority and type are assigned.
+- No placeholder token such as `XX` remains in IDs or file metadata.
 - Duplicate/overlapping cases are merged.
 - Open questions and assumptions are listed.
 

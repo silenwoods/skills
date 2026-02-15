@@ -62,7 +62,6 @@
   - Environment reachable and seed data ready.
 - Exit Criteria:
   - All P0/P1 passed.
-  - Placeholder tokens (for example `XX`) replaced with real IDs.
   - No unresolved Critical/High defects for this sprint scope.
 
 ## 9. Defect and Evidence Rules
@@ -70,7 +69,17 @@
 - Defect Format: `<ID, severity, steps, expected, actual, logs/screenshots>`
 - Evidence Location: `<link/path>`
 
-## 10. Open Questions and Assumptions
+## 10. Execution Checklist
+
+- [ ] All ACs mapped to TCs
+- [ ] P0/P1 complete
+- [ ] Risk score and priority are consistent
+- [ ] Placeholder tokens (for example `XX`) replaced with real IDs
+- [ ] Preconditions reproducible
+- [ ] Expected results observable
+- [ ] Assumptions documented
+
+## 11. Open Questions and Assumptions
 
 - Assumptions:
   - `<assumption-1>`
