@@ -3,7 +3,7 @@
 ## 1. Document Control
 
 - Sprint: `sprint-XX`
-- Source File: `docs/sprints/<initiative>/sprint-XX.md`
+- Source File: `<path/to/source.md>`
 - Version: `v1.0`
 - Author: `<name>`
 - Reviewer: `<name>`
@@ -38,21 +38,21 @@
 
 | Risk ID | Description | Impact (1-3) | Likelihood (1-3) | Score | Priority | Related TC IDs |
 |---|---|---|---|---|---|---|
-| R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-SP02-NEG-002` |
+| R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-SPXX-NEG-002` |
 
 ## 6. Traceability Matrix
 
 | AC ID | Acceptance Criterion | Related TC IDs | Coverage Types | Highest Priority |
 |---|---|---|---|---|
-| AC-01 | `<criterion>` | `TC-SP02-FUNC-001, TC-SP02-NEG-002` | `FUNC, NEG` | P0 |
+| AC-01 | `<criterion>` | `TC-SPXX-FUNC-001, TC-SPXX-NEG-002` | `FUNC, NEG` | P0 |
 
 ## 7. Test Cases
 
 | TC ID | AC IDs | US ID | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
 |---|---|---|---|---|---|---|---|---|---|
-| TC-SP02-FUNC-001 | AC-01 | US-25 | FUNC | P0 | `<explicit system state>` | `<input>` | `1) ... 2) ...` | `<observable success in UI/API/state>` | Yes (API) |
-| TC-SP02-NEG-002 | AC-01 | US-25 | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<error surfaced and no side effect>` | Yes (Integration) |
-| TC-SP02-BND-003 | AC-02 | US-26 | BND | P1 | `<explicit system state>` | `<boundary values>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
+| TC-SPXX-FUNC-001 | AC-01 | US-XX | FUNC | P0 | `<explicit system state>` | `<input>` | `1) ... 2) ...` | `<observable success in UI/API/state>` | Yes (API) |
+| TC-SPXX-NEG-002 | AC-01 | US-XX | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<error surfaced and no side effect>` | Yes (Integration) |
+| TC-SPXX-BND-003 | AC-02 | US-XX | BND | P1 | `<explicit system state>` | `<boundary values>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
 
 ## 8. Entry and Exit Criteria
 
