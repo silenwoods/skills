@@ -31,6 +31,18 @@ This skill applies widely accepted practices from major testing standards and in
 - `P2`: secondary path, moderate impact.
 - `P3`: low-impact edge case.
 
+## Suggested Risk Scoring Model
+
+- Impact: `1=Low`, `2=Medium`, `3=High`
+- Likelihood: `1=Low`, `2=Medium`, `3=High`
+- Score: `Impact x Likelihood` (`1..9`)
+- Mapping:
+  - `7-9 => P0`
+  - `5-6 => P1`
+  - `3-4 => P2`
+  - `1-2 => P3`
+- If business criticality overrides model output, record the override reason.
+
 ## Suggested Case Type Taxonomy
 
 - `FUNC` functional
@@ -42,6 +54,15 @@ This skill applies widely accepted practices from major testing standards and in
 - `PERF` performance
 - `COMP` compatibility
 - `I18N` localization/internationalization
+
+## Suggested ID Convention
+
+- Sprint file name: `TC-sprint-<2-digit>.md`
+- User story file name: `TC-US-<story-number>.md`
+- Sprint test case ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>`
+- User story test case ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>`
+- AC ID: `AC-01`, `AC-02`, ...
+- Risk ID: `R-01`, `R-02`, ...
 
 ## Public References
 

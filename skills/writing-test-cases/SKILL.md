@@ -1,6 +1,6 @@
 ---
 name: writing-test-cases
-description: Use when a sprint or user story needs industry-style test cases with traceability, risk-based prioritization, and standardized markdown outputs in a testcases subdirectory
+description: Use when sprint or user-story test artifacts must be written/reviewed in markdown with AC traceability, risk-based priority, and standardized storage under a testcases directory
 ---
 
 # Writing Test Cases
@@ -49,6 +49,27 @@ If any critical input is missing, state assumptions explicitly in the output.
 - User story defined inside sprint file: `<source_dir>/sprint-xx.md` + `US-xx`
   Output: `<source_dir>/testcases/TC-US-xx.md`
 
+### ID normalization rules
+- Sprint TC ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>` (example: `TC-SP02-FUNC-001`).
+- Story TC ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>` (example: `TC-US25-NEG-003`).
+- AC IDs should be stable and explicit (`AC-01`, `AC-02`, ...).
+- Risk IDs should be stable (`R-01`, `R-02`, ...).
+- Keep one TC ID format per file. Do not mix styles like `TC-US-25-*` and `TC-US25-*`.
+
+## Risk Scoring Policy
+
+Use a simple numeric policy unless the project already defines one:
+- Impact: `1=Low`, `2=Medium`, `3=High`
+- Likelihood: `1=Low`, `2=Medium`, `3=High`
+- Risk score: `Impact x Likelihood` (`1..9`)
+- Priority mapping:
+  - `7-9 => P0`
+  - `5-6 => P1`
+  - `3-4 => P2`
+  - `1-2 => P3`
+
+If business priority intentionally overrides score mapping, record the rationale.
+
 ## Workflow
 
 1. Scope and Traceability
@@ -56,7 +77,7 @@ If any critical input is missing, state assumptions explicitly in the output.
 - Build a traceability table (`AC -> TC IDs`).
 
 2. Risk-Based Prioritization
-- Score each scenario by impact x likelihood (High/Medium/Low is acceptable).
+- Score each scenario by impact x likelihood.
 - Assign priority (`P0`, `P1`, `P2`, `P3`).
 - Ensure `P0/P1` cover critical path, auth/security, and data integrity.
 
@@ -84,7 +105,10 @@ If any critical input is missing, state assumptions explicitly in the output.
 - Expected results must be observable in UI/API/log/event/state.
 - Prefer one assertion theme per case; split when a case becomes too broad.
 - Keep IDs stable (`TC-US25-FUNC-001`, `TC-SP02-NEG-003`).
+- Steps should be reproducible and concise (usually 3-8 steps per case).
+- Preconditions should describe system state, not just "logged in".
 - Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
+- For negative/error cases, expected result must include both user-visible behavior and side-effect checks (for example, "request rejected and no data mutation").
 
 ## Definition of Done
 
@@ -93,6 +117,7 @@ This skill output is done only when:
 - File path is under a `testcases/` subdirectory.
 - Traceability matrix is complete.
 - Critical path has `P0/P1` coverage.
+- Risk table includes impact, likelihood, score, and priority.
 - Risks, assumptions, and out-of-scope notes are documented.
 
 ## Resources
