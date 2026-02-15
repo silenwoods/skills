@@ -100,9 +100,9 @@ If business priority intentionally overrides score mapping, record the rationale
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
 - Identify all acceptance criteria in scope.
-- If acceptance criteria are missing or ambiguous, do not invent them; record the gap and request clarification.
+- If acceptance criteria are missing or ambiguous, do not invent them; record the gap in Open Questions and request clarification before proceeding.
 - Check for related design/requirements docs referenced in the source.
-- If any critical input is missing, state assumptions explicitly before proceeding.
+- For non-AC context gaps (environment details, test data, tooling), state assumptions explicitly and proceed.
 
 ### 1) Parse and Understand Source
 
@@ -114,10 +114,14 @@ If business priority intentionally overrides score mapping, record the rationale
   - Environment notes (platforms, API endpoints, auth model, locales, device matrix if mobile).
 - Collect supplementary context from related docs: `docs/requirements`, `docs/design`, `docs/design/specs`, `docs/design/proto`, or any paths referenced in the source.
 
-### 2) Scope and Traceability
+### 2) Scope and Test Planning
 
-- Map every acceptance criterion to at least one test case.
-- Build a traceability table (`AC -> TC IDs`).
+- For each acceptance criterion, draft candidate test ideas (what to verify, expected coverage types).
+- Apply test design techniques to identify cases systematically:
+  - Equivalence partitioning: divide inputs/conditions into valid and invalid classes, select representative values.
+  - Boundary value analysis: test at and around class boundaries (min, max, min-1, max+1).
+  - Decision tables: enumerate condition combinations for multi-condition business rules.
+- This is a planning sketch; the formal traceability matrix is built in Step 5.
 
 ### 3) Risk-Based Prioritization
 
@@ -137,13 +141,14 @@ If business priority intentionally overrides score mapping, record the rationale
   - `assets/templates/TC-sprint-template.md` for sprint scope.
   - `assets/templates/TC-US-template.md` for single story scope.
 - Follow the template structure exactly.
+- Build the traceability matrix (AC → TC IDs) as test cases are finalized.
 - Keep steps atomic and expected results observable.
 - Save output into the mandatory `testcases/` subdirectory.
 
 ### 6) Quality Gate Before Handoff
 
-- Every AC is traced.
-- Every TC maps to an AC ID documented in source material.
+- Forward traceability: every AC maps to at least one TC.
+- Backward traceability: every TC maps to an AC ID documented in source material.
 - Every test case has clear preconditions, data, and pass/fail oracle.
 - Priority and type are assigned.
 - No placeholder token such as `XX` remains in IDs or file metadata.
