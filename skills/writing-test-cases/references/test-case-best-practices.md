@@ -26,6 +26,15 @@ This skill applies widely accepted practices from major testing standards and in
 - Track automation candidates to accelerate regression building.
 - **Data Abstraction:** Use placeholders (e.g., `{{VALID_USER}}`) instead of hardcoded data to ensure tests are environment-agnostic.
 
+6. Post-conditions and test independence
+- Document expected post-conditions and cleanup actions for state-modifying tests.
+- Ensures subsequent tests start from a known state regardless of execution order.
+- Aligns with IEEE 29119 test case documentation standard.
+
+7. Automation decision criteria
+- **Automate:** Stable requirements, frequent execution (regression/CI), data-intensive, cross-browser/cross-platform, pure API, deterministic.
+- **Keep manual:** Exploratory, UX/visual judgment, one-time verification, rapidly changing requirements, low ROI.
+
 ## Suggested Priority Policy
 
 - `P0`: release-blocking core path, security, payment/identity, data consistency.
@@ -56,6 +65,7 @@ This skill applies widely accepted practices from major testing standards and in
 - `PERF` performance
 - `COMP` compatibility
 - `I18N` localization/internationalization
+- `A11Y` accessibility (WCAG compliance, screen reader, keyboard navigation)
 - `API`  API-specific testing (contract, payload validation)
 - `E2E`  End-to-End user flows
 
@@ -66,6 +76,28 @@ This skill applies widely accepted practices from major testing standards and in
 - Decision Table Testing: rule combination coverage for multi-condition logic.
 - State Transition Testing: valid/invalid status transitions and guard conditions.
 - Pairwise/Combinatorial Testing: practical interaction coverage when parameter combinations are large.
+
+### Technique Selection Heuristics
+
+| AC Characteristic | Primary Technique | Example |
+|---|---|---|
+| Input field with defined range | EP + BVA | Age 0–150, price > 0 |
+| Multi-condition business rule | Decision Table | Discount = f(tier, cart value, coupon) |
+| Entity lifecycle / status flow | State Transition | Order: Draft → Paid → Shipped → Delivered |
+| Configuration matrix | Pairwise | Browser × OS × locale combinations |
+| Mixed | Combine techniques | Payment form: EP for amount + State Transition for order status |
+
+### Negative Test Derivation Patterns
+
+Systematically derive negative cases from these categories (select relevant subset per AC):
+
+- **Missing / empty:** Omit required fields, send null or undefined.
+- **Wrong type:** String where number expected, object where array expected.
+- **Out of range:** Below minimum, above maximum, zero, negative values.
+- **Malicious input:** SQL injection, XSS payloads, path traversal, oversized payloads.
+- **Unauthorized:** Valid request from wrong role/user, expired or missing auth token.
+- **Duplicate operations:** Submit same action twice, re-process already-processed item.
+- **Concurrent conflicts:** Two users editing same resource simultaneously, race conditions on shared state.
 
 ## Suggested ID Convention
 
@@ -84,3 +116,5 @@ This skill applies widely accepted practices from major testing standards and in
   https://cucumber.io/docs/gherkin/reference/
 - ISO/IEC/IEEE 29119 overview (software testing documentation/process family)
   https://iso25000.com/index.php/en/iso-29119
+- WCAG 2.1 Quick Reference (accessibility testing criteria)
+  https://www.w3.org/WAI/WCAG21/quickref/

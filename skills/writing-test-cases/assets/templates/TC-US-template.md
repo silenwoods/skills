@@ -29,6 +29,9 @@
 |---|---|---|---|---|---|---|
 | R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-USXX-NEG-002` |
 
+**Priority Overrides** (record when business priority intentionally differs from score mapping):
+- _None, or e.g.: R-02 overridden from P2 to P1 because regulatory deadline requires early validation._
+
 ## 5. Traceability Matrix
 
 | AC ID | Related TC IDs | Coverage Types | Highest Priority |
@@ -52,6 +55,7 @@
 | PERF | `<load/latency case>` | `<threshold>` |
 | SEC | `<authz/input tampering>` | `<blocked + logged>` |
 | COMP | `<device/browser/os>` | `<consistent behavior>` |
+| A11Y | `<keyboard nav/screen reader/color contrast/ARIA>` | `<WCAG 2.1 AA compliant>` |
 | I18N | `<locale/timezone/content length>` | `<correct format/rendering>` |
 
 ## 8. Execution Checklist
@@ -64,6 +68,8 @@
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
+- [ ] At least one `[SMOKE]` tagged case per critical-path AC
+- [ ] State-modifying tests include cleanup notes
 - [ ] Assumptions documented
 
 ## 9. Open Questions and Assumptions

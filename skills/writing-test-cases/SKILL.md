@@ -52,6 +52,7 @@ Do not use this skill for:
 | `PERF` | Performance |
 | `COMP` | Compatibility |
 | `I18N` | Localization / internationalization |
+| `A11Y` | Accessibility (WCAG compliance, screen reader, keyboard navigation) |
 | `API`  | API-specific testing (contract, payload validation) |
 | `E2E`  | End-to-End user flows |
 
@@ -127,6 +128,21 @@ If business priority intentionally overrides score mapping, record the rationale
   - **Decision Tables:** Map complex business logic combinations.
   - **State Transition Testing:** Verify lifecycle changes (e.g., Pending -> Approved -> Rejected).
   - **Pairwise/Combinatorial:** Optimize multi-parameter configurations.
+- **Technique Selection Guide** — match technique to the AC characteristic:
+  - Input fields with defined ranges → **EP + BVA** (e.g., age 0–150, price > 0).
+  - Multi-condition business rules → **Decision Table** (e.g., discount rules based on tier + cart value + coupon).
+  - Entity lifecycle / status flows → **State Transition** (e.g., Order: Draft → Paid → Shipped → Delivered).
+  - Configuration matrices (browser × OS × locale) → **Pairwise** to reduce combinatorial explosion.
+  - Combine techniques when an AC spans multiple characteristics (e.g., a payment form needs EP for amount + State Transition for order status).
+- **Negative Test Derivation** — systematically derive negative cases for each AC:
+  - **Missing / empty:** Omit required fields, send null/undefined.
+  - **Wrong type:** String where number expected, object where array expected.
+  - **Out of range:** Below minimum, above maximum, zero, negative.
+  - **Malicious input:** SQL injection strings, XSS payloads, path traversal, oversized payloads.
+  - **Unauthorized:** Valid request from wrong role/user, expired token, missing auth header.
+  - **Duplicate operations:** Submit same action twice rapidly, re-process already-processed item.
+  - **Concurrent conflicts:** Two users editing same resource, race conditions on shared state.
+  - Not all categories apply to every AC — select the relevant subset.
 - **Data Strategy:** Identify data needs (e.g., "User with expired subscription"). Plan to use placeholders like `{{EXPIRED_USER}}` rather than hardcoding names.
 
 ### 3) Risk-Based Prioritization
@@ -138,9 +154,10 @@ If business priority intentionally overrides score mapping, record the rationale
 ### 4) Design Coverage
 
 - Include positive, negative, boundary, error-handling, and recovery flows.
-- Add non-functional coverage only when relevant: performance, security, compatibility, accessibility, localization.
+- Add non-functional coverage only when relevant: performance, security, accessibility (A11Y/WCAG), compatibility, localization.
 - For mobile/client features, include offline/poor-network and app lifecycle transitions when applicable.
 - Explicitly separate UI tests from API tests where possible.
+- **Sprint scope only — Cross-Story Integration:** Identify interaction seams between stories (e.g., US-25 adds to cart, US-26 checks out). Design integration test cases that verify end-to-end data flow across story boundaries. Place these in the sprint-level test file with AC IDs from both stories.
 
 ### 5) Write Cases with Templates
 
@@ -163,8 +180,9 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Risk Traceability:** Every `P0/P1` risk has at least one mitigating TC linked in the risk table.
 - **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
 - **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
-- **Independence:** Verify test cases do not rely on the state left by a previous test case.
+- **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
 - **Completeness:** Every test case has clear preconditions, data, and pass/fail oracle.
+- **Smoke Subset:** At least one `[SMOKE]` tagged case per critical-path AC for rapid deployment checks.
 - **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
 
 ## Test Case Design Rules
@@ -178,6 +196,11 @@ If business priority intentionally overrides score mapping, record the rationale
 - **No Fabrication:** Do not invent requirements, APIs, or behaviors not present in the source or referenced docs.
 - **Automation Tagging:** Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
 - **Negative Testing:** For error cases, verify *both* the error message *and* that the state did not change (e.g., "Error 'Invalid ID' shown AND record was not deleted from DB").
+- **Post-conditions / Cleanup:** When a test case modifies shared state (creates records, changes settings, consumes limited resources), document the expected post-condition and required cleanup action so subsequent tests start from a known state. Format: add a Cleanup note in the Preconditions cell (e.g., "Preconditions: User A exists with balance 100 | Cleanup: Reset balance to 100 after test").
+- **Smoke Test Tagging:** Mark a minimal subset of P0 test cases that cover the critical path with a `[SMOKE]` tag in the TC ID cell (e.g., `TC-US25-FUNC-001 [SMOKE]`). This subset should be executable in under 15 minutes for quick deployment verification.
+- **Automation Decision Criteria:** Use these heuristics to decide the Automation Candidate column:
+  - **Automate** (`Yes`): Stable requirements, runs frequently (regression/CI), data-intensive, cross-browser/cross-platform, pure API validation, deterministic pass/fail.
+  - **Manual** (`No`): Exploratory in nature, UX/visual judgment required, one-time setup verification, rapidly changing requirements, low ROI (rarely run + high maintenance cost).
 
 ## Definition of Done
 

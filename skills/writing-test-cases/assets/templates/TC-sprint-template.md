@@ -40,6 +40,9 @@
 |---|---|---|---|---|---|---|
 | R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-SPXX-NEG-002` |
 
+**Priority Overrides** (record when business priority intentionally differs from score mapping):
+- _None, or e.g.: R-02 overridden from P2 to P1 because regulatory deadline requires early validation._
+
 ## 6. Traceability Matrix
 
 | AC ID | Acceptance Criterion | Related TC IDs | Coverage Types | Highest Priority |
@@ -55,7 +58,15 @@
 | TC-SPXX-NEG-002 | AC-01 | US-XX | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<error surfaced and no side effect>` | Yes (Integration) |
 | TC-SPXX-BND-003 | AC-02 | US-XX | BND | P1 | `<explicit system state>` | `<boundary values>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
 
-## 8. Entry and Exit Criteria
+## 8. Cross-Story Integration Test Cases
+
+_Test cases that verify data flow and interactions across story boundaries within this sprint. Skip this section if no cross-story interactions exist._
+
+| TC ID | Source US IDs | AC IDs | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
+|---|---|---|---|---|---|---|---|---|---|
+| TC-SPXX-E2E-010 | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | E2E | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
+
+## 9. Entry and Exit Criteria
 
 - Entry Criteria:
   - Story acceptance criteria finalized.
@@ -64,12 +75,12 @@
   - All P0/P1 passed.
   - No unresolved Critical/High defects for this sprint scope.
 
-## 9. Defect and Evidence Rules
+## 10. Defect and Evidence Rules
 
 - Defect Format: `<ID, severity, steps, expected, actual, logs/screenshots>`
 - Evidence Location: `<link/path>`
 
-## 10. Execution Checklist
+## 11. Execution Checklist
 
 - [ ] All ACs mapped to TCs
 - [ ] No fabricated AC/requirements; every TC maps to documented AC IDs
@@ -79,9 +90,12 @@
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
+- [ ] Cross-story integration seams identified and covered (or marked N/A)
+- [ ] At least one `[SMOKE]` tagged case per critical-path AC
+- [ ] State-modifying tests include cleanup notes
 - [ ] Assumptions documented
 
-## 11. Open Questions and Assumptions
+## 12. Open Questions and Assumptions
 
 - Assumptions:
   - `<assumption-1>`
