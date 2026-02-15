@@ -71,8 +71,8 @@ This skill applies widely accepted practices from major testing standards and in
 - `COMP` compatibility
 - `I18N` localization/internationalization
 - `A11Y` accessibility (WCAG compliance, screen reader, keyboard navigation)
-- `API`  API-specific testing (contract, payload validation)
-- `E2E`  End-to-End user flows
+
+`API`, `Integration`, `E2E`, and `Contract` are **Automation Levels** (used in the `Automation Candidate` column), not Type Codes.
 
 ## Suggested Test Design Techniques
 

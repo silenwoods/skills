@@ -67,7 +67,7 @@ _Test cases that verify data flow and interactions across story boundaries withi
 
 | TC ID | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
 |---|---|---|---|---|---|---|---|---|---|
-| TC-SPXX-E2E-010 | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | E2E | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
+| TC-SPXX-FUNC-010 | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | FUNC | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
 
 ## 9. Entry and Exit Criteria
 

@@ -26,9 +26,9 @@ review test cases <path/to/testcases/TC-*.md> against <path/to/source.md>
 
 Examples:
 
-- `write test cases for sprint-02 from docs/agile-plans/2026-02-06-checkout/sprint-02.md`
-- `write test cases for US-25 from docs/agile-plans/2026-02-06-checkout/sprint-02.md`
-- `review test cases docs/agile-plans/2026-02-06-checkout/testcases/TC-US-25.md against docs/agile-plans/2026-02-06-checkout/sprint-02.md`
+- `write test cases for sprint-02 from docs/sprints/2026-02-06-safechat-im/sprint-02.md`
+- `write test cases for US-25 from docs/sprints/2026-02-06-safechat-im/sprint-02.md`
+- `review test cases docs/sprints/2026-02-06-safechat-im/testcases/TC-US-25.md against docs/sprints/2026-02-06-safechat-im/sprint-02.md`
 
 ## When to Use
 
@@ -36,7 +36,6 @@ Use this skill when:
 - A sprint file (for example `sprint-02.md`) must be converted into test cases.
 - A specific user story (for example `US-25`) needs isolated test cases.
 - Existing markdown test cases need a structured quality review before implementation or release.
-- The team needs a reviewable markdown test artifact before implementation or release.
 
 Do not use this skill for:
 - Exploratory-only sessions with no persistent artifact.
@@ -56,8 +55,8 @@ Do not use this skill for:
 | `COMP` | Compatibility |
 | `I18N` | Localization / internationalization |
 | `A11Y` | Accessibility (WCAG compliance, screen reader, keyboard navigation) |
-| `API`  | API-specific testing (contract, payload validation) |
-| `E2E`  | End-to-End user flows |
+
+`API`, `Integration`, `E2E`, and `Contract` belong to the `Automation Candidate` level, not `Type Code`.
 
 ## Output Naming and Storage Rules
 
