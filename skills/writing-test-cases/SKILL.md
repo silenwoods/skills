@@ -1,6 +1,6 @@
 ---
 name: writing-test-cases
-description: Use when a sprint or user story needs industry-style test cases with traceability, risk-based prioritization, and standardized markdown outputs such as TC-sprint-xx.md and TC-US-xx.md
+description: Use when a sprint or user story needs industry-style test cases with traceability, risk-based prioritization, and standardized markdown outputs in a testcases subdirectory
 ---
 
 # Writing Test Cases
@@ -31,11 +31,23 @@ Collect only what is needed:
 
 If any critical input is missing, state assumptions explicitly in the output.
 
-## Output Naming Rules
+## Output Naming and Storage Rules
 
+### File names
 - Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`).
 - User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`).
-- Default location: same sprint directory as source story file unless user requests a different path.
+
+### Mandatory storage directory
+- Test case files MUST be stored in a `testcases/` subdirectory.
+- If `testcases/` does not exist, create it before writing the file.
+
+### Path mapping
+- Source sprint file: `<source_dir>/sprint-xx.md`
+  Output: `<source_dir>/testcases/TC-sprint-xx.md`
+- Source user story file: `<source_dir>/US-xx.md`
+  Output: `<source_dir>/testcases/TC-US-xx.md`
+- User story defined inside sprint file: `<source_dir>/sprint-xx.md` + `US-xx`
+  Output: `<source_dir>/testcases/TC-US-xx.md`
 
 ## Workflow
 
@@ -57,6 +69,7 @@ If any critical input is missing, state assumptions explicitly in the output.
 - Use `assets/templates/TC-sprint-template.md` for sprint scope.
 - Use `assets/templates/TC-US-template.md` for single story scope.
 - Keep steps atomic and expected results observable.
+- Save output into the mandatory `testcases/` subdirectory.
 
 5. Quality Gate Before Handoff
 - Every AC is traced.
@@ -77,6 +90,7 @@ If any critical input is missing, state assumptions explicitly in the output.
 
 This skill output is done only when:
 - Required markdown file exists with the correct naming format.
+- File path is under a `testcases/` subdirectory.
 - Traceability matrix is complete.
 - Critical path has `P0/P1` coverage.
 - Risks, assumptions, and out-of-scope notes are documented.
