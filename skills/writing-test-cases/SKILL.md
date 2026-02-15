@@ -1,0 +1,88 @@
+---
+name: writing-test-cases
+description: Use when a sprint or user story needs industry-style test cases with traceability, risk-based prioritization, and standardized markdown outputs such as TC-sprint-xx.md and TC-US-xx.md
+---
+
+# Writing Test Cases
+
+## Overview
+
+Generate execution-ready test cases from a sprint file or a single user story using consistent quality gates: requirement traceability, risk-based priority, and measurable pass/fail criteria.
+
+**Announce at start:** "I'm using the writing-test-cases skill to produce sprint/user-story test cases."
+
+## When to Use
+
+Use this skill when:
+- A sprint file (for example `sprint-02.md`) must be converted into test cases.
+- A specific user story (for example `US-25`) needs isolated test cases.
+- The team needs a reviewable markdown test artifact before implementation or release.
+
+Do not use this skill for:
+- Exploratory-only sessions with no persistent artifact.
+- Low-value throwaway prototypes.
+
+## Required Inputs
+
+Collect only what is needed:
+- Sprint and user story docs under `docs/sprints/...`.
+- Related acceptance criteria and constraints from `docs/requirements`, `docs/design`, `docs/design/specs`, and `docs/design/proto`.
+- Environment notes (platforms, API endpoints, auth model, locales, device matrix if mobile).
+
+If any critical input is missing, state assumptions explicitly in the output.
+
+## Output Naming Rules
+
+- Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`).
+- User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`).
+- Default location: same sprint directory as source story file unless user requests a different path.
+
+## Workflow
+
+1. Scope and Traceability
+- Map every acceptance criterion to at least one test case.
+- Build a traceability table (`AC -> TC IDs`).
+
+2. Risk-Based Prioritization
+- Score each scenario by impact x likelihood (High/Medium/Low is acceptable).
+- Assign priority (`P0`, `P1`, `P2`, `P3`).
+- Ensure `P0/P1` cover critical path, auth/security, and data integrity.
+
+3. Design Coverage
+- Include positive, negative, boundary, error-handling, and recovery flows.
+- Add non-functional coverage only when relevant: performance, security, compatibility, accessibility, localization.
+- For mobile/client features, include offline/poor-network and app lifecycle transitions when applicable.
+
+4. Write Cases with Templates
+- Use `assets/templates/TC-sprint-template.md` for sprint scope.
+- Use `assets/templates/TC-US-template.md` for single story scope.
+- Keep steps atomic and expected results observable.
+
+5. Quality Gate Before Handoff
+- Every AC is traced.
+- Every test case has clear preconditions, data, and pass/fail oracle.
+- Priority and type are assigned.
+- Duplicate/overlapping cases are merged.
+- Open questions and assumptions are listed.
+
+## Test Case Design Rules
+
+- Use deterministic wording. Avoid ambiguous verbs such as "works correctly".
+- Expected results must be observable in UI/API/log/event/state.
+- Prefer one assertion theme per case; split when a case becomes too broad.
+- Keep IDs stable (`TC-US25-FUNC-001`, `TC-SP02-NEG-003`).
+- Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
+
+## Definition of Done
+
+This skill output is done only when:
+- Required markdown file exists with the correct naming format.
+- Traceability matrix is complete.
+- Critical path has `P0/P1` coverage.
+- Risks, assumptions, and out-of-scope notes are documented.
+
+## Resources
+
+- Best-practice notes: `references/test-case-best-practices.md`
+- Sprint template: `assets/templates/TC-sprint-template.md`
+- Story template: `assets/templates/TC-US-template.md`

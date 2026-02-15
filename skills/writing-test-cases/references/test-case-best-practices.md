@@ -1,0 +1,53 @@
+# Test Case Best Practices Reference
+
+This skill applies widely accepted practices from major testing standards and industry documentation.
+
+## Core Principles Adopted
+
+1. Requirement traceability
+- Every acceptance criterion should be linked to one or more test cases.
+- Prevents untested scope and supports audit/review.
+
+2. Risk-based testing
+- Prioritize scenarios by business impact and likelihood of failure.
+- Ensure high-risk paths are validated first.
+
+3. Scenario clarity
+- Use explicit preconditions, steps, test data, and expected results.
+- Keep pass/fail decision objective and reproducible.
+
+4. Balanced coverage
+- Include positive, negative, boundary, and exception/recovery scenarios.
+- Add non-functional tests only when tied to story scope and risk.
+
+5. Reviewability and maintainability
+- Stable case IDs, consistent naming, and duplicate control.
+- Track automation candidates to accelerate regression building.
+
+## Suggested Priority Policy
+
+- `P0`: release-blocking core path, security, payment/identity, data consistency.
+- `P1`: major business flow or high-usage path.
+- `P2`: secondary path, moderate impact.
+- `P3`: low-impact edge case.
+
+## Suggested Case Type Taxonomy
+
+- `FUNC` functional
+- `NEG` negative
+- `BND` boundary
+- `ERR` error-handling
+- `RCV` recovery/resilience
+- `SEC` security
+- `PERF` performance
+- `COMP` compatibility
+- `I18N` localization/internationalization
+
+## Public References
+
+- ISTQB CTFL v4.0 Syllabus (risk-based testing and test design)
+  https://istqb-main-web-prod.s3.amazonaws.com/media/documents/ISTQB_CTFL_Syllabus_v4.0.pdf
+- Cucumber docs (Given/When/Then scenario structure)
+  https://cucumber.io/docs/gherkin/reference/
+- ISO/IEC/IEEE 29119 overview (software testing documentation/process family)
+  https://iso25000.com/index.php/en/iso-29119
