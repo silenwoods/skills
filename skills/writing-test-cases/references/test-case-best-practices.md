@@ -15,6 +15,7 @@ This skill applies widely accepted practices from major testing standards and in
 3. Scenario clarity
 - Use explicit preconditions, steps, test data, and expected results.
 - Keep pass/fail decision objective and reproducible.
+- **Separation of Concerns:** Steps are strictly actions (Click, Enter, Select). Expected Results are strictly verifications (Verify, Check, Validate).
 
 4. Balanced coverage
 - Include positive, negative, boundary, and exception/recovery scenarios.
@@ -23,6 +24,7 @@ This skill applies widely accepted practices from major testing standards and in
 5. Reviewability and maintainability
 - Stable case IDs, consistent naming, and duplicate control.
 - Track automation candidates to accelerate regression building.
+- **Data Abstraction:** Use placeholders (e.g., `{{VALID_USER}}`) instead of hardcoded data to ensure tests are environment-agnostic.
 
 ## Suggested Priority Policy
 
@@ -45,15 +47,17 @@ This skill applies widely accepted practices from major testing standards and in
 
 ## Suggested Case Type Taxonomy
 
-- `FUNC` functional
-- `NEG` negative
-- `BND` boundary
+- `FUNC` functional / happy path
+- `NEG` negative / invalid input
+- `BND` boundary / edge values
 - `ERR` error-handling
 - `RCV` recovery/resilience
 - `SEC` security
 - `PERF` performance
 - `COMP` compatibility
 - `I18N` localization/internationalization
+- `API`  API-specific testing (contract, payload validation)
+- `E2E`  End-to-End user flows
 
 ## Suggested Test Design Techniques
 

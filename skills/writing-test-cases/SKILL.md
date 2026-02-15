@@ -52,6 +52,8 @@ Do not use this skill for:
 | `PERF` | Performance |
 | `COMP` | Compatibility |
 | `I18N` | Localization / internationalization |
+| `API`  | API-specific testing (contract, payload validation) |
+| `E2E`  | End-to-End user flows |
 
 ## Output Naming and Storage Rules
 
@@ -86,10 +88,10 @@ Use a simple numeric policy unless the project already defines one:
 - Likelihood: `1=Low`, `2=Medium`, `3=High`
 - Risk score: `Impact x Likelihood` (`1..9`)
 - Priority mapping:
-  - `7-9 => P0`
-  - `5-6 => P1`
-  - `3-4 => P2`
-  - `1-2 => P3`
+  - `7-9 => P0` (Critical - Blocker)
+  - `5-6 => P1` (High - Major)
+  - `3-4 => P2` (Medium - Minor)
+  - `1-2 => P3` (Low - Trivial)
 
 If business priority intentionally overrides score mapping, record the rationale.
 
@@ -100,6 +102,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
 - Identify all acceptance criteria in scope.
+- **Check for existing test artifacts** in `testcases/` to avoid duplication.
 - If ALL acceptance criteria are missing, do not invent them; stop and request clarification — there is no test basis.
 - If SOME acceptance criteria are ambiguous, do not invent the unclear ones; proceed with clear ACs, record ambiguous ones in Open Questions, and flag partial coverage in the Handoff Summary.
 - Check for related design/requirements docs referenced in the source.
@@ -111,7 +114,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Extract:
   - Story/sprint IDs and titles.
   - Acceptance criteria (prefer Given/When/Then if present).
-  - Dependencies, constraints, and non-functional requirements.
+  - Dependencies, constraints, and non-functional requirements (NFRs).
   - Environment notes (platforms, API endpoints, auth model, locales, device matrix if mobile).
 - Collect supplementary context from related docs: `docs/requirements`, `docs/design`, `docs/design/specs`, `docs/design/proto`, or any paths referenced in the source.
 
@@ -119,12 +122,12 @@ If business priority intentionally overrides score mapping, record the rationale
 
 - For each acceptance criterion, draft candidate test ideas (what to verify, expected coverage types).
 - Apply test design techniques to identify cases systematically:
-  - Equivalence partitioning: divide inputs/conditions into valid and invalid classes, select representative values.
-  - Boundary value analysis: test at and around class boundaries (min, max, min-1, max+1).
-  - Decision tables: enumerate condition combinations for multi-condition business rules.
-  - State transition testing: verify valid/invalid transitions when entities have lifecycle/status changes.
-  - Pairwise/combinatorial sampling: reduce explosion for multi-parameter combinations while preserving interaction coverage.
-- This is a planning sketch; the formal traceability matrix is built in Step 5.
+  - **Equivalence Partitioning:** Divide inputs into valid/invalid classes. Test one representative value from each.
+  - **Boundary Value Analysis:** Test at boundaries (min, max, min-1, max+1).
+  - **Decision Tables:** Map complex business logic combinations.
+  - **State Transition Testing:** Verify lifecycle changes (e.g., Pending -> Approved -> Rejected).
+  - **Pairwise/Combinatorial:** Optimize multi-parameter configurations.
+- **Data Strategy:** Identify data needs (e.g., "User with expired subscription"). Plan to use placeholders like `{{EXPIRED_USER}}` rather than hardcoding names.
 
 ### 3) Risk-Based Prioritization
 
@@ -137,6 +140,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Include positive, negative, boundary, error-handling, and recovery flows.
 - Add non-functional coverage only when relevant: performance, security, compatibility, accessibility, localization.
 - For mobile/client features, include offline/poor-network and app lifecycle transitions when applicable.
+- Explicitly separate UI tests from API tests where possible.
 
 ### 5) Write Cases with Templates
 
@@ -145,32 +149,35 @@ If business priority intentionally overrides score mapping, record the rationale
   - `assets/templates/TC-US-template.md` for single story scope.
 - Follow the template structure exactly.
 - Build the traceability matrix (AC → TC IDs) as test cases are finalized.
-- Keep steps atomic and expected results observable.
+- **Step vs. Result Separation:**
+  - **Steps:** Strictly actions (Click, Enter, Select, Call API). No verification verbs here.
+  - **Expected Results:** Strictly verifications (Verify, Check, Validate, Assert).
+- **Test Data Abstraction:** Use abstract placeholders (e.g., `{{VALID_USER_EMAIL}}`, `{{INVALID_PASSWORD}}`) instead of hardcoded strings unless the specific string is the test case (e.g., "Testing 'admin' username").
+- Keep steps atomic and reproducible (aim for 3-8 steps per case).
 - Save output into the mandatory `testcases/` subdirectory.
 
 ### 6) Quality Gate Before Handoff
 
-- Forward traceability: every AC maps to at least one TC.
-- Backward traceability: every TC maps to an AC ID documented in source material.
-- Risk traceability: every `P0/P1` risk has at least one mitigating TC linked in the risk table.
-- Every test case has clear preconditions, data, and pass/fail oracle.
-- Priority and type are assigned.
-- No placeholder token such as `XX` remains in IDs or file metadata.
-- Duplicate/overlapping cases are merged.
-- Open questions and assumptions are listed.
+- **Forward Traceability:** Every AC maps to at least one TC.
+- **Backward Traceability:** Every TC maps to an AC ID documented in source material.
+- **Risk Traceability:** Every `P0/P1` risk has at least one mitigating TC linked in the risk table.
+- **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
+- **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
+- **Independence:** Verify test cases do not rely on the state left by a previous test case.
+- **Completeness:** Every test case has clear preconditions, data, and pass/fail oracle.
+- **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
 
 ## Test Case Design Rules
 
-- Use deterministic wording. Avoid ambiguous verbs such as "works correctly".
-- Expected results must be observable in UI/API/log/event/state.
-- Prefer one assertion theme per case; split when a case becomes too broad.
-- Keep IDs stable (`TC-US25-FUNC-001`, `TC-SP02-NEG-003`).
-- Steps should be reproducible and concise (usually 3-8 steps per case).
-- Each test case must be independently executable; do not rely on another test case's side effects or execution order.
-- Preconditions should describe system state, not just "logged in".
-- Do not fabricate requirements, APIs, or behaviors not present in the source or referenced docs.
-- Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
-- For negative/error cases, expected result must include both user-visible behavior and side-effect checks (for example, "request rejected and no data mutation").
+- **Use Deterministic Wording:** Avoid ambiguous verbs such as "works correctly", "as expected", or "properly".
+- **Observability:** Expected results must be observable in UI/API/log/event/state.
+- **Single Assertion Theme:** Prefer one verification goal per case; split when a case becomes too broad.
+- **Stable IDs:** Keep IDs stable (`TC-US25-FUNC-001`, `TC-SP02-NEG-003`).
+- **Reproducibility:** Steps must be clear enough for a new team member to execute without asking questions.
+- **Preconditions:** Describe system state (e.g., "User A exists and has 0 balance"), not just "logged in".
+- **No Fabrication:** Do not invent requirements, APIs, or behaviors not present in the source or referenced docs.
+- **Automation Tagging:** Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
+- **Negative Testing:** For error cases, verify *both* the error message *and* that the state did not change (e.g., "Error 'Invalid ID' shown AND record was not deleted from DB").
 
 ## Definition of Done
 
