@@ -100,6 +100,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
 - Identify all acceptance criteria in scope.
+- If acceptance criteria are missing or ambiguous, do not invent them; record the gap and request clarification.
 - Check for related design/requirements docs referenced in the source.
 - If any critical input is missing, state assumptions explicitly before proceeding.
 
@@ -142,6 +143,7 @@ If business priority intentionally overrides score mapping, record the rationale
 ### 6) Quality Gate Before Handoff
 
 - Every AC is traced.
+- Every TC maps to an AC ID documented in source material.
 - Every test case has clear preconditions, data, and pass/fail oracle.
 - Priority and type are assigned.
 - No placeholder token such as `XX` remains in IDs or file metadata.
@@ -156,6 +158,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Keep IDs stable (`TC-US25-FUNC-001`, `TC-SP02-NEG-003`).
 - Steps should be reproducible and concise (usually 3-8 steps per case).
 - Preconditions should describe system state, not just "logged in".
+- Do not fabricate requirements, APIs, or behaviors not present in the source or referenced docs.
 - Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
 - For negative/error cases, expected result must include both user-visible behavior and side-effect checks (for example, "request rejected and no data mutation").
 

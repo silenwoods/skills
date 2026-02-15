@@ -72,6 +72,7 @@
 ## 10. Execution Checklist
 
 - [ ] All ACs mapped to TCs
+- [ ] No fabricated AC/requirements; every TC maps to documented AC IDs
 - [ ] P0/P1 complete
 - [ ] Risk score and priority are consistent
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
