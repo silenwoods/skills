@@ -1,38 +1,41 @@
 ---
 name: writing-test-cases
-description: Use when sprint or user-story test artifacts must be written/reviewed in markdown with AC traceability, risk-based priority, and standardized storage under a testcases directory
+description: Use when sprint or user-story test artifacts must be written/reviewed in markdown with requirement traceability, risk-based priority, and standardized storage under a testcases directory
 ---
 
 # Writing Test Cases
 
 ## Overview
 
-Generate execution-ready test cases from a sprint file or a single user story using consistent quality gates: requirement traceability, risk-based priority, and measurable pass/fail criteria.
+Generate or review execution-ready test cases from a sprint file or a single user story using consistent quality gates: requirement traceability, risk-based priority, and measurable pass/fail criteria.
 
-**Announce at start:** "I'm using the writing-test-cases skill to produce sprint/user-story test cases."
+**Announce at start:** "I'm using the writing-test-cases skill to generate/review sprint and user-story test cases."
 
 **Required resources (read before writing):**
 - Sprint template: `assets/templates/TC-sprint-template.md`
 - Story template: `assets/templates/TC-US-template.md`
 
-When writing test cases, always read the relevant template first.
+In Generation Mode, always read the relevant template first.
 
 ## Trigger Format
 
 ```
 write test cases for <sprint-xx|US-xx> from <path/to/source.md>
+review test cases <path/to/testcases/TC-*.md> against <path/to/source.md>
 ```
 
 Examples:
 
 - `write test cases for sprint-02 from docs/agile-plans/2026-02-06-checkout/sprint-02.md`
 - `write test cases for US-25 from docs/agile-plans/2026-02-06-checkout/sprint-02.md`
+- `review test cases docs/agile-plans/2026-02-06-checkout/testcases/TC-US-25.md against docs/agile-plans/2026-02-06-checkout/sprint-02.md`
 
 ## When to Use
 
 Use this skill when:
 - A sprint file (for example `sprint-02.md`) must be converted into test cases.
 - A specific user story (for example `US-25`) needs isolated test cases.
+- Existing markdown test cases need a structured quality review before implementation or release.
 - The team needs a reviewable markdown test artifact before implementation or release.
 
 Do not use this skill for:
@@ -79,6 +82,7 @@ Do not use this skill for:
 - Story TC ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>` (example: `TC-US25-NEG-003`).
 - In templates, `XX` is a placeholder. Replace it with real sprint/story numbers before handoff.
 - AC IDs should be stable and explicit (`AC-01`, `AC-02`, ...).
+- When non-functional requirements are explicit in source docs, use stable IDs (`NFR-01`, `NFR-02`, ...).
 - Risk IDs should be stable (`R-01`, `R-02`, ...).
 - Keep one TC ID format per file. Do not mix styles like `TC-US-25-*` and `TC-US25-*`.
 
@@ -98,13 +102,22 @@ If business priority intentionally overrides score mapping, record the rationale
 
 ## Workflow
 
+### Mode Selection
+
+- Use **Generation Mode** when the trigger starts with `write test cases for ...`.
+- Use **Review Mode** when the trigger starts with `review test cases ... against ...`.
+
+### Generation Mode
+
 ### 0) Preflight Validation
 
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
-- Identify all acceptance criteria in scope.
+- Identify all in-scope requirement IDs (`AC`/`NFR`).
 - **Check for existing test artifacts** in `testcases/` to avoid duplication.
-- If ALL acceptance criteria are missing, do not invent them; stop and request clarification — there is no test basis.
+- If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed.
+- If no testable requirement IDs are present (`AC` and `NFR` both absent), do not invent them; stop and request clarification — there is no test basis.
+- If functional ACs are missing but explicit NFRs exist, proceed with NFR-driven scope and record the AC gap in Open Questions.
 - If SOME acceptance criteria are ambiguous, do not invent the unclear ones; proceed with clear ACs, record ambiguous ones in Open Questions, and flag partial coverage in the Handoff Summary.
 - Check for related design/requirements docs referenced in the source.
 - For non-AC context gaps (environment details, test data, tooling), state assumptions explicitly and proceed.
@@ -114,14 +127,16 @@ If business priority intentionally overrides score mapping, record the rationale
 - Read the source sprint or user story file in full.
 - Extract:
   - Story/sprint IDs and titles.
-  - Acceptance criteria (prefer Given/When/Then if present).
-  - Dependencies, constraints, and non-functional requirements (NFRs).
+  - Functional requirements (`AC-xx`, prefer Given/When/Then if present).
+  - Non-functional requirements (`NFR-xx`) when explicitly documented.
+  - Dependencies and constraints.
   - Environment notes (platforms, API endpoints, auth model, locales, device matrix if mobile).
+- For each explicit NFR, capture measurable pass criteria from source docs (latency/error rate/accessibility conformance level/etc.). If criteria are missing, record an Open Question instead of inventing thresholds.
 - Collect supplementary context from related docs: `docs/requirements`, `docs/design`, `docs/design/specs`, `docs/design/proto`, or any paths referenced in the source.
 
 ### 2) Scope and Test Planning
 
-- For each acceptance criterion, draft candidate test ideas (what to verify, expected coverage types).
+- For each in-scope requirement ID (`AC`/`NFR`), draft candidate test ideas (what to verify, expected coverage types).
 - Apply test design techniques to identify cases systematically:
   - **Equivalence Partitioning:** Divide inputs into valid/invalid classes. Test one representative value from each.
   - **Boundary Value Analysis:** Test at boundaries (min, max, min-1, max+1).
@@ -157,6 +172,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Add non-functional coverage only when relevant: performance, security, accessibility (A11Y/WCAG), compatibility, localization.
 - For mobile/client features, include offline/poor-network and app lifecycle transitions when applicable.
 - Explicitly separate UI tests from API tests where possible.
+- For NFR-related tests (especially PERF/SEC/A11Y), expected outcomes must be measurable and auditable; avoid qualitative wording such as "fast enough" or "looks accessible".
 - **Sprint scope only — Cross-Story Integration:** Identify interaction seams between stories (e.g., US-25 adds to cart, US-26 checks out). Design integration test cases that verify end-to-end data flow across story boundaries. Place these in the sprint-level test file with AC IDs from both stories.
 
 ### 5) Write Cases with Templates
@@ -165,7 +181,7 @@ If business priority intentionally overrides score mapping, record the rationale
   - `assets/templates/TC-sprint-template.md` for sprint scope.
   - `assets/templates/TC-US-template.md` for single story scope.
 - Follow the template structure exactly.
-- Build the traceability matrix (AC → TC IDs) as test cases are finalized.
+- Build the traceability matrix (`AC/NFR` → TC IDs) as test cases are finalized.
 - **Step vs. Result Separation:**
   - **Steps:** Strictly actions (Click, Enter, Select, Call API). No verification verbs here.
   - **Expected Results:** Strictly verifications (Verify, Check, Validate, Assert).
@@ -175,15 +191,34 @@ If business priority intentionally overrides score mapping, record the rationale
 
 ### 6) Quality Gate Before Handoff
 
-- **Forward Traceability:** Every AC maps to at least one TC.
-- **Backward Traceability:** Every TC maps to an AC ID documented in source material.
+- **Forward Traceability:** Every in-scope requirement (`AC`/`NFR`) maps to at least one TC.
+- **Backward Traceability:** Every TC maps to at least one documented requirement ID (`AC` or `NFR`).
 - **Risk Traceability:** Every `P0/P1` risk has at least one mitigating TC linked in the risk table.
 - **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
 - **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
 - **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
 - **Completeness:** Every test case has clear preconditions, data, and pass/fail oracle.
+- **NFR Measurability:** PERF/SEC/A11Y/I18N expectations use explicit thresholds or objective criteria from requirements.
 - **Smoke Subset:** At least one `[SMOKE]` tagged case per critical-path AC for rapid deployment checks.
 - **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
+
+### Review Mode
+
+When trigger is `review test cases ... against ...`, do not regenerate test cases first. Evaluate the existing artifact with the same quality gates:
+
+1. Validate input files:
+   - Test case file exists and matches naming/storage conventions.
+   - Source file exists and contains referenced AC/NFR IDs.
+2. Run the quality gate checklist from Step 6 against the existing file.
+3. Record findings by severity:
+   - `Critical`: Missing traceability for P0/P1 scope, fabricated requirements, or non-verifiable expected results on release-critical paths.
+   - `Major`: Wrong priority/risk linkage, unclear preconditions, cleanup omissions causing state leakage.
+   - `Minor`: Wording/style issues that do not block execution.
+4. For each finding, provide:
+   - `Location` (section/table row),
+   - `Evidence` (what violates which rule),
+   - `Fix Recommendation` (specific rewrite action).
+5. If requested to fix, patch in place and re-run review checks until no Critical/Major remain (or explicitly accepted as risk).
 
 ## Test Case Design Rules
 
@@ -194,6 +229,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Reproducibility:** Steps must be clear enough for a new team member to execute without asking questions.
 - **Preconditions:** Describe system state (e.g., "User A exists and has 0 balance"), not just "logged in".
 - **No Fabrication:** Do not invent requirements, APIs, or behaviors not present in the source or referenced docs.
+- **Requirement Mapping:** Every test case must map to at least one documented requirement ID (`AC-xx` or `NFR-xx`).
 - **Automation Tagging:** Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
 - **Negative Testing:** For error cases, verify *both* the error message *and* that the state did not change (e.g., "Error 'Invalid ID' shown AND record was not deleted from DB").
 - **Post-conditions / Cleanup:** When a test case modifies shared state (creates records, changes settings, consumes limited resources), document the expected post-condition and required cleanup action so subsequent tests start from a known state. Format: add a Cleanup note in the Preconditions cell (e.g., "Preconditions: User A exists with balance 100 | Cleanup: Reset balance to 100 after test").
@@ -204,24 +240,36 @@ If business priority intentionally overrides score mapping, record the rationale
 
 ## Definition of Done
 
-This skill output is done only when:
+Generation output is done only when:
 - Required markdown file exists with the correct naming format.
 - File path is under a `testcases/` subdirectory.
 - No placeholder token such as `XX` remains in IDs or file metadata.
-- Traceability matrix is complete.
+- Traceability matrix is complete for all in-scope `AC/NFR`.
 - Critical path has `P0/P1` coverage.
 - Risk table includes impact, likelihood, score, and priority.
 - Every `P0/P1` risk is linked to at least one mitigating TC.
 - Risks, assumptions, and out-of-scope notes are documented.
 
+Review output is done only when:
+- Reviewed file(s) and source file(s) are explicitly listed.
+- Findings are classified by `Critical/Major/Minor` with location and evidence.
+- All `Critical`/`Major` findings are either fixed or explicitly marked as accepted risk by stakeholders.
+- Coverage and risk-impact summary is included.
+
 ## Handoff Summary
 
 After generating test case files, report:
-- Files produced (path and scope).
+- Files produced/updated (path and scope).
 - Total test case count, broken down by type and priority.
-- AC coverage status (all mapped, or gaps noted).
+- Requirement coverage status (`AC/NFR` all mapped, or gaps noted).
 - Top risks and their mitigating test cases.
 - Open questions or assumptions requiring stakeholder input.
+
+After reviewing existing test case files, report:
+- Files reviewed (path and scope).
+- Finding count by severity (`Critical/Major/Minor`).
+- Coverage/risk gaps that block release confidence.
+- Concrete fixes applied (if any) and remaining accepted risks.
 
 ## Resources
 

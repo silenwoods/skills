@@ -5,7 +5,7 @@ This skill applies widely accepted practices from major testing standards and in
 ## Core Principles Adopted
 
 1. Requirement traceability
-- Every acceptance criterion should be linked to one or more test cases.
+- Every in-scope requirement (`AC`/`NFR`) should be linked to one or more test cases.
 - Prevents untested scope and supports audit/review.
 
 2. Risk-based testing
@@ -20,6 +20,7 @@ This skill applies widely accepted practices from major testing standards and in
 4. Balanced coverage
 - Include positive, negative, boundary, and exception/recovery scenarios.
 - Add non-functional tests only when tied to story scope and risk.
+- Use measurable outcomes for non-functional checks (thresholds or objective compliance criteria).
 
 5. Reviewability and maintainability
 - Stable case IDs, consistent naming, and duplicate control.
@@ -34,6 +35,10 @@ This skill applies widely accepted practices from major testing standards and in
 7. Automation decision criteria
 - **Automate:** Stable requirements, frequent execution (regression/CI), data-intensive, cross-browser/cross-platform, pure API, deterministic.
 - **Keep manual:** Exploratory, UX/visual judgment, one-time verification, rapidly changing requirements, low ROI.
+
+8. Structured review mode
+- Review existing test artifacts against source requirements before release.
+- Classify findings by severity (`Critical/Major/Minor`) and provide location + evidence + concrete fix action.
 
 ## Suggested Priority Policy
 
@@ -106,6 +111,7 @@ Systematically derive negative cases from these categories (select relevant subs
 - Sprint test case ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>`
 - User story test case ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>`
 - AC ID: `AC-01`, `AC-02`, ...
+- NFR ID: `NFR-01`, `NFR-02`, ...
 - Risk ID: `R-01`, `R-02`, ...
 
 ## Public References

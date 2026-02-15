@@ -19,6 +19,8 @@
 ## 3. Test Strategy
 
 - Levels: `API / Integration / E2E / Manual`
+- NFR Targets (only when in scope):
+  - `<NFR-01: measurable target, e.g., p95 latency <= 500ms>`
 - Focus Risks:
   - `<risk-1>`
   - `<risk-2>`
@@ -45,14 +47,15 @@
 
 ## 6. Traceability Matrix
 
-| AC ID | Acceptance Criterion | Related TC IDs | Coverage Types | Highest Priority |
+| Req ID (AC/NFR) | Requirement | Related TC IDs | Coverage Types | Highest Priority |
 |---|---|---|---|---|
 | AC-01 | `<criterion>` | `TC-SPXX-FUNC-001, TC-SPXX-NEG-002` | `FUNC, NEG` | P0 |
 | AC-02 | `<criterion>` | `TC-SPXX-BND-003` | `BND` | P1 |
+| NFR-01 | `<measurable non-functional requirement>` | `TC-SPXX-PERF-020` | `PERF` | P1 |
 
 ## 7. Test Cases
 
-| TC ID | AC IDs | US ID | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
+| TC ID | Req IDs (AC/NFR) | US ID | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
 |---|---|---|---|---|---|---|---|---|---|
 | TC-SPXX-FUNC-001 | AC-01 | US-XX | FUNC | P0 | `<explicit system state>` | `<input>` | `1) ... 2) ...` | `<observable success in UI/API/state>` | Yes (API) |
 | TC-SPXX-NEG-002 | AC-01 | US-XX | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<error surfaced and no side effect>` | Yes (Integration) |
@@ -62,7 +65,7 @@
 
 _Test cases that verify data flow and interactions across story boundaries within this sprint. Skip this section if no cross-story interactions exist._
 
-| TC ID | Source US IDs | AC IDs | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
+| TC ID | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
 |---|---|---|---|---|---|---|---|---|---|
 | TC-SPXX-E2E-010 | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | E2E | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
 
@@ -82,11 +85,12 @@ _Test cases that verify data flow and interactions across story boundaries withi
 
 ## 11. Execution Checklist
 
-- [ ] All ACs mapped to TCs
-- [ ] No fabricated AC/requirements; every TC maps to documented AC IDs
+- [ ] All in-scope requirements (AC/NFR) mapped to TCs
+- [ ] No fabricated requirements; every TC maps to documented AC/NFR IDs
 - [ ] P0/P1 complete
 - [ ] Risk score and priority are consistent
 - [ ] Every P0/P1 risk links to at least one mitigating TC
+- [ ] NFR expectations are measurable (threshold/objective criteria present) or explicitly marked as open question
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
