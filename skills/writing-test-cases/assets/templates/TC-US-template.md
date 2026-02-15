@@ -60,6 +60,7 @@
 - [ ] No fabricated AC/requirements; every TC maps to documented AC IDs
 - [ ] P0/P1 complete
 - [ ] Risk score and priority are consistent
+- [ ] Every P0/P1 risk links to at least one mitigating TC
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
 - [ ] Preconditions reproducible
 - [ ] Expected results observable

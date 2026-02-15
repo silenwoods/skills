@@ -100,7 +100,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
 - Identify all acceptance criteria in scope.
-- If acceptance criteria are missing or ambiguous, do not invent them; record the gap in Open Questions and request clarification before proceeding.
+- If acceptance criteria are missing or ambiguous, do not invent them; record the gap in Open Questions, request clarification, and stop test-case generation until clarified.
 - Check for related design/requirements docs referenced in the source.
 - For non-AC context gaps (environment details, test data, tooling), state assumptions explicitly and proceed.
 
@@ -121,6 +121,8 @@ If business priority intentionally overrides score mapping, record the rationale
   - Equivalence partitioning: divide inputs/conditions into valid and invalid classes, select representative values.
   - Boundary value analysis: test at and around class boundaries (min, max, min-1, max+1).
   - Decision tables: enumerate condition combinations for multi-condition business rules.
+  - State transition testing: verify valid/invalid transitions when entities have lifecycle/status changes.
+  - Pairwise/combinatorial sampling: reduce explosion for multi-parameter combinations while preserving interaction coverage.
 - This is a planning sketch; the formal traceability matrix is built in Step 5.
 
 ### 3) Risk-Based Prioritization
@@ -149,6 +151,7 @@ If business priority intentionally overrides score mapping, record the rationale
 
 - Forward traceability: every AC maps to at least one TC.
 - Backward traceability: every TC maps to an AC ID documented in source material.
+- Risk traceability: every `P0/P1` risk has at least one mitigating TC linked in the risk table.
 - Every test case has clear preconditions, data, and pass/fail oracle.
 - Priority and type are assigned.
 - No placeholder token such as `XX` remains in IDs or file metadata.
@@ -176,6 +179,7 @@ This skill output is done only when:
 - Traceability matrix is complete.
 - Critical path has `P0/P1` coverage.
 - Risk table includes impact, likelihood, score, and priority.
+- Every `P0/P1` risk is linked to at least one mitigating TC.
 - Risks, assumptions, and out-of-scope notes are documented.
 
 ## Handoff Summary

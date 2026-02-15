@@ -55,6 +55,14 @@ This skill applies widely accepted practices from major testing standards and in
 - `COMP` compatibility
 - `I18N` localization/internationalization
 
+## Suggested Test Design Techniques
+
+- Equivalence Partitioning (EP): representative values for valid/invalid classes.
+- Boundary Value Analysis (BVA): values at and around limits.
+- Decision Table Testing: rule combination coverage for multi-condition logic.
+- State Transition Testing: valid/invalid status transitions and guard conditions.
+- Pairwise/Combinatorial Testing: practical interaction coverage when parameter combinations are large.
+
 ## Suggested ID Convention
 
 - Sprint file name: `TC-sprint-<2-digit>.md`
