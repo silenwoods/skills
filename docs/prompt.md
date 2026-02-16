@@ -27,3 +27,11 @@
 Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
 
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
+
+## 6
+
+codex: writing-test-cases skill, 写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。请修改writing-test-cases skill，符合这个要求。
+
+## 7
+
+opus: writing-test-cases skill, 写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。专家已经对writing-test-cases skill进行了修改和git提交，符合这个要求。请检查git的提交，查看是否有什么问题、遗漏，如果有，请完善。
