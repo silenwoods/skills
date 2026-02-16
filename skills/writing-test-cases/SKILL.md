@@ -196,7 +196,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Follow the template structure exactly.
 - For sprint-level triggers, generate in this order:
   1) `TC-US-xx.md` files for each in-scope story's local scenarios.
-  2) `TC-sprint-xx.md` to index the story files and contain cross-story scenarios. If no cross-story scenarios exist, list them as N/A.
+  2) `TC-sprint-xx.md` to index the story files and contain cross-story/sprint-level scenarios. If no cross-story/sprint-level scenarios exist, keep the index section and mark sprint-level scenario sections as `N/A` (do not fabricate cases).
 - Build traceability as cases are finalized:
   - In `TC-US-xx.md`: map story-local `AC/NFR` to `TC-US...` IDs.
   - In `TC-sprint-xx.md`: map cross-story/sprint-level `AC/NFR` to `TC-SP...` IDs, and reference related `TC-US...` IDs where needed.
@@ -214,6 +214,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Risk Traceability:** Every `P0/P1` risk has at least one mitigating TC linked in the risk table.
 - **Placement Correctness:** Story-local scenarios exist only in `TC-US-xx.md`; `TC-sprint-xx.md` contains only cross-story/sprint-level scenarios.
 - **Sprint Split Completeness (sprint input only):** Every in-scope story has a dedicated `TC-US-xx.md` file (new or updated).
+- **No Forced Cross-Story Cases:** When no cross-story/sprint-level requirement exists, `TC-sprint-xx.md` keeps the story index and marks sprint-level scenario sections as `N/A` instead of inventing scenarios.
 - **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
 - **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
 - **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
@@ -284,7 +285,7 @@ After generating test case files, report:
 - Files produced/updated (path and scope).
 - For sprint-level triggers, include split summary:
   - Story-local files: list of `TC-US-xx.md`.
-  - Sprint file: `TC-sprint-xx.md` (index + cross-story tests).
+  - Sprint file: `TC-sprint-xx.md` (index + cross-story/sprint-level tests, or `N/A` in scenario sections when no such scope exists).
 - Total test case count, broken down by type and priority.
 - Requirement coverage status (`AC/NFR` all mapped, or gaps noted).
 - Top risks and their mitigating test cases.

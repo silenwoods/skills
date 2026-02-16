@@ -42,7 +42,8 @@ This skill applies widely accepted practices from major testing standards and in
 
 9. Sprint artifact split discipline
 - For sprint inputs, keep single-story scenarios in `TC-US-xx.md` per story.
-- Use `TC-sprint-xx.md` to index all story files and contain cross-story scenarios only.
+- Use `TC-sprint-xx.md` to index all story files and contain cross-story/sprint-level scenarios only.
+- If no cross-story/sprint-level scenarios exist, keep the index and mark sprint-level scenario sections as `N/A` instead of inventing test cases.
 - Avoid duplicating the same scenario across story-level and sprint-level files.
 
 ## Suggested Priority Policy

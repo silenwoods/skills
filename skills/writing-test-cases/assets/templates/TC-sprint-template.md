@@ -56,12 +56,16 @@ _Use this file only for cross-user-story and sprint-level test cases. Story-loca
 
 ## 7. Cross-Story / Sprint-Level Traceability Matrix
 
+_If no cross-story/sprint-level requirements exist in this sprint, keep this section and replace data rows with a single `N/A` row._
+
 | Req ID (AC/NFR) | Source US IDs | Requirement | Related Sprint TC IDs | Coverage Types | Highest Priority |
 |---|---|---|---|---|---|
 | AC-01 | `US-XX, US-YY` | `<cross-story acceptance criterion>` | `TC-SPXX-FUNC-010` | `FUNC` | P0 |
 | NFR-01 | `US-XX, US-YY` | `<sprint-level measurable NFR>` | `TC-SPXX-PERF-020` | `PERF` | P1 |
 
 ## 8. Sprint-Level Cross-Story Test Cases
+
+_If no cross-story/sprint-level scenarios exist, replace data rows with a single `N/A` row and explain why in Open Questions and Assumptions._
 
 | TC ID | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -96,7 +100,7 @@ _Use this file only for cross-user-story and sprint-level test cases. Story-loca
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] Cross-story integration seams identified and covered (or marked N/A)
-- [ ] At least one `[SMOKE]` tagged case per critical-path cross-story AC
+- [ ] At least one `[SMOKE]` tagged case per critical-path cross-story AC (or explicitly marked N/A when no cross-story AC exists)
 - [ ] State-modifying tests include cleanup notes
 - [ ] Assumptions documented
 
