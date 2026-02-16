@@ -81,6 +81,7 @@ Do not use this skill for:
 ### Scenario-to-file placement rule (mandatory)
 - If a test scenario verifies behavior within exactly one user story, place it in that story's `TC-US-xx.md`.
 - If a test scenario depends on two or more user stories, or validates sprint-level orchestration, place it in `TC-sprint-xx.md`.
+- In `TC-US-xx.md`, keep scope isolated to one story: each case should reference only that story's `AC/NFR`. If the scenario must reference another story's requirement, move it to `TC-sprint-xx.md`.
 - Do not place single-story scenarios in `TC-sprint-xx.md`.
 - Do not duplicate the same scenario in both files; keep one owner file and reference related IDs from the other artifact when needed.
 
@@ -221,6 +222,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Backward Traceability:** Every TC maps to at least one documented requirement ID (`AC` or `NFR`).
 - **Risk Traceability:** Every `P0/P1` risk has at least one mitigating TC linked in the risk table.
 - **Placement Correctness:** Story-local scenarios exist only in `TC-US-xx.md`; `TC-sprint-xx.md` contains only cross-story/sprint-level scenarios.
+- **US File Isolation:** In each `TC-US-xx.md`, all scenarios map only to that story's `AC/NFR`; cross-story scenarios are moved to `TC-sprint-xx.md`.
 - **Sprint Split Completeness (sprint input only):** Every in-scope story has a dedicated `TC-US-xx.md` file (new or updated).
 - **No Forced Cross-Story Cases:** When no cross-story/sprint-level requirement exists, `TC-sprint-xx.md` keeps the story index and marks sprint-level scenario sections as `N/A` instead of inventing scenarios.
 - **Title Quality:** Every TC has a concise, searchable title that clearly states the verification intent.
@@ -245,7 +247,7 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
    - Source file exists and contains referenced AC/NFR IDs.
 2. Run the quality gate checklist from Step 6 against the existing file.
 3. Record findings by severity:
-   - `Critical`: Missing traceability for P0/P1 scope, fabricated requirements, or non-verifiable expected results on release-critical paths.
+   - `Critical`: Missing traceability for P0/P1 scope, fabricated requirements, placement violations (single-story scenario in `TC-sprint-xx.md` or cross-story scenario in `TC-US-xx.md`), or non-verifiable expected results on release-critical paths.
    - `Major`: Wrong priority/risk linkage, unclear preconditions, cleanup omissions causing state leakage.
    - `Minor`: Wording/style issues that do not block execution.
 4. For each finding, provide:
@@ -265,6 +267,7 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 - **Preconditions:** Describe system state (e.g., "User A exists and has 0 balance"), not just "logged in".
 - **No Fabrication:** Do not invent requirements, APIs, or behaviors not present in the source or referenced docs.
 - **Requirement Mapping:** Every test case must map to at least one documented requirement ID (`AC-xx` or `NFR-xx`).
+- **Story Isolation:** In `TC-US-xx.md`, each case should map only to that story's requirements; cross-story flows belong to `TC-sprint-xx.md`.
 - **Case Titles:** Use concise, verb-led titles with domain keywords so cases are searchable and scannable.
 - **Coverage Emphasis:** After baseline happy-path coverage is present, prioritize negative/boundary/error/recovery cases because they catch most release defects.
 - **Keywords/Tags:** Use 2-5 comma-separated keywords per test case (e.g., `payment, checkout, negative, api`). This enables searchability and filtering across the test suite.

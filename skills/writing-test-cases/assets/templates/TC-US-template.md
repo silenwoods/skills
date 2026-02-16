@@ -1,6 +1,6 @@
 # TC-US-XX
 
-_Use this file for test cases scoped to a single user story._
+_Use this file for test cases scoped to a single user story. If a scenario spans multiple user stories, move it to `TC-sprint-xx.md`._
 
 ## 1. Document Control
 
@@ -86,6 +86,7 @@ _Use this file for test cases scoped to a single user story._
 - [ ] NFR expectations are measurable (threshold/objective criteria present) or explicitly marked as open question
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
 - [ ] `Module/Feature` and `Test Environment` are filled or explicitly marked `N/A`
+- [ ] Every case in this file maps only to `US-XX` requirements (no cross-story scenarios)
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] At least one case per critical-path AC tagged with `Smoke` in `Keywords/Tags`
