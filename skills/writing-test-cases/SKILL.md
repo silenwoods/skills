@@ -137,6 +137,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Read the source sprint or user story file in full.
 - Extract:
   - Story/sprint IDs and titles.
+  - Module/feature context when explicitly provided in source docs.
   - Functional requirements (`AC-xx`, prefer Given/When/Then if present).
   - Non-functional requirements (`NFR-xx`) when explicitly documented.
   - Dependencies and constraints.
@@ -178,6 +179,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Score each scenario by impact x likelihood.
 - Assign priority (`P0`, `P1`, `P2`, `P3`).
 - Ensure `P0/P1` cover critical path, auth/security, and data integrity.
+- After each AC has baseline happy-path coverage, prioritize `NEG/BND/ERR/RCV` cases before adding extra positive variants.
 
 ### 4) Design Coverage
 
@@ -200,6 +202,9 @@ If business priority intentionally overrides score mapping, record the rationale
 - Build traceability as cases are finalized:
   - In `TC-US-xx.md`: map story-local `AC/NFR` to `TC-US...` IDs.
   - In `TC-sprint-xx.md`: map cross-story/sprint-level `AC/NFR` to `TC-SP...` IDs, and reference related `TC-US...` IDs where needed.
+- Fill context/search metadata when available from source docs:
+  - `Module/Feature` and `Test Environment` at file level.
+  - `Keywords/Tags` per test case row (prefer 2-5 concise, domain-relevant terms).
 - For each TC row, include a concise `Title` that is verb-led and searchable (for example, "Reject expired token during wallet login").
 - Keep execution-tracking fields in the artifact (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) as optional runtime metadata; fill them only when execution happens.
 - **Step vs. Result Separation:**
@@ -219,6 +224,8 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Sprint Split Completeness (sprint input only):** Every in-scope story has a dedicated `TC-US-xx.md` file (new or updated).
 - **No Forced Cross-Story Cases:** When no cross-story/sprint-level requirement exists, `TC-sprint-xx.md` keeps the story index and marks sprint-level scenario sections as `N/A` instead of inventing scenarios.
 - **Title Quality:** Every TC has a concise, searchable title that clearly states the verification intent.
+- **Metadata Completeness:** `Module/Feature` and `Test Environment` are filled when available from source docs, otherwise explicitly marked `N/A`.
+- **Tag Quality:** Every TC row has concise, searchable `Keywords/Tags` aligned to scenario intent.
 - **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
 - **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
 - **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
@@ -259,6 +266,8 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 - **No Fabrication:** Do not invent requirements, APIs, or behaviors not present in the source or referenced docs.
 - **Requirement Mapping:** Every test case must map to at least one documented requirement ID (`AC-xx` or `NFR-xx`).
 - **Case Titles:** Use concise, verb-led titles with domain keywords so cases are searchable and scannable.
+- **Coverage Emphasis:** After baseline happy-path coverage is present, prioritize negative/boundary/error/recovery cases because they catch most release defects.
+- **Keywords/Tags:** Add 2-5 concise domain tags per case so test suites stay searchable (for example, `wallet-login`, `expired-token`, `ios`).
 - **Automation Tagging:** Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
 - **Negative Testing:** For error cases, verify *both* the error message *and* that the state did not change (e.g., "Error 'Invalid ID' shown AND record was not deleted from DB").
 - **Post-conditions / Cleanup:** When a test case modifies shared state (creates records, changes settings, consumes limited resources), document the expected post-condition and required cleanup action so subsequent tests start from a known state. Format: add a Cleanup note in the Preconditions cell (e.g., "Preconditions: User A exists with balance 100 | Cleanup: Reset balance to 100 after test").
@@ -276,6 +285,7 @@ Generation output is done only when:
 - Required markdown file(s) exist with the correct naming format.
 - File path is under a `testcases/` subdirectory.
 - No placeholder token such as `XX` remains in IDs or file metadata.
+- Context metadata (`Module/Feature`, `Test Environment`) is filled when known, otherwise explicitly marked `N/A`.
 - Traceability matrix is complete for all in-scope `AC/NFR`.
 - For sprint-level triggers, each in-scope story has a `TC-US-xx.md` file and story-local scenarios are not stored in `TC-sprint-xx.md`.
 - `TC-sprint-xx.md` is present and contains the index of story-level files.

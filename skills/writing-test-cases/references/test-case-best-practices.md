@@ -29,6 +29,7 @@ This skill applies widely accepted practices from major testing standards and in
 6. Reviewability and maintainability
 - Stable case IDs, consistent naming, and duplicate control.
 - Track automation candidates to accelerate regression building.
+- Add concise, searchable `Keywords/Tags` (typically 2-5 per case) to improve filtering and triage.
 - **Data Abstraction:** Use placeholders (e.g., `{{VALID_USER}}`) instead of hardcoded data to ensure tests are environment-agnostic.
 
 7. Post-conditions and test independence
@@ -52,6 +53,7 @@ This skill applies widely accepted practices from major testing standards and in
 
 11. Execution readiness metadata
 - Keep a concise, searchable title for each test case row.
+- Keep context metadata fields (`Module/Feature`, `Test Environment`) populated from source docs; when unavailable, mark `N/A` explicitly.
 - Maintain optional execution metadata fields (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) in artifacts for test-run traceability.
 - When execution metadata is filled, failed cases should link `Defect ID`; executed high-priority (`P0/P1`) cases should keep evidence path when required by policy.
 

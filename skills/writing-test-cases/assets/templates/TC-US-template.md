@@ -6,12 +6,14 @@ _Use this file for test cases scoped to a single user story._
 
 - US ID: `US-XX`
 - Story Title: `<title>`
+- Module/Feature: `<module / capability>`
 - Source File: `<path/to/source.md>`
 - Version: `v1.0`
 - Author: `<name>`
 - Reviewer: `<name>`
 - Updated At: `<YYYY-MM-DD>`
 - Test Phase: `<Smoke/Functional/Integration/System/Regression/UAT>`
+- Test Environment: `<iOS 18 / Android 15 / API staging / Web Chrome 122>`
 
 ## 2. Related Context
 
@@ -51,12 +53,12 @@ _Use this file for test cases scoped to a single user story._
 
 ## 6. Test Cases
 
-| TC ID | Title | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
-|---|---|---|---|---|---|---|---|---|---|
-| TC-USXX-FUNC-001 | `<Allow valid user to complete login>` | AC-01 | FUNC | P0 | `<explicit system state>` | `<valid input>` | `1) ... 2) ...` | `<success observable in UI/API/state>` | Yes (E2E) |
-| TC-USXX-NEG-002 | `<Reject invalid input and keep state unchanged>` | AC-01 | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<validation/error surfaced and no side effect>` | Yes (API) |
-| TC-USXX-BND-003 | `<Handle boundary values at min/max limits>` | AC-02 | BND | P1 | `<explicit system state>` | `<min/max>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
-| TC-USXX-RCV-004 | `<Recover gracefully after transient failure>` | AC-02 | RCV | P1 | `<service/network unstable>` | `<retry scenario>` | `1) ... 2) ...` | `<recover or fail gracefully without data loss>` | No |
+| TC ID | Title | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate | Keywords/Tags |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TC-USXX-FUNC-001 | `<Allow valid user to complete login>` | AC-01 | FUNC | P0 | `<explicit system state>` | `<valid input>` | `1) ... 2) ...` | `<success observable in UI/API/state>` | Yes (E2E) | `auth, login, happy-path` |
+| TC-USXX-NEG-002 | `<Reject invalid input and keep state unchanged>` | AC-01 | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<validation/error surfaced and no side effect>` | Yes (API) | `auth, invalid-input, state-integrity` |
+| TC-USXX-BND-003 | `<Handle boundary values at min/max limits>` | AC-02 | BND | P1 | `<explicit system state>` | `<min/max>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) | `boundary, validation, limits` |
+| TC-USXX-RCV-004 | `<Recover gracefully after transient failure>` | AC-02 | RCV | P1 | `<service/network unstable>` | `<retry scenario>` | `1) ... 2) ...` | `<recover or fail gracefully without data loss>` | No | `resilience, retry, network` |
 
 ## 7. Non-Functional (Only If Applicable)
 
@@ -83,10 +85,11 @@ _Use this file for test cases scoped to a single user story._
 - [ ] Every P0/P1 risk links to at least one mitigating TC
 - [ ] NFR expectations are measurable (threshold/objective criteria present) or explicitly marked as open question
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
+- [ ] `Module/Feature` and `Test Environment` are filled or explicitly marked `N/A`
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] At least one `[SMOKE]` tagged case per critical-path AC
-- [ ] Every test case has a concise, searchable title
+- [ ] Every test case has a concise, searchable title and 2-5 relevant `Keywords/Tags`
 - [ ] If execution records are filled, status uses `Pass/Fail/Blocked/Not Executed/N/A`
 - [ ] Failed executions include `Defect ID`; executed P0/P1 cases include evidence path when required
 - [ ] State-modifying tests include cleanup notes

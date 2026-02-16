@@ -5,12 +5,14 @@ _Use this file only for cross-user-story and sprint-level test cases. Story-loca
 ## 1. Document Control
 
 - Sprint: `sprint-XX`
+- Module/Feature: `<cross-story capability group or N/A>`
 - Source File: `<path/to/source.md>`
 - Version: `v1.0`
 - Author: `<name>`
 - Reviewer: `<name>`
 - Updated At: `<YYYY-MM-DD>`
 - Test Phase: `<Smoke/Functional/Integration/System/Regression/UAT>`
+- Keywords/Tags (File): `<checkout-flow, integration, sprint-xx>`
 
 ## 2. Scope
 
@@ -68,10 +70,10 @@ _If no cross-story/sprint-level requirements exist in this sprint, keep this sec
 
 _If no cross-story/sprint-level scenarios exist, replace data rows with a single `N/A` row and explain why in Open Questions and Assumptions._
 
-| TC ID | Title | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
-|---|---|---|---|---|---|---|---|---|---|---|
-| TC-SPXX-FUNC-010 | `<Complete cross-story flow from US-XX to US-YY>` | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | FUNC | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
-| TC-SPXX-PERF-020 | `<Meet sprint-level performance threshold across stories>` | US-XX, US-YY | NFR-01 | PERF | P1 | `<integrated flow available>` | `<load profile>` | `1) ... 2) ...` | `<measurable threshold met>` | Yes (API) |
+| TC ID | Title | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate | Keywords/Tags |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| TC-SPXX-FUNC-010 | `<Complete cross-story flow from US-XX to US-YY>` | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | FUNC | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) | `cross-story, integration, critical-path` |
+| TC-SPXX-PERF-020 | `<Meet sprint-level performance threshold across stories>` | US-XX, US-YY | NFR-01 | PERF | P1 | `<integrated flow available>` | `<load profile>` | `1) ... 2) ...` | `<measurable threshold met>` | Yes (API) | `performance, cross-story, nfr` |
 
 ## 8.1 Execution Records (Optional, Fill During Test Run)
 
@@ -104,11 +106,12 @@ _If no cross-story/sprint-level scenarios exist, replace data rows with a single
 - [ ] Every P0/P1 risk links to at least one mitigating TC
 - [ ] NFR expectations are measurable (threshold/objective criteria present) or explicitly marked as open question
 - [ ] Placeholder tokens (for example `XX`) replaced with real IDs
+- [ ] `Module/Feature` and `Environment` are filled or explicitly marked `N/A`
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] Cross-story integration seams identified and covered (or marked N/A)
 - [ ] At least one `[SMOKE]` tagged case per critical-path cross-story AC (or explicitly marked N/A when no cross-story AC exists)
-- [ ] Every sprint-level test case has a concise, searchable title
+- [ ] Every sprint-level test case has a concise, searchable title and 2-5 relevant `Keywords/Tags`
 - [ ] If execution records are filled, status uses `Pass/Fail/Blocked/Not Executed/N/A`
 - [ ] Failed executions include `Defect ID`; executed P0/P1 cases include evidence path when required
 - [ ] State-modifying tests include cleanup notes
