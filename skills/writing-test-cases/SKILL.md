@@ -207,6 +207,7 @@ If business priority intentionally overrides score mapping, record the rationale
   - **Expected Results:** Strictly verifications (Verify, Check, Validate, Assert).
 - **Test Data Abstraction:** Use abstract placeholders (e.g., `{{VALID_USER_EMAIL}}`, `{{INVALID_PASSWORD}}`) instead of hardcoded strings unless the specific string is the test case (e.g., "Testing 'admin' username").
 - Keep steps atomic and reproducible (aim for 3-8 steps per case).
+- **Priority-Ordered Listing:** Within each test case table, list cases in priority order (P0 first, then P1, P2, P3) so reviewers and executors focus on critical paths immediately.
 - Save output into the mandatory `testcases/` subdirectory.
 
 ### 6) Quality Gate Before Handoff
@@ -223,6 +224,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
 - **Completeness:** Every test case has clear preconditions, data, and pass/fail oracle.
 - **NFR Measurability:** PERF/SEC/A11Y/I18N expectations use explicit thresholds or objective criteria from requirements.
+- **Evidence Specification:** UI/interaction/animation test cases include expected evidence type in Expected Result (screenshot, video, log assertion).
 - **Smoke Subset:** At least one `[SMOKE]` tagged case per critical-path AC for rapid deployment checks.
 - **Execution Metadata Consistency (if filled):** `Execution Result` values are from `Pass/Fail/Blocked/Not Executed/N/A`; failed executions include `Defect ID`; executed `P0/P1` cases include evidence path when required.
 - **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
@@ -247,6 +249,7 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 
 ## Test Case Design Rules
 
+- **30-Second Comprehension:** Every test case must pass the "30-second rule" — a new team member picking up the case should understand *what to test*, *how to test it*, and *what counts as passing* within 30 seconds of reading. If a case requires re-reading or cross-referencing to understand, simplify it.
 - **Use Deterministic Wording:** Avoid ambiguous verbs such as "works correctly", "as expected", or "properly".
 - **Observability:** Expected results must be observable in UI/API/log/event/state.
 - **Single Assertion Theme:** Prefer one verification goal per case; split when a case becomes too broad.
@@ -261,6 +264,7 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 - **Post-conditions / Cleanup:** When a test case modifies shared state (creates records, changes settings, consumes limited resources), document the expected post-condition and required cleanup action so subsequent tests start from a known state. Format: add a Cleanup note in the Preconditions cell (e.g., "Preconditions: User A exists with balance 100 | Cleanup: Reset balance to 100 after test").
 - **Smoke Test Tagging:** Mark a minimal subset of P0 test cases that cover the critical path with a `[SMOKE]` tag in the TC ID cell (e.g., `TC-US25-FUNC-001 [SMOKE]`). This subset should be executable in under 15 minutes for quick deployment verification.
 - **Execution Status Vocabulary:** When execution records are filled, use only `Pass`, `Fail`, `Blocked`, `Not Executed`, or `N/A`.
+- **Evidence Specification:** For UI/interaction/animation scenarios, state the *expected evidence type* in the Expected Result column (e.g., "Screenshot: success toast visible", "Video: drag-and-drop animation completes smoothly"). This tells executors what to capture *before* execution, not just after a failure.
 - **Defect/Evidence Linkage:** For executed failures, record `Defect ID`; for executed P0/P1 cases, keep evidence path (screenshot/video/log/report) when required by project policy.
 - **Automation Decision Criteria:** Use these heuristics to decide the Automation Candidate column:
   - **Automate** (`Yes`): Stable requirements, runs frequently (regression/CI), data-intensive, cross-browser/cross-platform, pure API validation, deterministic pass/fail.

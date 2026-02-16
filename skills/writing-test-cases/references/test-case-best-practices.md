@@ -4,54 +4,63 @@ This skill applies widely accepted practices from major testing standards and in
 
 ## Core Principles Adopted
 
-1. Requirement traceability
+1. 30-second comprehension
+- Every test case must pass the "30-second rule": a new team member should understand what to test, how to test, and what counts as passing within 30 seconds of reading.
+- If understanding a case requires re-reading or cross-referencing other documents, simplify it.
+
+2. Requirement traceability
 - Every in-scope requirement (`AC`/`NFR`) should be linked to one or more test cases.
 - Prevents untested scope and supports audit/review.
 
-2. Risk-based testing
+3. Risk-based testing
 - Prioritize scenarios by business impact and likelihood of failure.
 - Ensure high-risk paths are validated first.
 
-3. Scenario clarity
+4. Scenario clarity
 - Use explicit preconditions, steps, test data, and expected results.
 - Keep pass/fail decision objective and reproducible.
 - **Separation of Concerns:** Steps are strictly actions (Click, Enter, Select). Expected Results are strictly verifications (Verify, Check, Validate).
 
-4. Balanced coverage
+5. Balanced coverage
 - Include positive, negative, boundary, and exception/recovery scenarios.
 - Add non-functional tests only when tied to story scope and risk.
 - Use measurable outcomes for non-functional checks (thresholds or objective compliance criteria).
 
-5. Reviewability and maintainability
+6. Reviewability and maintainability
 - Stable case IDs, consistent naming, and duplicate control.
 - Track automation candidates to accelerate regression building.
 - **Data Abstraction:** Use placeholders (e.g., `{{VALID_USER}}`) instead of hardcoded data to ensure tests are environment-agnostic.
 
-6. Post-conditions and test independence
+7. Post-conditions and test independence
 - Document expected post-conditions and cleanup actions for state-modifying tests.
 - Ensures subsequent tests start from a known state regardless of execution order.
 - Aligns with IEEE 29119 test case documentation standard.
 
-7. Automation decision criteria
+8. Automation decision criteria
 - **Automate:** Stable requirements, frequent execution (regression/CI), data-intensive, cross-browser/cross-platform, pure API, deterministic.
 - **Keep manual:** Exploratory, UX/visual judgment, one-time verification, rapidly changing requirements, low ROI.
 
-8. Structured review mode
+9. Structured review mode
 - Review existing test artifacts against source requirements before release.
 - Classify findings by severity (`Critical/Major/Minor`) and provide location + evidence + concrete fix action.
 
-9. Sprint artifact split discipline
+10. Sprint artifact split discipline
 - For sprint inputs, keep single-story scenarios in `TC-US-xx.md` per story.
 - Use `TC-sprint-xx.md` to index all story files and contain cross-story/sprint-level scenarios only.
 - If no cross-story/sprint-level scenarios exist, keep the index and mark sprint-level scenario sections as `N/A` instead of inventing test cases.
 - Avoid duplicating the same scenario across story-level and sprint-level files.
 
-10. Execution readiness metadata
+11. Execution readiness metadata
 - Keep a concise, searchable title for each test case row.
 - Maintain optional execution metadata fields (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) in artifacts for test-run traceability.
 - When execution metadata is filled, failed cases should link `Defect ID`; executed high-priority (`P0/P1`) cases should keep evidence path when required by policy.
 
-11. Test case lifecycle maintenance
+12. Evidence specification for UI/interaction scenarios
+- For test cases involving UI interactions, animations, or visual behavior, specify the expected evidence type in the Expected Result (e.g., "Screenshot: success toast visible", "Video: drag-and-drop completes smoothly").
+- This tells executors what to capture during execution, not just after a failure.
+- Especially important for interaction, animation, and cross-device compatibility scenarios.
+
+13. Test case lifecycle maintenance
 - When updating existing artifacts, prune obsolete cases (deprecated features, superseded tests).
 - Merge redundant cases that test essentially the same thing with different wording.
 - Downgrade or remove low-value cases that have never failed and carry disproportionate maintenance cost.
