@@ -61,7 +61,7 @@ Do not use this skill for:
 ## Output Naming and Storage Rules
 
 ### File names
-- Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`) — only for cross-user-story or sprint-level scenarios.
+- Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`) — serves as the sprint test plan index and container for cross-user-story/sprint-level scenarios.
 - User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`) — for scenarios scoped to a single user story.
 
 ### Mandatory storage directory
@@ -72,7 +72,7 @@ Do not use this skill for:
 - Source sprint file: `<source_dir>/sprint-xx.md`
   Outputs:
   - `<source_dir>/testcases/TC-US-<story-number>.md` for each in-scope user story's single-story test cases.
-  - `<source_dir>/testcases/TC-sprint-xx.md` for cross-user-story and sprint-level test cases only.
+  - `<source_dir>/testcases/TC-sprint-xx.md` for sprint-level index and cross-user-story test cases.
 - Source user story file: `<source_dir>/US-xx.md`
   Output: `<source_dir>/testcases/TC-US-xx.md`
 - User story defined inside sprint file: `<source_dir>/sprint-xx.md` + `US-xx`
@@ -123,7 +123,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Identify all in-scope requirement IDs (`AC`/`NFR`).
 - For sprint-level triggers (target is `sprint-xx`, not a single `US-xx`), enumerate all in-scope user stories and precompute target files:
   - one `TC-US-xx.md` per in-scope story,
-  - one `TC-sprint-xx.md` only if cross-story or sprint-level scenarios are identified (omit if none exist).
+  - one `TC-sprint-xx.md` as the sprint test plan index and container for cross-story scenarios.
 - **Check for existing test artifacts** in `testcases/` to avoid duplication.
 - If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed.
 - If no testable requirement IDs are present (`AC` and `NFR` both absent), do not invent them; stop and request clarification — there is no test basis.
@@ -196,7 +196,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - Follow the template structure exactly.
 - For sprint-level triggers, generate in this order:
   1) `TC-US-xx.md` files for each in-scope story's local scenarios.
-  2) `TC-sprint-xx.md` for cross-story/sprint-level scenarios only. Skip if no cross-story scenarios exist.
+  2) `TC-sprint-xx.md` to index the story files and contain cross-story scenarios. If no cross-story scenarios exist, list them as N/A.
 - Build traceability as cases are finalized:
   - In `TC-US-xx.md`: map story-local `AC/NFR` to `TC-US...` IDs.
   - In `TC-sprint-xx.md`: map cross-story/sprint-level `AC/NFR` to `TC-SP...` IDs, and reference related `TC-US...` IDs where needed.
@@ -266,7 +266,7 @@ Generation output is done only when:
 - No placeholder token such as `XX` remains in IDs or file metadata.
 - Traceability matrix is complete for all in-scope `AC/NFR`.
 - For sprint-level triggers, each in-scope story has a `TC-US-xx.md` file and story-local scenarios are not stored in `TC-sprint-xx.md`.
-- `TC-sprint-xx.md` (if present) contains only cross-story/sprint-level test cases.
+- `TC-sprint-xx.md` is present and contains the index of story-level files.
 - Critical path has `P0/P1` coverage.
 - Risk table includes impact, likelihood, score, and priority.
 - Every `P0/P1` risk is linked to at least one mitigating TC.
@@ -284,7 +284,7 @@ After generating test case files, report:
 - Files produced/updated (path and scope).
 - For sprint-level triggers, include split summary:
   - Story-local files: list of `TC-US-xx.md`.
-  - Cross-story file: `TC-sprint-xx.md` (or explicit `N/A` when no cross-story scope).
+  - Sprint file: `TC-sprint-xx.md` (index + cross-story tests).
 - Total test case count, broken down by type and priority.
 - Requirement coverage status (`AC/NFR` all mapped, or gaps noted).
 - Top risks and their mitigating test cases.
