@@ -35,3 +35,43 @@ codex: writing-test-cases skill, 写sprint的test case时，sprint中的User sto
 ## 7
 
 opus: writing-test-cases skill, 写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。专家已经对writing-test-cases skill进行了修改和git提交，符合这个要求。请检查git的提交，查看是否有什么问题、遗漏，如果有，请完善。
+
+## 8
+
+gemini: writing-test-cases skill, 写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。专家已经对writing-test-cases skill进行了修改和git提交，符合这个要求。请检查git的提交，查看是否有什么问题、遗漏，如果有，请完善。
+
+## 9
+
+codex: writing-test-cases skill, 写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。专家已经对writing-test-cases skill进行了修改和git提交，符合这个要求。请检查git的提交，查看是否有什么问题、遗漏，如果有，请完善。
+
+## 10
+
+codex: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段，如果有，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 11
+
+opus: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段，如果有，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 12
+
+gemini: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 14
+
+opus: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 15
+
+codex: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 16
+
+gemini: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 17
+
+opus: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
+
+## 19
+
+codex: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
