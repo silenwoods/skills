@@ -88,7 +88,7 @@ _Use this file for test cases scoped to a single user story._
 - [ ] `Module/Feature` and `Test Environment` are filled or explicitly marked `N/A`
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
-- [ ] At least one `[SMOKE]` tagged case per critical-path AC
+- [ ] At least one case per critical-path AC tagged with `Smoke` in `Keywords/Tags`
 - [ ] Every test case has a concise, searchable title and 2-5 relevant `Keywords/Tags`
 - [ ] If execution records are filled, status uses `Pass/Fail/Blocked/Not Executed/N/A`
 - [ ] Failed executions include `Defect ID`; executed P0/P1 cases include evidence path when required

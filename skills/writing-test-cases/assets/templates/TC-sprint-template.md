@@ -110,7 +110,7 @@ _If no cross-story/sprint-level scenarios exist, replace data rows with a single
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] Cross-story integration seams identified and covered (or marked N/A)
-- [ ] At least one `[SMOKE]` tagged case per critical-path cross-story AC (or explicitly marked N/A when no cross-story AC exists)
+- [ ] At least one case per critical-path cross-story AC tagged with `Smoke` in `Keywords/Tags` (or explicitly marked N/A when no cross-story AC exists)
 - [ ] Every sprint-level test case has a concise, searchable title and 2-5 relevant `Keywords/Tags`
 - [ ] If execution records are filled, status uses `Pass/Fail/Blocked/Not Executed/N/A`
 - [ ] Failed executions include `Defect ID`; executed P0/P1 cases include evidence path when required

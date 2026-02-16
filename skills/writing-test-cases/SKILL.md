@@ -232,7 +232,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Completeness:** Every test case has clear preconditions, data, and pass/fail oracle.
 - **NFR Measurability:** PERF/SEC/A11Y/I18N expectations use explicit thresholds or objective criteria from requirements.
 - **Evidence Specification:** UI/interaction/animation test cases include expected evidence type in Expected Result (screenshot, video, log assertion).
-- **Smoke Subset:** At least one `[SMOKE]` tagged case per critical-path AC for rapid deployment checks.
+- **Smoke Subset:** At least one case per critical-path AC tagged with `Smoke` in `Keywords/Tags` for rapid deployment checks.
 - **Execution Metadata Consistency (if filled):** `Execution Result` values are from `Pass/Fail/Blocked/Not Executed/N/A`; failed executions include `Defect ID`; executed `P0/P1` cases include evidence path when required.
 - **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
 
@@ -267,12 +267,11 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 - **Requirement Mapping:** Every test case must map to at least one documented requirement ID (`AC-xx` or `NFR-xx`).
 - **Case Titles:** Use concise, verb-led titles with domain keywords so cases are searchable and scannable.
 - **Coverage Emphasis:** After baseline happy-path coverage is present, prioritize negative/boundary/error/recovery cases because they catch most release defects.
-- **Keywords/Tags:** Add 2-5 concise domain tags per case so test suites stay searchable (for example, `wallet-login`, `expired-token`, `ios`).
+- **Keywords/Tags:** Use 2-5 comma-separated keywords per test case (e.g., `payment, checkout, negative, api`). This enables searchability and filtering across the test suite.
 - **Automation Tagging:** Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
 - **Negative Testing:** For error cases, verify *both* the error message *and* that the state did not change (e.g., "Error 'Invalid ID' shown AND record was not deleted from DB").
 - **Post-conditions / Cleanup:** When a test case modifies shared state (creates records, changes settings, consumes limited resources), document the expected post-condition and required cleanup action so subsequent tests start from a known state. Format: add a Cleanup note in the Preconditions cell (e.g., "Preconditions: User A exists with balance 100 | Cleanup: Reset balance to 100 after test").
-- **Smoke Test Tagging:** Mark a minimal subset of P0 test cases that cover the critical path with a `Smoke` tag in the `Keywords/Tags` column (e.g., `Smoke, Login`). This subset should be executable in under 15 minutes for quick deployment verification.
-- **Keywords/Tags:** Use 2-5 comma-separated keywords per test case (e.g., `payment, checkout, negative, api`). This enables enterprise-grade searchability and filtering (e.g., "Find all payment negative tests").
+- **Smoke Test Tagging:** Mark a minimal subset of P0 test cases that cover the critical path with a `Smoke` tag in the `Keywords/Tags` column (e.g., `Smoke, login, critical-path`). This subset should be executable in under 15 minutes for quick deployment verification.
 - **Execution Status Vocabulary:** When execution records are filled, use only `Pass`, `Fail`, `Blocked`, `Not Executed`, or `N/A`.
 - **Evidence Specification:** For UI/interaction/animation scenarios, state the *expected evidence type* in the Expected Result column (e.g., "Screenshot: success toast visible", "Video: drag-and-drop animation completes smoothly"). This tells executors what to capture *before* execution, not just after a failure.
 - **Defect/Evidence Linkage:** For executed failures, record `Defect ID`; for executed P0/P1 cases, keep evidence path (screenshot/video/log/report) when required by project policy.
