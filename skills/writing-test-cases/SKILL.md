@@ -307,6 +307,5 @@ After reviewing existing test case files, report:
 ## Resources
 
 - Best-practice notes: `references/test-case-best-practices.md`
-- Expert field discussion sample: `../../reference/testcase-discuss.md`
 - Sprint template: `assets/templates/TC-sprint-template.md`
 - Story template: `assets/templates/TC-US-template.md`
