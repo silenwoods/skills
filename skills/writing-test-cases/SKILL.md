@@ -125,7 +125,7 @@ If business priority intentionally overrides score mapping, record the rationale
   - one `TC-US-xx.md` per in-scope story,
   - one `TC-sprint-xx.md` as the sprint test plan index and container for cross-story scenarios.
 - **Check for existing test artifacts** in `testcases/` to avoid duplication.
-- If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed.
+- If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed. During updates, prune obsolete cases: remove tests for deprecated features, merge redundant cases, and downgrade or delete low-value cases that have never failed and carry high maintenance cost.
 - If no testable requirement IDs are present (`AC` and `NFR` both absent), do not invent them; stop and request clarification — there is no test basis.
 - If functional ACs are missing but explicit NFRs exist, proceed with NFR-driven scope and record the AC gap in Open Questions.
 - If SOME acceptance criteria are ambiguous, do not invent the unclear ones; proceed with clear ACs, record ambiguous ones in Open Questions, and flag partial coverage in the Handoff Summary.

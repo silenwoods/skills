@@ -51,6 +51,12 @@ This skill applies widely accepted practices from major testing standards and in
 - Maintain optional execution metadata fields (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) in artifacts for test-run traceability.
 - When execution metadata is filled, failed cases should link `Defect ID`; executed high-priority (`P0/P1`) cases should keep evidence path when required by policy.
 
+11. Test case lifecycle maintenance
+- When updating existing artifacts, prune obsolete cases (deprecated features, superseded tests).
+- Merge redundant cases that test essentially the same thing with different wording.
+- Downgrade or remove low-value cases that have never failed and carry disproportionate maintenance cost.
+- Aim for a lean, high-signal suite rather than exhaustive case count; real-world experience shows roughly 20% of cases catch 80% of defects.
+
 ## Suggested Priority Policy
 
 - `P0`: release-blocking core path, security, payment/identity, data consistency.
