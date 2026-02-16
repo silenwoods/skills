@@ -200,6 +200,8 @@ If business priority intentionally overrides score mapping, record the rationale
 - Build traceability as cases are finalized:
   - In `TC-US-xx.md`: map story-local `AC/NFR` to `TC-US...` IDs.
   - In `TC-sprint-xx.md`: map cross-story/sprint-level `AC/NFR` to `TC-SP...` IDs, and reference related `TC-US...` IDs where needed.
+- For each TC row, include a concise `Title` that is verb-led and searchable (for example, "Reject expired token during wallet login").
+- Keep execution-tracking fields in the artifact (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) as optional runtime metadata; fill them only when execution happens.
 - **Step vs. Result Separation:**
   - **Steps:** Strictly actions (Click, Enter, Select, Call API). No verification verbs here.
   - **Expected Results:** Strictly verifications (Verify, Check, Validate, Assert).
@@ -215,12 +217,14 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Placement Correctness:** Story-local scenarios exist only in `TC-US-xx.md`; `TC-sprint-xx.md` contains only cross-story/sprint-level scenarios.
 - **Sprint Split Completeness (sprint input only):** Every in-scope story has a dedicated `TC-US-xx.md` file (new or updated).
 - **No Forced Cross-Story Cases:** When no cross-story/sprint-level requirement exists, `TC-sprint-xx.md` keeps the story index and marks sprint-level scenario sections as `N/A` instead of inventing scenarios.
+- **Title Quality:** Every TC has a concise, searchable title that clearly states the verification intent.
 - **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
 - **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
 - **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
 - **Completeness:** Every test case has clear preconditions, data, and pass/fail oracle.
 - **NFR Measurability:** PERF/SEC/A11Y/I18N expectations use explicit thresholds or objective criteria from requirements.
 - **Smoke Subset:** At least one `[SMOKE]` tagged case per critical-path AC for rapid deployment checks.
+- **Execution Metadata Consistency (if filled):** `Execution Result` values are from `Pass/Fail/Blocked/Not Executed/N/A`; failed executions include `Defect ID`; executed `P0/P1` cases include evidence path when required.
 - **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
 
 ### Review Mode
@@ -251,10 +255,13 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 - **Preconditions:** Describe system state (e.g., "User A exists and has 0 balance"), not just "logged in".
 - **No Fabrication:** Do not invent requirements, APIs, or behaviors not present in the source or referenced docs.
 - **Requirement Mapping:** Every test case must map to at least one documented requirement ID (`AC-xx` or `NFR-xx`).
+- **Case Titles:** Use concise, verb-led titles with domain keywords so cases are searchable and scannable.
 - **Automation Tagging:** Mark automation candidates (`Yes/No`) with level (`API`, `Integration`, `E2E`, `Contract`).
 - **Negative Testing:** For error cases, verify *both* the error message *and* that the state did not change (e.g., "Error 'Invalid ID' shown AND record was not deleted from DB").
 - **Post-conditions / Cleanup:** When a test case modifies shared state (creates records, changes settings, consumes limited resources), document the expected post-condition and required cleanup action so subsequent tests start from a known state. Format: add a Cleanup note in the Preconditions cell (e.g., "Preconditions: User A exists with balance 100 | Cleanup: Reset balance to 100 after test").
 - **Smoke Test Tagging:** Mark a minimal subset of P0 test cases that cover the critical path with a `[SMOKE]` tag in the TC ID cell (e.g., `TC-US25-FUNC-001 [SMOKE]`). This subset should be executable in under 15 minutes for quick deployment verification.
+- **Execution Status Vocabulary:** When execution records are filled, use only `Pass`, `Fail`, `Blocked`, `Not Executed`, or `N/A`.
+- **Defect/Evidence Linkage:** For executed failures, record `Defect ID`; for executed P0/P1 cases, keep evidence path (screenshot/video/log/report) when required by project policy.
 - **Automation Decision Criteria:** Use these heuristics to decide the Automation Candidate column:
   - **Automate** (`Yes`): Stable requirements, runs frequently (regression/CI), data-intensive, cross-browser/cross-platform, pure API validation, deterministic pass/fail.
   - **Manual** (`No`): Exploratory in nature, UX/visual judgment required, one-time setup verification, rapidly changing requirements, low ROI (rarely run + high maintenance cost).
@@ -300,5 +307,6 @@ After reviewing existing test case files, report:
 ## Resources
 
 - Best-practice notes: `references/test-case-best-practices.md`
+- Expert field discussion sample: `../../reference/testcase-discuss.md`
 - Sprint template: `assets/templates/TC-sprint-template.md`
 - Story template: `assets/templates/TC-US-template.md`

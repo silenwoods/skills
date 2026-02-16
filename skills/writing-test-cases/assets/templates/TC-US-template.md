@@ -11,6 +11,7 @@ _Use this file for test cases scoped to a single user story._
 - Author: `<name>`
 - Reviewer: `<name>`
 - Updated At: `<YYYY-MM-DD>`
+- Test Phase: `<Smoke/Functional/Integration/System/Regression/UAT>`
 
 ## 2. Related Context
 
@@ -50,12 +51,12 @@ _Use this file for test cases scoped to a single user story._
 
 ## 6. Test Cases
 
-| TC ID | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
-|---|---|---|---|---|---|---|---|---|
-| TC-USXX-FUNC-001 | AC-01 | FUNC | P0 | `<explicit system state>` | `<valid input>` | `1) ... 2) ...` | `<success observable in UI/API/state>` | Yes (E2E) |
-| TC-USXX-NEG-002 | AC-01 | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<validation/error surfaced and no side effect>` | Yes (API) |
-| TC-USXX-BND-003 | AC-02 | BND | P1 | `<explicit system state>` | `<min/max>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
-| TC-USXX-RCV-004 | AC-02 | RCV | P1 | `<service/network unstable>` | `<retry scenario>` | `1) ... 2) ...` | `<recover or fail gracefully without data loss>` | No |
+| TC ID | Title | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
+|---|---|---|---|---|---|---|---|---|---|
+| TC-USXX-FUNC-001 | `<Allow valid user to complete login>` | AC-01 | FUNC | P0 | `<explicit system state>` | `<valid input>` | `1) ... 2) ...` | `<success observable in UI/API/state>` | Yes (E2E) |
+| TC-USXX-NEG-002 | `<Reject invalid input and keep state unchanged>` | AC-01 | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<validation/error surfaced and no side effect>` | Yes (API) |
+| TC-USXX-BND-003 | `<Handle boundary values at min/max limits>` | AC-02 | BND | P1 | `<explicit system state>` | `<min/max>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
+| TC-USXX-RCV-004 | `<Recover gracefully after transient failure>` | AC-02 | RCV | P1 | `<service/network unstable>` | `<retry scenario>` | `1) ... 2) ...` | `<recover or fail gracefully without data loss>` | No |
 
 ## 7. Non-Functional (Only If Applicable)
 
@@ -66,6 +67,12 @@ _Use this file for test cases scoped to a single user story._
 | NFR-03 | COMP | `<device/browser/os>` | `<consistent behavior>` |
 | NFR-04 | A11Y | `<keyboard nav/screen reader/color contrast/ARIA>` | `<WCAG 2.1 AA compliant>` |
 | NFR-05 | I18N | `<locale/timezone/content length>` | `<correct format/rendering>` |
+
+## 7.1 Execution Records (Optional, Fill During Test Run)
+
+| TC ID | Actual Result | Execution Result | Defect ID (if Fail) | Evidence / Attachment | Executor | Executed At |
+|---|---|---|---|---|---|---|
+| TC-USXX-FUNC-001 | `<actual observed behavior>` | Pass | `-` | `<path/to/screenshot-or-log>` | `<name>` | `<YYYY-MM-DD HH:mm>` |
 
 ## 8. Execution Checklist
 
@@ -79,6 +86,9 @@ _Use this file for test cases scoped to a single user story._
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] At least one `[SMOKE]` tagged case per critical-path AC
+- [ ] Every test case has a concise, searchable title
+- [ ] If execution records are filled, status uses `Pass/Fail/Blocked/Not Executed/N/A`
+- [ ] Failed executions include `Defect ID`; executed P0/P1 cases include evidence path when required
 - [ ] State-modifying tests include cleanup notes
 - [ ] Assumptions documented
 

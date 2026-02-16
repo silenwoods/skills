@@ -10,6 +10,7 @@ _Use this file only for cross-user-story and sprint-level test cases. Story-loca
 - Author: `<name>`
 - Reviewer: `<name>`
 - Updated At: `<YYYY-MM-DD>`
+- Test Phase: `<Smoke/Functional/Integration/System/Regression/UAT>`
 
 ## 2. Scope
 
@@ -67,10 +68,16 @@ _If no cross-story/sprint-level requirements exist in this sprint, keep this sec
 
 _If no cross-story/sprint-level scenarios exist, replace data rows with a single `N/A` row and explain why in Open Questions and Assumptions._
 
-| TC ID | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
-|---|---|---|---|---|---|---|---|---|---|
-| TC-SPXX-FUNC-010 | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | FUNC | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
-| TC-SPXX-PERF-020 | US-XX, US-YY | NFR-01 | PERF | P1 | `<integrated flow available>` | `<load profile>` | `1) ... 2) ...` | `<measurable threshold met>` | Yes (API) |
+| TC ID | Title | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TC-SPXX-FUNC-010 | `<Complete cross-story flow from US-XX to US-YY>` | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | FUNC | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
+| TC-SPXX-PERF-020 | `<Meet sprint-level performance threshold across stories>` | US-XX, US-YY | NFR-01 | PERF | P1 | `<integrated flow available>` | `<load profile>` | `1) ... 2) ...` | `<measurable threshold met>` | Yes (API) |
+
+## 8.1 Execution Records (Optional, Fill During Test Run)
+
+| TC ID | Actual Result | Execution Result | Defect ID (if Fail) | Evidence / Attachment | Executor | Executed At |
+|---|---|---|---|---|---|---|
+| TC-SPXX-FUNC-010 | `<actual observed behavior>` | Pass | `-` | `<path/to/screenshot-or-log>` | `<name>` | `<YYYY-MM-DD HH:mm>` |
 
 ## 9. Entry and Exit Criteria
 
@@ -101,6 +108,9 @@ _If no cross-story/sprint-level scenarios exist, replace data rows with a single
 - [ ] Expected results observable
 - [ ] Cross-story integration seams identified and covered (or marked N/A)
 - [ ] At least one `[SMOKE]` tagged case per critical-path cross-story AC (or explicitly marked N/A when no cross-story AC exists)
+- [ ] Every sprint-level test case has a concise, searchable title
+- [ ] If execution records are filled, status uses `Pass/Fail/Blocked/Not Executed/N/A`
+- [ ] Failed executions include `Defect ID`; executed P0/P1 cases include evidence path when required
 - [ ] State-modifying tests include cleanup notes
 - [ ] Assumptions documented
 

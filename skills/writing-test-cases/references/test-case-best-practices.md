@@ -46,6 +46,11 @@ This skill applies widely accepted practices from major testing standards and in
 - If no cross-story/sprint-level scenarios exist, keep the index and mark sprint-level scenario sections as `N/A` instead of inventing test cases.
 - Avoid duplicating the same scenario across story-level and sprint-level files.
 
+10. Execution readiness metadata
+- Keep a concise, searchable title for each test case row.
+- Maintain optional execution metadata fields (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) in artifacts for test-run traceability.
+- When execution metadata is filled, failed cases should link `Defect ID`; executed high-priority (`P0/P1`) cases should keep evidence path when required by policy.
+
 ## Suggested Priority Policy
 
 - `P0`: release-blocking core path, security, payment/identity, data consistency.
@@ -120,6 +125,14 @@ Systematically derive negative cases from these categories (select relevant subs
 - AC ID: `AC-01`, `AC-02`, ...
 - NFR ID: `NFR-01`, `NFR-02`, ...
 - Risk ID: `R-01`, `R-02`, ...
+
+## Suggested Execution Status Vocabulary
+
+- `Pass`: Execution matched expected result.
+- `Fail`: Execution did not meet expected result.
+- `Blocked`: Execution could not continue due to external dependency/blocker.
+- `Not Executed`: Planned but not run yet.
+- `N/A`: Not applicable for current scope/release.
 
 ## Public References
 
