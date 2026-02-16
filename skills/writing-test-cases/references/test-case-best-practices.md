@@ -40,6 +40,11 @@ This skill applies widely accepted practices from major testing standards and in
 - Review existing test artifacts against source requirements before release.
 - Classify findings by severity (`Critical/Major/Minor`) and provide location + evidence + concrete fix action.
 
+9. Sprint artifact split discipline
+- For sprint inputs, keep single-story scenarios in `TC-US-xx.md` per story.
+- Keep `TC-sprint-xx.md` for cross-story and sprint-level scenarios only.
+- Avoid duplicating the same scenario across story-level and sprint-level files.
+
 ## Suggested Priority Policy
 
 - `P0`: release-blocking core path, security, payment/identity, data consistency.
@@ -108,6 +113,7 @@ Systematically derive negative cases from these categories (select relevant subs
 
 - Sprint file name: `TC-sprint-<2-digit>.md`
 - User story file name: `TC-US-<story-number>.md`
+- Placement rule: single-story cases -> `TC-US-...`; cross-story/sprint-level cases -> `TC-sprint-...`
 - Sprint test case ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>`
 - User story test case ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>`
 - AC ID: `AC-01`, `AC-02`, ...

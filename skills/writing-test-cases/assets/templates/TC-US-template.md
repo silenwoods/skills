@@ -1,5 +1,7 @@
 # TC-US-XX
 
+_Use this file for test cases scoped to a single user story._
+
 ## 1. Document Control
 
 - US ID: `US-XX`

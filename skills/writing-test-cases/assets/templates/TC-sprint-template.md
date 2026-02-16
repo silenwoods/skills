@@ -1,5 +1,7 @@
 # TC-sprint-XX
 
+_Use this file only for cross-user-story and sprint-level test cases. Story-local test cases must live in `TC-US-xx.md` files._
+
 ## 1. Document Control
 
 - Sprint: `sprint-XX`
@@ -16,19 +18,26 @@
 - Out of Scope:
   - `<items>`
 
-## 3. Test Strategy
+## 3. Story-Level Test Case Files (Mandatory for Sprint Input)
+
+| US ID | Story Title | Test Case File | Status |
+|---|---|---|---|
+| US-XX | `<title>` | `testcases/TC-US-XX.md` | `New/Updated/Existing` |
+| US-YY | `<title>` | `testcases/TC-US-YY.md` | `New/Updated/Existing` |
+
+## 4. Test Strategy
 
 - Levels: `API / Integration / E2E / Manual`
 - NFR Targets (only when in scope):
   - `<NFR-01: measurable target, e.g., p95 latency <= 500ms>`
 - Focus Risks:
-  - `<risk-1>`
-  - `<risk-2>`
+  - `<cross-story/sprint-level risk-1>`
+  - `<cross-story/sprint-level risk-2>`
 - Priority Rule:
   - Risk score = `Impact (1..3) x Likelihood (1..3)`
   - `7-9 => P0`, `5-6 => P1`, `3-4 => P2`, `1-2 => P3`
 
-## 4. Environment and Data
+## 5. Environment and Data
 
 - Environment: `<dev/staging/prod-like>`
 - Build/Commit: `<sha/tag>`
@@ -36,38 +45,28 @@
 - Test Accounts/Data Sets:
   - `<dataset-1>`
 
-## 5. Risk Assessment
+## 6. Risk Assessment
 
 | Risk ID | Description | Impact (1-3) | Likelihood (1-3) | Score | Priority | Related TC IDs |
 |---|---|---|---|---|---|---|
-| R-01 | `<risk>` | 3 | 2 | 6 | P1 | `TC-SPXX-NEG-002` |
+| R-01 | `<cross-story/sprint-level risk>` | 3 | 2 | 6 | P1 | `TC-SPXX-FUNC-010` |
 
 **Priority Overrides** (record when business priority intentionally differs from score mapping):
 - _None, or e.g.: R-02 overridden from P2 to P1 because regulatory deadline requires early validation._
 
-## 6. Traceability Matrix
+## 7. Cross-Story / Sprint-Level Traceability Matrix
 
-| Req ID (AC/NFR) | Requirement | Related TC IDs | Coverage Types | Highest Priority |
-|---|---|---|---|---|
-| AC-01 | `<criterion>` | `TC-SPXX-FUNC-001, TC-SPXX-NEG-002` | `FUNC, NEG` | P0 |
-| AC-02 | `<criterion>` | `TC-SPXX-BND-003` | `BND` | P1 |
-| NFR-01 | `<measurable non-functional requirement>` | `TC-SPXX-PERF-020` | `PERF` | P1 |
+| Req ID (AC/NFR) | Source US IDs | Requirement | Related Sprint TC IDs | Coverage Types | Highest Priority |
+|---|---|---|---|---|---|
+| AC-01 | `US-XX, US-YY` | `<cross-story acceptance criterion>` | `TC-SPXX-FUNC-010` | `FUNC` | P0 |
+| NFR-01 | `US-XX, US-YY` | `<sprint-level measurable NFR>` | `TC-SPXX-PERF-020` | `PERF` | P1 |
 
-## 7. Test Cases
-
-| TC ID | Req IDs (AC/NFR) | US ID | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
-|---|---|---|---|---|---|---|---|---|---|
-| TC-SPXX-FUNC-001 | AC-01 | US-XX | FUNC | P0 | `<explicit system state>` | `<input>` | `1) ... 2) ...` | `<observable success in UI/API/state>` | Yes (API) |
-| TC-SPXX-NEG-002 | AC-01 | US-XX | NEG | P1 | `<explicit system state>` | `<invalid input>` | `1) ... 2) ...` | `<error surfaced and no side effect>` | Yes (Integration) |
-| TC-SPXX-BND-003 | AC-02 | US-XX | BND | P1 | `<explicit system state>` | `<boundary values>` | `1) ... 2) ...` | `<boundary handled and persisted correctly>` | Yes (API) |
-
-## 8. Cross-Story Integration Test Cases
-
-_Test cases that verify data flow and interactions across story boundaries within this sprint. Skip this section if no cross-story interactions exist._
+## 8. Sprint-Level Cross-Story Test Cases
 
 | TC ID | Source US IDs | Req IDs (AC/NFR) | Type | Priority | Preconditions | Test Data | Steps | Expected Result | Automation Candidate |
 |---|---|---|---|---|---|---|---|---|---|
 | TC-SPXX-FUNC-010 | US-XX, US-YY | AC-01 (US-XX), AC-03 (US-YY) | FUNC | P0 | `<state spanning both stories>` | `<input>` | `1) ... 2) ...` | `<end-to-end outcome observable>` | Yes (E2E) |
+| TC-SPXX-PERF-020 | US-XX, US-YY | NFR-01 | PERF | P1 | `<integrated flow available>` | `<load profile>` | `1) ... 2) ...` | `<measurable threshold met>` | Yes (API) |
 
 ## 9. Entry and Exit Criteria
 
@@ -85,8 +84,10 @@ _Test cases that verify data flow and interactions across story boundaries withi
 
 ## 11. Execution Checklist
 
-- [ ] All in-scope requirements (AC/NFR) mapped to TCs
-- [ ] No fabricated requirements; every TC maps to documented AC/NFR IDs
+- [ ] Every in-scope story has a dedicated `TC-US-xx.md` file
+- [ ] This file contains only cross-user-story/sprint-level test cases (no story-local cases)
+- [ ] All in-scope cross-story/sprint-level requirements (AC/NFR) mapped to sprint-level TCs
+- [ ] No fabricated requirements; every sprint-level TC maps to documented AC/NFR IDs
 - [ ] P0/P1 complete
 - [ ] Risk score and priority are consistent
 - [ ] Every P0/P1 risk links to at least one mitigating TC
@@ -95,7 +96,7 @@ _Test cases that verify data flow and interactions across story boundaries withi
 - [ ] Preconditions reproducible
 - [ ] Expected results observable
 - [ ] Cross-story integration seams identified and covered (or marked N/A)
-- [ ] At least one `[SMOKE]` tagged case per critical-path AC
+- [ ] At least one `[SMOKE]` tagged case per critical-path cross-story AC
 - [ ] State-modifying tests include cleanup notes
 - [ ] Assumptions documented
 

@@ -61,8 +61,8 @@ Do not use this skill for:
 ## Output Naming and Storage Rules
 
 ### File names
-- Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`).
-- User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`).
+- Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`) — only for cross-user-story or sprint-level scenarios.
+- User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`) — for scenarios scoped to a single user story.
 
 ### Mandatory storage directory
 - Test case files MUST be stored in a `testcases/` subdirectory relative to the source file.
@@ -70,11 +70,19 @@ Do not use this skill for:
 
 ### Path mapping
 - Source sprint file: `<source_dir>/sprint-xx.md`
-  Output: `<source_dir>/testcases/TC-sprint-xx.md`
+  Outputs:
+  - `<source_dir>/testcases/TC-US-<story-number>.md` for each in-scope user story's single-story test cases.
+  - `<source_dir>/testcases/TC-sprint-xx.md` for cross-user-story and sprint-level test cases only.
 - Source user story file: `<source_dir>/US-xx.md`
   Output: `<source_dir>/testcases/TC-US-xx.md`
 - User story defined inside sprint file: `<source_dir>/sprint-xx.md` + `US-xx`
   Output: `<source_dir>/testcases/TC-US-xx.md`
+
+### Scenario-to-file placement rule (mandatory)
+- If a test scenario verifies behavior within exactly one user story, place it in that story's `TC-US-xx.md`.
+- If a test scenario depends on two or more user stories, or validates sprint-level orchestration, place it in `TC-sprint-xx.md`.
+- Do not place single-story scenarios in `TC-sprint-xx.md`.
+- Do not duplicate the same scenario in both files; keep one owner file and reference related IDs from the other artifact when needed.
 
 ### ID normalization rules
 - Sprint TC ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>` (example: `TC-SP02-FUNC-001`).
@@ -113,6 +121,9 @@ If business priority intentionally overrides score mapping, record the rationale
 - Verify the source file exists and is readable.
 - Confirm the file contains the target sprint or user story.
 - Identify all in-scope requirement IDs (`AC`/`NFR`).
+- For sprint sources, enumerate all in-scope user stories (`US-xx`) and precompute target files:
+  - one `TC-US-xx.md` per in-scope story,
+  - one `TC-sprint-xx.md` reserved for cross-story/sprint-level scenarios.
 - **Check for existing test artifacts** in `testcases/` to avoid duplication.
 - If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed.
 - If no testable requirement IDs are present (`AC` and `NFR` both absent), do not invent them; stop and request clarification — there is no test basis.
@@ -136,6 +147,9 @@ If business priority intentionally overrides score mapping, record the rationale
 ### 2) Scope and Test Planning
 
 - For each in-scope requirement ID (`AC`/`NFR`), draft candidate test ideas (what to verify, expected coverage types).
+- Classify each candidate scenario before writing:
+  - **Story-local** (single `US-xx`) -> owner file is `TC-US-xx.md`.
+  - **Cross-story / sprint-level** (multiple `US-xx` or sprint orchestration) -> owner file is `TC-sprint-xx.md`.
 - Apply test design techniques to identify cases systematically:
   - **Equivalence Partitioning:** Divide inputs into valid/invalid classes. Test one representative value from each.
   - **Boundary Value Analysis:** Test at boundaries (min, max, min-1, max+1).
@@ -172,15 +186,20 @@ If business priority intentionally overrides score mapping, record the rationale
 - For mobile/client features, include offline/poor-network and app lifecycle transitions when applicable.
 - Explicitly separate UI tests from API tests where possible.
 - For NFR-related tests (especially PERF/SEC/A11Y), expected outcomes must be measurable and auditable; avoid qualitative wording such as "fast enough" or "looks accessible".
-- **Sprint scope only — Cross-Story Integration:** Identify interaction seams between stories (e.g., US-25 adds to cart, US-26 checks out). Design integration test cases that verify end-to-end data flow across story boundaries. Place these in the sprint-level test file with AC IDs from both stories.
+- **Sprint scope placement discipline:** Place all story-local scenarios in their corresponding `TC-US-xx.md`. Reserve `TC-sprint-xx.md` for cross-story integration seams (e.g., US-25 adds to cart, US-26 checks out) and sprint-level orchestration checks only.
 
 ### 5) Write Cases with Templates
 
 - Read the appropriate template first:
-  - `assets/templates/TC-sprint-template.md` for sprint scope.
-  - `assets/templates/TC-US-template.md` for single story scope.
+  - `assets/templates/TC-US-template.md` for story-local scope.
+  - `assets/templates/TC-sprint-template.md` for cross-story/sprint-level scope.
 - Follow the template structure exactly.
-- Build the traceability matrix (`AC/NFR` → TC IDs) as test cases are finalized.
+- For sprint source input, generate in this order:
+  1) `TC-US-xx.md` files for each in-scope story's local scenarios.
+  2) `TC-sprint-xx.md` for cross-story/sprint-level scenarios only.
+- Build traceability as cases are finalized:
+  - In `TC-US-xx.md`: map story-local `AC/NFR` to `TC-US...` IDs.
+  - In `TC-sprint-xx.md`: map cross-story/sprint-level `AC/NFR` to `TC-SP...` IDs, and reference related `TC-US...` IDs where needed.
 - **Step vs. Result Separation:**
   - **Steps:** Strictly actions (Click, Enter, Select, Call API). No verification verbs here.
   - **Expected Results:** Strictly verifications (Verify, Check, Validate, Assert).
@@ -190,9 +209,11 @@ If business priority intentionally overrides score mapping, record the rationale
 
 ### 6) Quality Gate Before Handoff
 
-- **Forward Traceability:** Every in-scope requirement (`AC`/`NFR`) maps to at least one TC.
+- **Forward Traceability:** Every in-scope requirement (`AC`/`NFR`) maps to at least one TC across the generated file set (`TC-US...` + `TC-sprint...`).
 - **Backward Traceability:** Every TC maps to at least one documented requirement ID (`AC` or `NFR`).
 - **Risk Traceability:** Every `P0/P1` risk has at least one mitigating TC linked in the risk table.
+- **Placement Correctness:** Story-local scenarios exist only in `TC-US-xx.md`; `TC-sprint-xx.md` contains only cross-story/sprint-level scenarios.
+- **Sprint Split Completeness (sprint input only):** Every in-scope story has a dedicated `TC-US-xx.md` file (new or updated).
 - **Action/Verification Split:** Verify no "Check" or "Ensure" verbs exist in the Steps column.
 - **Data Abstraction:** Confirm no hardcoded production data or personal data (PII).
 - **Independence:** Verify test cases do not rely on the state left by a previous test case; cleanup notes present for state-modifying tests.
@@ -240,10 +261,12 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 ## Definition of Done
 
 Generation output is done only when:
-- Required markdown file exists with the correct naming format.
+- Required markdown file(s) exist with the correct naming format.
 - File path is under a `testcases/` subdirectory.
 - No placeholder token such as `XX` remains in IDs or file metadata.
 - Traceability matrix is complete for all in-scope `AC/NFR`.
+- For sprint source input, each in-scope story has a `TC-US-xx.md` file and story-local scenarios are not stored in `TC-sprint-xx.md`.
+- `TC-sprint-xx.md` (if present) contains only cross-story/sprint-level test cases.
 - Critical path has `P0/P1` coverage.
 - Risk table includes impact, likelihood, score, and priority.
 - Every `P0/P1` risk is linked to at least one mitigating TC.
@@ -259,6 +282,9 @@ Review output is done only when:
 
 After generating test case files, report:
 - Files produced/updated (path and scope).
+- For sprint source input, include split summary:
+  - Story-local files: list of `TC-US-xx.md`.
+  - Cross-story file: `TC-sprint-xx.md` (or explicit `N/A` when no cross-story scope).
 - Total test case count, broken down by type and priority.
 - Requirement coverage status (`AC/NFR` all mapped, or gaps noted).
 - Top risks and their mitigating test cases.
