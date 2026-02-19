@@ -25,8 +25,8 @@ _Use this file only for cross-user-story and sprint-level test cases. Story-loca
 
 | US ID | Story Title | Test Case File | Status |
 |---|---|---|---|
-| US-XX | `<title>` | `testcases/TC-US-XX.md` | `New/Updated/Existing` |
-| US-YY | `<title>` | `testcases/TC-US-YY.md` | `New/Updated/Existing` |
+| US-XX | `<title>` | `testcases-sp-XX/TC-US-XX.md` | `New/Updated/Existing` |
+| US-YY | `<title>` | `testcases-sp-XX/TC-US-YY.md` | `New/Updated/Existing` |
 
 ## 4. Test Strategy
 

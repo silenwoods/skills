@@ -1,6 +1,6 @@
 ---
 name: writing-test-cases
-description: Use when sprint or user-story test artifacts must be written/reviewed in markdown with requirement traceability, risk-based priority, and standardized storage under a testcases directory
+description: Use when sprint or user-story test artifacts must be written/reviewed in markdown with requirement traceability, risk-based priority, and standardized storage under sprint-specific testcases-sp-XX directories
 ---
 
 # Writing Test Cases
@@ -21,14 +21,14 @@ In Generation Mode, always read the relevant template first.
 
 ```
 write test cases for <sprint-xx|US-xx> from <path/to/source.md>
-review test cases <path/to/testcases/TC-*.md> against <path/to/source.md>
+review test cases <path/to/testcases-sp-xx/TC-*.md> against <path/to/source.md>
 ```
 
 Examples:
 
 - `write test cases for sprint-02 from docs/sprints/2026-02-06-safechat-im/sprint-02.md`
 - `write test cases for US-25 from docs/sprints/2026-02-06-safechat-im/sprint-02.md`
-- `review test cases docs/sprints/2026-02-06-safechat-im/testcases/TC-US-25.md against docs/sprints/2026-02-06-safechat-im/sprint-02.md`
+- `review test cases docs/sprints/2026-02-06-safechat-im/testcases-sp-02/TC-US-25.md against docs/sprints/2026-02-06-safechat-im/sprint-02.md`
 
 ## When to Use
 
@@ -65,18 +65,24 @@ Do not use this skill for:
 - User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`) — for scenarios scoped to a single user story.
 
 ### Mandatory storage directory
-- Test case files MUST be stored in a `testcases/` subdirectory relative to the source file.
-- If `testcases/` does not exist, create it before writing the file.
+- Test case files MUST be stored in a sprint-specific subdirectory: `testcases-sp-<2-digit-sprint>`.
+- Example: for `sprint-02`, output directory is `testcases-sp-02`.
+- If the target directory does not exist, create it before writing files.
+- Sprint number resolution:
+  - Source is `sprint-xx.md` -> use `xx`.
+  - Target is `US-xx` from a sprint file (`sprint-yy.md`) -> use `yy`.
+  - Source is standalone `US-xx.md` -> derive sprint number from source path/context if present (for example, parent sprint doc or directory naming).
+  - If sprint number cannot be resolved, stop and request clarification before writing artifacts.
 
 ### Path mapping
 - Source sprint file: `<source_dir>/sprint-xx.md`
   Outputs:
-  - `<source_dir>/testcases/TC-US-<story-number>.md` for each in-scope user story's single-story test cases.
-  - `<source_dir>/testcases/TC-sprint-xx.md` for sprint-level index and cross-user-story test cases.
+  - `<source_dir>/testcases-sp-xx/TC-US-<story-number>.md` for each in-scope user story's single-story test cases.
+  - `<source_dir>/testcases-sp-xx/TC-sprint-xx.md` for sprint-level index and cross-user-story test cases.
 - Source user story file: `<source_dir>/US-xx.md`
-  Output: `<source_dir>/testcases/TC-US-xx.md`
+  Output: `<source_dir>/testcases-sp-<derived-sprint>/TC-US-xx.md`
 - User story defined inside sprint file: `<source_dir>/sprint-xx.md` + `US-xx`
-  Output: `<source_dir>/testcases/TC-US-xx.md`
+  Output: `<source_dir>/testcases-sp-xx/TC-US-xx.md`
 
 ### Scenario-to-file placement rule (mandatory)
 - If a test scenario verifies behavior within exactly one user story, place it in that story's `TC-US-xx.md`.
@@ -125,7 +131,8 @@ If business priority intentionally overrides score mapping, record the rationale
 - For sprint-level triggers (target is `sprint-xx`, not a single `US-xx`), enumerate all in-scope user stories and precompute target files:
   - one `TC-US-xx.md` per in-scope story,
   - one `TC-sprint-xx.md` as the sprint test plan index and container for cross-story scenarios.
-- **Check for existing test artifacts** in `testcases/` to avoid duplication.
+- Resolve sprint number early and compute target directory `testcases-sp-<2-digit-sprint>`.
+- **Check for existing test artifacts** in the resolved `testcases-sp-<2-digit-sprint>/` directory to avoid duplication.
 - If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed. During updates, prune obsolete cases: remove tests for deprecated features, merge redundant cases, and downgrade or delete low-value cases that have never failed and carry high maintenance cost.
 - If no testable requirement IDs are present (`AC` and `NFR` both absent), do not invent them; stop and request clarification — there is no test basis.
 - If functional ACs are missing but explicit NFRs exist, proceed with NFR-driven scope and record the AC gap in Open Questions.
@@ -214,7 +221,7 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Test Data Abstraction:** Use abstract placeholders (e.g., `{{VALID_USER_EMAIL}}`, `{{INVALID_PASSWORD}}`) instead of hardcoded strings unless the specific string is the test case (e.g., "Testing 'admin' username").
 - Keep steps atomic and reproducible (aim for 3-8 steps per case).
 - **Priority-Ordered Listing:** Within each test case table, list cases in priority order (P0 first, then P1, P2, P3) so reviewers and executors focus on critical paths immediately.
-- Save output into the mandatory `testcases/` subdirectory.
+- Save output into the mandatory `testcases-sp-<2-digit-sprint>/` subdirectory.
 
 ### 6) Quality Gate Before Handoff
 
@@ -286,7 +293,7 @@ When trigger is `review test cases ... against ...`, do not regenerate test case
 
 Generation output is done only when:
 - Required markdown file(s) exist with the correct naming format.
-- File path is under a `testcases/` subdirectory.
+- File path is under a `testcases-sp-<2-digit-sprint>/` subdirectory.
 - No placeholder token such as `XX` remains in IDs or file metadata.
 - Context metadata (`Module/Feature`, `Test Environment`) is filled when known, otherwise explicitly marked `N/A`.
 - Traceability matrix is complete for all in-scope `AC/NFR`.

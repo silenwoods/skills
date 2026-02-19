@@ -135,6 +135,7 @@ Systematically derive negative cases from these categories (select relevant subs
 
 ## Suggested ID Convention
 
+- Sprint-scoped output directory: `testcases-sp-<2-digit-sprint>/` (example: `testcases-sp-02/`)
 - Sprint file name: `TC-sprint-<2-digit>.md`
 - User story file name: `TC-US-<story-number>.md`
 - Placement rule: single-story cases -> `TC-US-...`; cross-story/sprint-level cases -> `TC-sprint-...`
