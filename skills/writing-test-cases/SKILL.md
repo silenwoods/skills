@@ -14,6 +14,7 @@ Generate or review execution-ready test cases from a sprint file or a single use
 **Required resources (read before writing):**
 - Sprint template: `assets/templates/TC-sprint-template.md`
 - Story template: `assets/templates/TC-US-template.md`
+- Regression checklist template: `assets/templates/EXEC-sprint-template.md`
 
 In Generation Mode, always read the relevant template first.
 
@@ -22,6 +23,7 @@ In Generation Mode, always read the relevant template first.
 ```
 write test cases for <sprint-xx|US-xx> from <path/to/source.md>
 review test cases <path/to/testcases-sp-xx/TC-*.md> against <path/to/source.md>
+review test cases <path/to/testcases-sp-xx/EXEC-sprint-xx-regression.md> against <path/to/source.md>
 ```
 
 Examples:
@@ -29,6 +31,7 @@ Examples:
 - `write test cases for sprint-02 from docs/sprints/2026-02-06-safechat-im/sprint-02.md`
 - `write test cases for US-25 from docs/sprints/2026-02-06-safechat-im/sprint-02.md`
 - `review test cases docs/sprints/2026-02-06-safechat-im/testcases-sp-02/TC-US-25.md against docs/sprints/2026-02-06-safechat-im/sprint-02.md`
+- `review test cases docs/sprints/2026-02-06-safechat-im/testcases-sp-02/EXEC-sprint-02-regression.md against docs/sprints/2026-02-06-safechat-im/sprint-02.md`
 
 ## When to Use
 
@@ -63,11 +66,14 @@ Do not use this skill for:
 ### File names
 - Sprint-level file: `TC-sprint-xx.md` (example: `TC-sprint-02.md`) — serves as the sprint test plan index and container for cross-user-story/sprint-level scenarios.
 - User-story-level file: `TC-US-xx.md` (example: `TC-US-25.md`) — for scenarios scoped to a single user story.
+- Regression execution checklist: `EXEC-sprint-xx-regression.md` (example: `EXEC-sprint-02-regression.md`) — generated after test cases to define regression execution order, with all `P0` cases listed before `P1`.
 
 ### Mandatory storage directory
 - Test case files MUST be stored in a sprint-specific subdirectory: `testcases-sp-<2-digit-sprint>`.
+- The regression execution checklist file MUST be stored in the same sprint-specific subdirectory.
 - Example: for `sprint-02`, output directory is `testcases-sp-02`.
 - If the target directory does not exist, create it before writing files.
+- Always normalize sprint numbers in directory/file names to two digits (`02`, not `2`), including derived sprint numbers.
 - Sprint number resolution:
   - Source is `sprint-xx.md` -> use `xx`.
   - Target is `US-xx` from a sprint file (`sprint-yy.md`) -> use `yy`.
@@ -79,10 +85,15 @@ Do not use this skill for:
   Outputs:
   - `<source_dir>/testcases-sp-xx/TC-US-<story-number>.md` for each in-scope user story's single-story test cases.
   - `<source_dir>/testcases-sp-xx/TC-sprint-xx.md` for sprint-level index and cross-user-story test cases.
+  - `<source_dir>/testcases-sp-xx/EXEC-sprint-xx-regression.md` for prioritized regression execution order (`P0` first, then `P1`) across the sprint in-scope files.
 - Source user story file: `<source_dir>/US-xx.md`
-  Output: `<source_dir>/testcases-sp-<derived-sprint>/TC-US-xx.md`
+  Outputs:
+  - `<source_dir>/testcases-sp-<derived-sprint>/TC-US-xx.md`
+  - `<source_dir>/testcases-sp-<derived-sprint>/EXEC-sprint-<derived-sprint>-regression.md` (update with current target story only; include only this `US-xx` `P0/P1` cases).
 - User story defined inside sprint file: `<source_dir>/sprint-xx.md` + `US-xx`
-  Output: `<source_dir>/testcases-sp-xx/TC-US-xx.md`
+  Outputs:
+  - `<source_dir>/testcases-sp-xx/TC-US-xx.md`
+  - `<source_dir>/testcases-sp-xx/EXEC-sprint-xx-regression.md` (update with current target story only; include only this `US-xx` `P0/P1` cases).
 
 ### Scenario-to-file placement rule (mandatory)
 - If a test scenario verifies behavior within exactly one user story, place it in that story's `TC-US-xx.md`.
@@ -130,10 +141,14 @@ If business priority intentionally overrides score mapping, record the rationale
 - Identify all in-scope requirement IDs (`AC`/`NFR`).
 - For sprint-level triggers (target is `sprint-xx`, not a single `US-xx`), enumerate all in-scope user stories and precompute target files:
   - one `TC-US-xx.md` per in-scope story,
-  - one `TC-sprint-xx.md` as the sprint test plan index and container for cross-story scenarios.
+  - one `TC-sprint-xx.md` as the sprint test plan index and container for cross-story scenarios,
+  - one `EXEC-sprint-xx-regression.md` as the regression execution checklist (`P0` first, then `P1`).
+- For user-story triggers (target is `US-xx`), precompute:
+  - one `TC-US-xx.md` for the target story,
+  - one `EXEC-sprint-xx-regression.md` scoped to the target story only (`P0` first, then `P1`).
 - Resolve sprint number early and compute target directory `testcases-sp-<2-digit-sprint>`.
 - **Check for existing test artifacts** in the resolved `testcases-sp-<2-digit-sprint>/` directory to avoid duplication.
-- If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed. During updates, prune obsolete cases: remove tests for deprecated features, merge redundant cases, and downgrade or delete low-value cases that have never failed and carry high maintenance cost.
+- If a target artifact already exists, update it in place (do not fork duplicate files), increment version, and preserve stable TC IDs unless requirement semantics changed. During updates, prune obsolete cases: remove tests for deprecated features, merge redundant cases, and downgrade or delete low-value cases that have never failed and carry high maintenance cost. Apply the same update-in-place rule to `EXEC-sprint-xx-regression.md`, keeping its scope aligned to trigger type (sprint-wide for `sprint-xx`, target-story-only for `US-xx`).
 - If no testable requirement IDs are present (`AC` and `NFR` both absent), do not invent them; stop and request clarification — there is no test basis.
 - If functional ACs are missing but explicit NFRs exist, proceed with NFR-driven scope and record the AC gap in Open Questions.
 - If SOME acceptance criteria are ambiguous, do not invent the unclear ones; proceed with clear ACs, record ambiguous ones in Open Questions, and flag partial coverage in the Handoff Summary.
@@ -203,10 +218,15 @@ If business priority intentionally overrides score mapping, record the rationale
 - Read the appropriate template first:
   - `assets/templates/TC-US-template.md` for story-local scope.
   - `assets/templates/TC-sprint-template.md` for cross-story/sprint-level scope.
+  - `assets/templates/EXEC-sprint-template.md` for regression execution checklist.
 - Follow the template structure exactly.
 - For sprint-level triggers, generate in this order:
   1) `TC-US-xx.md` files for each in-scope story's local scenarios.
   2) `TC-sprint-xx.md` to index the story files and contain cross-story/sprint-level scenarios. If no cross-story/sprint-level scenarios exist, keep the index section and mark sprint-level scenario sections as `N/A` (do not fabricate cases).
+  3) `EXEC-sprint-xx-regression.md` with sprint in-scope `P0/P1` cases only, ordered `P0` then `P1`.
+- For user-story triggers, generate in this order:
+  1) `TC-US-xx.md` for the target story.
+  2) `EXEC-sprint-xx-regression.md` with only the current `US-xx` `P0/P1` cases, ordered `P0` then `P1`.
 - Build traceability as cases are finalized:
   - In `TC-US-xx.md`: map story-local `AC/NFR` to `TC-US...` IDs.
   - In `TC-sprint-xx.md`: map cross-story/sprint-level `AC/NFR` to `TC-SP...` IDs, and reference related `TC-US...` IDs where needed.
@@ -222,6 +242,13 @@ If business priority intentionally overrides score mapping, record the rationale
 - Keep steps atomic and reproducible (aim for 3-8 steps per case).
 - **Priority-Ordered Listing:** Within each test case table, list cases in priority order (P0 first, then P1, P2, P3) so reviewers and executors focus on critical paths immediately.
 - Save output into the mandatory `testcases-sp-<2-digit-sprint>/` subdirectory.
+- After finishing TC files, generate/update `EXEC-sprint-xx-regression.md` from the current sprint's test cases:
+  - Include only `P0` and `P1` cases for regression execution ordering (unless stakeholder explicitly requests broader scope).
+  - Scope by trigger type: sprint-level trigger includes sprint in-scope files; user-story trigger includes only current target `US-xx`.
+  - Order must be strict: all `P0` entries first, then all `P1` entries.
+  - Within each priority block, sort deterministically by `Owner File` then `TC ID`.
+  - Deduplicate by `TC ID`: keep exactly one row per TC ID.
+  - Each entry must reference its source TC ID and owner file (`TC-US-xx.md` or `TC-sprint-xx.md`) so execution remains traceable.
 
 ### 6) Quality Gate Before Handoff
 
@@ -243,6 +270,11 @@ If business priority intentionally overrides score mapping, record the rationale
 - **Evidence Specification:** UI/interaction/animation test cases include expected evidence type in Expected Result (screenshot, video, log assertion).
 - **Smoke Subset:** At least one case per critical-path AC tagged with `Smoke` in `Keywords/Tags` for rapid deployment checks.
 - **Execution Metadata Consistency (if filled):** `Execution Result` values are from `Pass/Fail/Blocked/Not Executed/N/A`; failed executions include `Defect ID`; executed `P0/P1` cases include evidence path when required.
+- **Regression Checklist Presence (Generation Mode):** `EXEC-sprint-xx-regression.md` exists under `testcases-sp-xx/`.
+- **Regression Checklist Ordering (Generation Mode):** Checklist contains all required `P0/P1` entries in strict order (`P0` block first, `P1` block second), with no misplaced priority.
+- **Regression Checklist Scope (Generation Mode):** Scope matches trigger type (`sprint-xx` => sprint in-scope; `US-xx` => target story only).
+- **Regression Checklist Traceability (Generation Mode):** Every checklist item maps to an existing TC ID in `TC-US-xx.md` or `TC-sprint-xx.md`.
+- **Regression Checklist Determinism (Generation Mode):** Entries are deduplicated by `TC ID` and stably ordered (`Owner File` then `TC ID` inside each priority block).
 - **Cleanup:** No placeholder token such as `XX` remains in IDs or file metadata.
 
 ### Review Mode
@@ -250,11 +282,12 @@ If business priority intentionally overrides score mapping, record the rationale
 When trigger is `review test cases ... against ...`, do not regenerate test cases first. Evaluate the existing artifact with the same quality gates:
 
 1. Validate input files:
-   - Test case file exists and matches naming/storage conventions.
+   - Target artifact exists and matches naming/storage conventions (`TC-*.md` or `EXEC-sprint-xx-regression.md`).
    - Source file exists and contains referenced AC/NFR IDs.
 2. Run the quality gate checklist from Step 6 against the existing file.
+   - For `EXEC-sprint-xx-regression.md`, focus on checklist-specific gates: presence, ordering, scope, traceability, and determinism.
 3. Record findings by severity:
-   - `Critical`: Missing traceability for P0/P1 scope, fabricated requirements, placement violations (single-story scenario in `TC-sprint-xx.md` or cross-story scenario in `TC-US-xx.md`), or non-verifiable expected results on release-critical paths.
+   - `Critical`: Missing traceability for P0/P1 scope, fabricated requirements, placement violations (single-story scenario in `TC-sprint-xx.md` or cross-story scenario in `TC-US-xx.md`), incorrect `EXEC` scope for trigger type, invalid `P0 -> P1` ordering in `EXEC`, or non-verifiable expected results on release-critical paths.
    - `Major`: Wrong priority/risk linkage, unclear preconditions, cleanup omissions causing state leakage.
    - `Minor`: Wording/style issues that do not block execution.
 4. For each finding, provide:
@@ -298,10 +331,14 @@ Generation output is done only when:
 - Context metadata (`Module/Feature`, `Test Environment`) is filled when known, otherwise explicitly marked `N/A`.
 - Traceability matrix is complete for all in-scope `AC/NFR`.
 - For sprint-level triggers, each in-scope story has a `TC-US-xx.md` file and story-local scenarios are not stored in `TC-sprint-xx.md`.
-- `TC-sprint-xx.md` is present and contains the index of story-level files.
+- For sprint-level triggers, `TC-sprint-xx.md` is present and contains the index of story-level files.
+- `EXEC-sprint-xx-regression.md` is present in the same `testcases-sp-xx/` directory and ordered `P0` first, then `P1`.
+- `EXEC-sprint-xx-regression.md` scope matches trigger type (`sprint-xx` => sprint in-scope; `US-xx` => target story only).
 - Critical path has `P0/P1` coverage.
 - Risk table includes impact, likelihood, score, and priority.
 - Every `P0/P1` risk is linked to at least one mitigating TC.
+- Every item in `EXEC-sprint-xx-regression.md` maps to an existing `TC-US...` or `TC-SP...` ID.
+- `EXEC-sprint-xx-regression.md` has no duplicate TC IDs and uses stable order (`Owner File` then `TC ID` inside each priority block).
 - Risks, assumptions, and out-of-scope notes are documented.
 
 Review output is done only when:
@@ -317,6 +354,7 @@ After generating test case files, report:
 - For sprint-level triggers, include split summary:
   - Story-local files: list of `TC-US-xx.md`.
   - Sprint file: `TC-sprint-xx.md` (index + cross-story/sprint-level tests, or `N/A` in scenario sections when no such scope exists).
+- Regression execution checklist: `EXEC-sprint-xx-regression.md` (confirm ordering `P0 -> P1`, report checklist scope by trigger type, and checklist item count by priority).
 - Total test case count, broken down by type and priority.
 - Requirement coverage status (`AC/NFR` all mapped, or gaps noted).
 - Top risks and their mitigating test cases.
@@ -333,3 +371,4 @@ After reviewing existing test case files, report:
 - Best-practice notes: `references/test-case-best-practices.md`
 - Sprint template: `assets/templates/TC-sprint-template.md`
 - Story template: `assets/templates/TC-US-template.md`
+- Regression checklist template: `assets/templates/EXEC-sprint-template.md`
