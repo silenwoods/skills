@@ -1,0 +1,55 @@
+# EXEC-module-<feature>-regression
+
+_Module-oriented regression execution checklist generated from test assets. This file is an ordering index, not an execution log._
+
+## 1. Document Control
+
+- Feature/Module: `<feature>`
+- Scope: `<module-only | cross-module>`
+- Source Test Case Files:
+  - `tests/<feature>/TC-<DOMAIN>-<NNN>.md`
+  - `<additional files if cross-module>`
+- Included Suites:
+  - `<smoke | critical-path | regression | risk-based>`
+- Version: `v1.0`
+- Author: `<name>`
+- Reviewer: `<name>`
+- Updated At: `<YYYY-MM-DD>`
+
+## 2. Selection and Ordering Rules
+
+- Include only test cases with `status: active`.
+- Default scope includes `priority: high` and `priority: medium`.
+- `priority: low` cases are optional and should be listed in a separate block when included.
+- Global order is strict: `high` block first, then `medium`, then optional `low`.
+- Within each block, sort by `Owner File` then `TC ID`.
+- Keep exactly one row per `TC ID` (deduplicate by `TC ID`).
+
+## 3. High Priority Block (Execute First)
+
+| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories |
+|---|---|---|---|---|---|---|---|
+| 1 | high | `TC-AUTH-010` | `<title>` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` |
+
+## 4. Medium Priority Block (Execute After High)
+
+| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | `TC-AUTH-011` | `<title>` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` |
+
+## 5. Low Priority Block (Optional)
+
+_Use this section only if low-priority cases are explicitly required for this run._
+
+| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories |
+|---|---|---|---|---|---|---|---|
+| 1 | low | `TC-AUTH-099` | `<title>` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` |
+
+## 6. Traceability and Consistency Checks
+
+- [ ] Every checklist row maps to an existing test case file.
+- [ ] Every listed test case has `status: active`.
+- [ ] No duplicate `TC ID` rows.
+- [ ] Priority block order is valid (`high -> medium -> low(optional)`).
+- [ ] Sorting is deterministic inside each block (`Owner File`, then `TC ID`).
+- [ ] Placeholder tokens replaced with real values.
