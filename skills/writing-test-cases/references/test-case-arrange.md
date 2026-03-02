@@ -12,7 +12,7 @@ Build a long-lived agile testing system where:
 
 ## 2. Non-Negotiable Rules (MUST)
 
-- Organize test cases by feature/module: `tests/<feature>/`.
+- Organize test cases by feature/module: `tests/<feature>/<module>/`.
 - One test case per file: `one test_id -> one markdown file`.
 - One primary behavior contract per test case file.
 - Run **delta-first analysis** before writing new files: reconcile existing active TCs first, then create only truly uncovered TCs.
@@ -48,10 +48,13 @@ Recommended layout:
 ```text
 tests/
   authentication/
-    TC-AUTH-001.md
-    TC-AUTH-002.md
+    login/
+      TC-AUTH-001.md
+    password-policy/
+      TC-AUTH-002.md
   payment/
-    TC-PAY-001.md
+    checkout/
+      TC-PAY-001.md
 
 suites/
   smoke.md
@@ -68,6 +71,13 @@ stories/
   sprint-XX/
     US-YYY.md
 ```
+
+### 4a. Module Directory Rules
+
+- Canonical path is `tests/<feature>/<module>/TC-<DOMAIN>-<NNN>.md`.
+- `<feature>` and `<module>` use stable kebab-case names from product capability/sub-capability, not sprint names.
+- Keep one TC file in exactly one module directory. If architecture changes, move the file and update metadata instead of cloning it.
+- Legacy flat files under `tests/<feature>/TC-*.md` are tolerated only for untouched history; when modified, migrate them into a module directory in the same change.
 
 ## 5. File Naming and Identity Rules
 
@@ -86,6 +96,7 @@ Required fields:
 test_id: TC-AUTH-002                              # unique ID = filename stem
 title: Password minimum length validation
 feature: authentication                           # maps to tests/<feature>/
+module: password-policy                           # maps to tests/<feature>/<module>/
 component: password_validation
 primary_cover:                                    # one TC = one primary contract
   story: US-305
@@ -116,6 +127,7 @@ change_reason: "US-305 changed min length from 8 to 12"  # required when delta=u
 Field rules:
 - `primary_cover` — exactly one per TC; defines the primary behavior contract.
 - `covers` — lists all stories/requirement IDs this TC traces to (including superseded ones).
+- `feature` + `module` — must match the physical file path `tests/<feature>/<module>/`.
 - `status` — lifecycle state (`draft → active → deprecated → archived`).
 - `delta` — per-cycle change context: `new` (first creation), `updated` (behavior modified), `deprecated` (scheduled for removal), `archived` (retained for audit only).
 - `change_reason` — required when `delta=updated`; describes what changed and why.
@@ -228,6 +240,7 @@ Status values:
 - `Covered`
 - `**GAP**` (blocks test DoD)
 - `Superseded by <US-xxx>`
+- `Removed by <US-xxx>`
 - `Accepted Gap (waiver: <ticket>, expires: <YYYY-MM-DD>)` (temporary and time-boxed; requires explicit approval)
 
 ### 11b. Story Change Log View (Secondary)
@@ -240,7 +253,7 @@ Status values:
 
 ## 12. Coverage Completeness Rules
 
-- Every requirement unit in a story must be covered by at least one `active` TC, or explicitly marked as `Superseded`.
+- Every requirement unit in a story must be one of: `Covered`, `Superseded`, `Removed`, or approved unexpired `Accepted Gap`.
 - High-risk requirement units require depth (EP + BVA + negative paths), not single happy-path only.
 - Active TCs with invalid/nonexistent requirement mapping are orphans and must be fixed before DoD.
 - `**GAP**` rows block DoD unless converted to time-boxed `Accepted Gap` with owner + expiry.
@@ -260,7 +273,7 @@ If any item is missing, stop and clarify.
 ## 14. Definition of Done (DoD) for Test Changes
 
 Done only when all are true:
-- canonical test files updated under `tests/<feature>/`,
+- canonical test files updated under `tests/<feature>/<module>/`,
 - one primary contract per file remains valid,
 - metadata complete and state valid,
 - no active TC still asserts superseded behavior,
@@ -312,7 +325,7 @@ Cadence:
 Not every project needs full governance overhead. Scale governance to project size and risk.
 
 **Always required** (any project size):
-- TC files under `tests/<feature>/` — canonical behavior truth.
+- TC files under `tests/<feature>/<module>/` — canonical behavior truth.
 - One TC per file with complete metadata.
 - Story `Test Changes` section — traceability links.
 
@@ -336,10 +349,13 @@ When no test artifacts exist yet, set up the minimal structure before writing TC
 
 ```text
 tests/
-  <feature>/          # one directory per capability domain
+  <feature>/
+    <module>/         # one directory per capability sub-domain
 ```
 
 **Step 2 — Identify feature domains** from the product backlog or architecture. Use short, stable names (e.g., `authentication`, `payment`, `notifications`).
+
+Then identify module names within each feature (e.g., `authentication/login`, `authentication/password-policy`).
 
 **Step 3 — Write TCs** for the first story using the generation workflow. On a greenfield project, all requirements are `delta: new` — no delta-first reconciliation needed.
 
@@ -362,12 +378,13 @@ A compact end-to-end example: one user story → requirement extraction → TC f
 
 **Step 2 — Delta analysis:** US-305 changes behavior from US-102 (old min length was 8). Existing TC-AUTH-002 covers the old password-length contract → update it (same primary contract, threshold changed).
 
-**Step 3 — Resulting TC file** (`tests/authentication/TC-AUTH-002.md`):
+**Step 3 — Resulting TC file** (`tests/authentication/password-policy/TC-AUTH-002.md`):
 
 ```yaml
 test_id: TC-AUTH-002
 title: Password minimum length validation
 feature: authentication
+module: password-policy
 component: password_validation
 primary_cover:
   story: US-305
@@ -409,7 +426,7 @@ Test data (BVA applied to boundary = 12):
 ## 22. Quick Checklist for AI
 
 When writing/reviewing:
-- write under `tests/<feature>/TC-*.md`,
+- write under `tests/<feature>/<module>/TC-*.md`,
 - enforce `one test_id = one file = one primary contract`,
 - extract and cover all story requirement units (`AC/BR/EX/NFR`),
 - run story delta (`added/changed/removed/unchanged`) before deciding add vs modify,

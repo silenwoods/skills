@@ -2,6 +2,7 @@
 test_id: TC-<DOMAIN>-<NNN>                       # unique ID = filename stem
 title: <Brief description of what behavior is verified>
 feature: <capability domain, e.g. authentication> # maps to tests/<feature>/
+module: <sub-domain, e.g. password-policy>       # maps to tests/<feature>/<module>/
 component: <sub-module>
 primary_cover:                                    # one TC = one primary contract
   story: US-XXX
@@ -48,6 +49,7 @@ State what rule is protected and what risk is mitigated.
 - Primary requirement: `US-XXX / AC-1`
 - Secondary mapped requirements (optional, must be tightly coupled): `BR-1`, `EX-1`
 - Change context (if behavior was updated): `Supersedes US-YYY / AC-1`
+- Coverage decision per requirement unit: `Covered | Superseded | Removed | Accepted Gap`
 
 ## 4. Preconditions
 

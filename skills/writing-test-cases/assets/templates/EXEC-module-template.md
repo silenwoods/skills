@@ -4,12 +4,13 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 
 ## 1. Document Control
 
-- Feature/Module: `<feature>`
+- Feature: `<feature>`
+- Module Scope: `<module | multiple-modules>`
 - Scope: `<module-only | cross-module>`
 - Impacted Stories: `<US-xxx, US-yyy>`
 - Delta Summary: `new=<n>, updated=<n>, deprecated=<n>, archived=<n>, unchanged=<n>`
 - Source Test Case Files:
-  - `tests/<feature>/TC-<DOMAIN>-<NNN>.md`
+  - `tests/<feature>/<module>/TC-<DOMAIN>-<NNN>.md`
   - `<additional files if cross-module>`
 - Included Suites:
   - `<smoke | critical-path | regression | risk-based | other>`
@@ -34,13 +35,13 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 
 | Seq | Priority | TC ID | Title | Primary Requirement | Delta | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | high | `TC-AUTH-010` | `<title>` | `US-203/AC-1` | `updated` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
+| 1 | high | `TC-AUTH-010` | `<title>` | `US-203/AC-1` | `updated` | integration | regression | `tests/authentication/login/TC-AUTH-010.md` | `US-203` | | | |
 
 ## 4. Medium Priority Block (Execute After High)
 
 | Seq | Priority | TC ID | Title | Primary Requirement | Delta | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | medium | `TC-AUTH-011` | `<title>` | `US-203/BR-1` | `new` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
+| 1 | medium | `TC-AUTH-011` | `<title>` | `US-203/BR-1` | `new` | manual | functional | `tests/authentication/password-policy/TC-AUTH-011.md` | `US-203` | | | |
 
 ## 5. Low Priority Block (Optional)
 
@@ -48,7 +49,7 @@ _Use this section only if low-priority cases are explicitly required for this ru
 
 | Seq | Priority | TC ID | Title | Primary Requirement | Delta | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | low | `TC-AUTH-099` | `<title>` | `US-301/NFR-1` | `unchanged` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
+| 1 | low | `TC-AUTH-099` | `<title>` | `US-301/NFR-1` | `unchanged` | manual | usability | `tests/authentication/profile/TC-AUTH-099.md` | `US-301` | | | |
 
 ## 6. Execution Summary
 
@@ -82,6 +83,7 @@ Gate rule:
 - [ ] Every checklist row maps to an existing test case file.
 - [ ] Every listed test case has `status: active`.
 - [ ] Every listed test case has a valid `primary_cover` mapping.
+- [ ] Every listed test case has `feature`/`module` metadata matching its file path.
 - [ ] No duplicate `TC ID` rows.
 - [ ] Priority block order is valid (`high -> medium -> low(optional)`).
 - [ ] Sorting is deterministic inside each block (`Owner File`, then `TC ID`).

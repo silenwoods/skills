@@ -1,6 +1,6 @@
 ---
 name: writing-test-cases
-description: Use when markdown test cases must be created, reviewed, or updated with module-oriented storage and user-story traceability
+description: Use when markdown test cases must be created, reviewed, or updated with module-oriented storage and user-story delta traceability across changing requirements
 ---
 
 # Writing Test Cases
@@ -38,21 +38,22 @@ Read these before any generation/review:
 
 ```text
 write test cases for <US-xx|feature-name> from <path/to/source.md>
-review test cases <path/to/tests/<feature>/TC-*.md> against <path/to/source.md>
+review test cases <path/to/tests/<feature>/<module>/TC-*.md> against <path/to/source.md>
 generate execution checklist for <feature-name> from <path/to/tests/<feature>>
+reconcile story delta for <US-new> against <US-old> in <path/to/tests/<feature>/<module>>
 ```
 
 ## Bootstrapping (Greenfield)
 
 If no test artifacts exist yet, see `references/test-case-arrange.md` §20 for setup steps.
-Minimal requirement: create `tests/<feature>/` and write TC files. Governance artifacts (traceability matrix, suites, EXEC checklists) can be added later as the project grows — see §19 for guidance on required vs optional artifacts.
+Minimal requirement: create `tests/<feature>/<module>/` and write TC files. Governance artifacts (traceability matrix, suites, EXEC checklists) can be added later as the project grows — see §19 for guidance on required vs optional artifacts.
 
 ## Generation Workflow
 
 1. Read the required resources listed above.
-2. Determine target feature/domain.
+2. Determine target feature and module path.
 3. **Extract all verifiable requirement units** from the story (`AC/BR/EX/NFR`) as atomic items.
-4. **Find existing TCs** in `tests/<feature>/` that already cover these requirement units.
+4. **Find existing TCs** in the impacted module path (`tests/<feature>/<module>/`) and adjacent module paths when contracts overlap.
 5. Build story delta (`added / changed / removed / unchanged`) per requirement unit.
 6. Apply `delta-first` reconciliation on existing active TCs:
    - Behavior changed, same primary contract → **update existing TC** (keep `test_id`) and add `superseded_by` on old mapping.
@@ -61,7 +62,7 @@ Minimal requirement: create `tests/<feature>/` and write TC files. Governance ar
 8. If one changed requirement now represents multiple independent contracts, split into multiple TC files (`one file -> one primary contract`).
 9. Apply test design techniques (EP/BVA + negative paths; decision table/state transition when needed).
 10. **Verify requirement coverage completeness**:
-    - Every requirement unit has at least one active TC or explicit `Superseded` status.
+    - Every requirement unit is one of `Covered`, `Superseded`, `Removed`, or approved unexpired `Accepted Gap`.
     - No active TC still asserts superseded behavior.
 11. Update traceability (when governance artifacts are maintained):
     - Story `Test Changes` section (`Added/Modified/Removed`).
@@ -70,11 +71,11 @@ Minimal requirement: create `tests/<feature>/` and write TC files. Governance ar
 
 ## Review Workflow
 
-1. Validate file location and naming (`tests/<feature>/TC-*.md`).
+1. Validate file location and naming (`tests/<feature>/<module>/TC-*.md`; legacy flat files must migrate when touched).
 2. Check compliance against `references/test-case-arrange.md` and `assets/templates/test-case-template.md`.
 3. `delta-first` audit: confirm changed/removed requirements were reconciled on existing active TCs before adding new TCs.
 4. **One-file-one-contract audit**: each TC has exactly one `primary_cover` and does not mix unrelated contracts.
-5. **Requirement coverage audit**: for each impacted story, verify every requirement unit (`AC/BR/EX/NFR`) has at least one active covering TC or explicit `Superseded` status.
+5. **Requirement coverage audit**: for each impacted story, verify every requirement unit (`AC/BR/EX/NFR`) is `Covered`, `Superseded`, `Removed`, or approved unexpired `Accepted Gap`.
 6. Verify `covers` metadata consistency — no fabricated requirement links, no orphan TCs.
 7. Change-impact audit: when new story changes old behavior, verify old behavior is not still asserted by active tests.
 8. Check test design depth: are equivalence classes, boundaries, and negative paths covered for high-risk requirements?
@@ -86,9 +87,9 @@ Minimal requirement: create `tests/<feature>/` and write TC files. Governance ar
 ## Quality Gates
 
 Per `references/test-case-arrange.md` DoR (§13) and DoD (§14). Key gates:
-- Canonical TC files exist under `tests/<feature>/` with complete metadata.
+- Canonical TC files exist under `tests/<feature>/<module>/` with complete metadata.
 - Every TC has one valid `primary_cover`; `test_id` and filename are consistent.
-- Impacted requirement units (`AC/BR/EX/NFR`) are fully covered or explicitly superseded.
+- Impacted requirement units (`AC/BR/EX/NFR`) are `Covered`, `Superseded`, `Removed`, or approved unexpired `Accepted Gap`.
 - No active TC asserts superseded behavior.
 - Expected results are objective and observable.
 
@@ -101,12 +102,12 @@ Per `references/test-case-arrange.md` DoR (§13) and DoD (§14). Key gates:
 | Old TC stays active after behavior moved to new story | Keep same `test_id` for same contract; deprecate only when contract is removed |
 | Vague expected results ("system behaves normally") | Use objective, observable assertions ("returns HTTP 400 with error code E001") |
 | One test covering multiple unrelated behaviors | Split files; one primary contract per TC file |
-| Storing tests in sprint folders | Always use `tests/<feature>/` as canonical location |
+| Storing tests in sprint folders | Always use `tests/<feature>/<module>/` as canonical location |
 
 ## Handoff Summary
 
 After generation/review, always report:
 - Updated files by layer (`tests`, `stories`, `governance`, `suites`).
 - `Added / Modified / Deprecated / Archived` counts.
-- Requirement-unit coverage result (`Covered / Superseded / GAP / Accepted Gap`) for each impacted story.
+- Requirement-unit coverage result (`Covered / Superseded / Removed / GAP / Accepted Gap`) for each impacted story.
 - Open assumptions/questions.
