@@ -1,25 +1,25 @@
 ---
 name: writing-test-cases
-description: Use when test cases must be authored or reviewed as module-oriented, one-test-one-file markdown assets with YAML metadata, while stories and sprints are used for traceability links only
+description: Use when module-oriented test cases must be generated or reviewed from stories or requirements using one-test-one-file markdown assets and traceability links
 ---
 
 # Writing Test Cases
 
 ## Overview
 
-This skill uses a module-oriented test governance model:
-- Tests represent **current system behavior**, not sprint archives.
-- Test cases are organized by **feature/module domain**, not by sprint folders.
-- Each test case is maintained as **one file per Test ID**.
-- User stories/sprints keep **traceability links and change logs**, not full test content copies.
+This skill is a thin execution wrapper.
+Normative rules live in one place:
+- `references/test-case-arrange.md`
 
-**Announce at start:** "I'm using the writing-test-cases skill for module-oriented test case governance."
+If this file conflicts with that reference, follow `references/test-case-arrange.md`.
 
-## Required Resources
+**Announce at start:** "I'm using the writing-test-cases skill with module-oriented test governance."
 
-Read these before writing:
-- Arrangement guidance: `references/test-case-arrange.md`
-- Canonical test case template: `assets/templates/test-case-template.md`
+## Required Inputs
+
+Read these before any generation/review:
+- Rule summary (single source of truth): `references/test-case-arrange.md`
+- Test case template: `assets/templates/test-case-template.md`
 - Module execution checklist template: `assets/templates/EXEC-module-template.md`
 
 ## Trigger Format
@@ -30,147 +30,50 @@ review test cases <path/to/tests/<feature>/TC-*.md> against <path/to/source.md>
 generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 ```
 
-Examples:
-- `write test cases for US-203 from docs/sprints/2026-03-01-auth/sprint-07.md`
-- `write test cases for authentication from docs/requirements/auth.md`
-- `review test cases tests/authentication/TC-AUTH-010.md against docs/sprints/2026-03-01-auth/sprint-07.md`
-- `generate execution checklist for authentication from tests/authentication`
+## Operating Rules
 
-## Core Model (Non-Negotiable)
-
-1. **Storage by capability**
-- Store test files under module folders, for example `tests/authentication/`, `tests/payment/`, `tests/export/`.
-- Do not use sprint folders as the primary storage of test truth.
-
-2. **One Test ID, one file**
-- One test case file per `test_id` (for example `TC-AUTH-010.md`).
-- Allowed exception: parameterized variants of the same assertion in one file's `Test Data` matrix.
-
-3. **Story/Sprint are link layers**
-- Story files record `Test Changes` (`Added`, `Modified`, `Removed`) by Test ID.
-- Keep traceability in index/governance artifacts; do not duplicate complete test bodies in story files.
-
-4. **Lifecycle states**
-- Use test status lifecycle: `draft -> active -> deprecated -> archived`.
-- Current regression truth should come from `active` tests only.
-
-## Output Rules
-
-### Canonical paths
-- Test cases: `tests/<feature>/TC-<DOMAIN>-<NNN>.md`
-- Suites (index/list):
-  - `suites/smoke.md`
-  - `suites/critical-path.md`
-  - `suites/regression.md`
-  - `suites/risk-based.md`
-- Traceability matrix: `governance/traceability-matrix.md`
-- Module execution checklist: `suites/EXEC-module-<feature>-regression.md`
-
-### Naming rules
-- Test case ID format: `TC-<DOMAIN>-<NNN>` (example: `TC-AUTH-002`).
-- File name should match `test_id` exactly.
-- `feature` and folder name must be consistent.
-
-### Legacy compatibility
-- Legacy artifacts such as `TC-US-*.md`, `TC-sprint-*.md`, `EXEC-sprint-*.md` may exist historically.
-- Do not create new legacy artifacts for new work.
-- If modifying legacy scope, migrate/add canonical cases under `tests/<feature>/` and keep story-level links to migrated Test IDs.
+- Organize test assets by capability/domain, not by sprint folder.
+- One `test_id` maps to one markdown file.
+- Story/sprint files are traceability links (`Added/Modified/Removed`), not full test-body storage.
+- Keep lifecycle states explicit (`draft`, `active`, `deprecated`, `archived`).
+- Treat legacy sprint-shaped templates/artifacts as historical only; do not use them for new outputs.
 
 ## Generation Workflow
 
-### 0) Preflight
-- Verify source file exists and is readable.
-- Identify target feature/module.
-- Confirm in-scope story IDs and requirement links.
-- Scan existing `tests/<feature>/` for overlapping Test IDs and related behavior.
-- Decide operation per impacted test: `Added`, `Modified`, `Deprecated`, `Archived`.
-
-### 1) Parse Source
-Extract from source docs:
-- Story IDs (`US-xxx`) and requirement IDs (`REQ-*`, `AC-*`, `NFR-*` if present).
-- Behavior delta type: additive enhancement, rule change, bug fix, or deprecation.
-- Risk and business impact.
-
-### 2) Plan Test Change Set
-- **Additive change**: keep valid old tests, add new Test IDs as needed.
-- **Behavior/rule change**: update existing Test IDs to current behavior; add boundary/negative coverage; deprecate obsolete behavior tests.
-- **Bug fix**: update expected behavior and add regression-focused case(s).
-- Avoid duplicate test semantics across files.
-
-### 3) Author Test Files
-- Use `assets/templates/test-case-template.md` exactly.
-- Fill YAML metadata completely (especially `test_id`, `feature`, `component`, `related_stories`, `priority`, `risk_level`, `status`, `tags`).
-- Keep steps action-oriented and expected results verifiable.
-- Ensure each file protects one stable behavior contract.
-
-### 4) Update Link Layer Artifacts
-- Update story file with `Test Changes` section:
-  - `Added: TC-...`
-  - `Modified: TC-...`
-  - `Removed: TC-...` (or Deprecated/Archived)
-- Update `governance/traceability-matrix.md` row(s): Story -> Added/Modified/Removed tests.
-- Update suite lists in `suites/*.md` based on risk, critical path, and regression intent.
-
-### 5) Generate Module Execution Checklist
-- Use `assets/templates/EXEC-module-template.md` (module-oriented content).
-- Output to `suites/EXEC-module-<feature>-regression.md`.
-- Include `active` tests from the target module.
-- Default ordering: `high` priority first, then `medium`, then `low` (optional block if requested).
-- Deduplicate by `TC ID` and keep deterministic ordering within each block.
+1. Read the three required resources.
+2. Determine target feature/domain and impacted stories/requirements.
+3. Classify change type: additive, behavior/rule change, bug fix, or deprecation.
+4. Create/update canonical test files under `tests/<feature>/` using `test-case-template.md`.
+5. Update traceability link layer:
+- Story `Test Changes` section (`Added/Modified/Removed`).
+- `governance/traceability-matrix.md`.
+6. Update suite indexes as needed (`suites/smoke.md`, `suites/critical-path.md`, `suites/regression.md`, `suites/risk-based.md`).
+7. Generate/update `suites/EXEC-module-<feature>-regression.md` using `EXEC-module-template.md`.
 
 ## Review Workflow
 
-When trigger starts with `review test cases ...`:
-1. Validate target file path and naming.
-2. Check the artifact against this skill and `test-case-template.md`.
-3. Verify mapping consistency with source requirements/stories.
+1. Validate file location and naming (`tests/<feature>/TC-*.md`, suite/governance paths).
+2. Check compliance against:
+- `references/test-case-arrange.md`
+- `assets/templates/test-case-template.md`
+3. Verify traceability consistency with source stories/requirements.
 4. Report findings by severity:
-- `Critical`: fabricated requirements, duplicated/contradictory behavior contracts, wrong module placement, stale old-behavior test still `active`, or non-verifiable expected results.
-- `Major`: missing metadata, weak traceability links, ambiguous preconditions/steps, lifecycle state misuse.
-- `Minor`: wording/readability issues that do not block execution.
-5. If asked to fix, patch in place and re-run the same checks.
+- `Critical`: fabricated requirement mapping, contradictory contracts, wrong domain placement, stale obsolete behavior still `active`.
+- `Major`: metadata gaps, weak traceability links, ambiguous preconditions/expected results.
+- `Minor`: readability/style issues.
 
-## Quality Gates (Before Handoff)
+## Quality Gates
 
-- Test files are stored under `tests/<feature>/`.
-- One file maps to one `test_id`; filename equals `test_id`.
-- YAML metadata is complete and valid.
-- Every changed behavior has clear `Added/Modified/Deprecated/Archived` handling.
-- Story file includes `Test Changes` by Test ID (link layer only).
-- `governance/traceability-matrix.md` is updated.
-- Suite files reflect latest test set (`smoke`, `critical-path`, `regression`, `risk-based`).
-- `suites/EXEC-module-<feature>-regression.md` exists and ordering is valid.
-- No new sprint-physical test storage is introduced as the source of truth.
-
-## Definition of Done
-
-Generation is done only when:
-- Required test case files are created/updated under `tests/<feature>/`.
-- Story traceability (`Test Changes`) and governance traceability matrix are updated.
-- Relevant suite files are updated.
-- Module execution checklist is generated/updated.
-- All placeholders are replaced; no ambiguous TODO placeholders remain.
-
-Review is done only when:
-- Reviewed files and source files are explicitly listed.
-- Findings include severity, location, evidence, and concrete fix recommendation.
-- All `Critical`/`Major` findings are fixed or explicitly accepted as risk.
+- Canonical test files exist under `tests/<feature>/`.
+- `test_id` and filename are consistent and unique.
+- Metadata is complete and lifecycle state is valid.
+- Story change log + matrix + suites + module execution checklist are aligned.
+- No sprint-folder test artifact is used as current source of truth.
 
 ## Handoff Summary
 
-After generation, report:
-- Files created/updated by layer:
-  - test files (`tests/<feature>/...`)
-  - story traceability updates
-  - suites updates
-  - governance updates
-  - module execution checklist
-- Test change summary: `Added / Modified / Deprecated / Archived` counts.
-- Coverage summary by priority/risk and suite inclusion.
-- Open questions/assumptions.
-
-After review, report:
-- Files reviewed.
-- Findings by severity.
-- Blocking gaps for release confidence.
-- Fixes applied and residual accepted risks.
+After generation/review, always report:
+- Updated files by layer (`tests`, `stories`, `governance`, `suites`).
+- `Added / Modified / Deprecated / Archived` counts.
+- Coverage/suite impact summary.
+- Open assumptions/questions.
