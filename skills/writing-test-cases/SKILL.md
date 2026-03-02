@@ -48,11 +48,14 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 - Organize test assets by capability/domain, not by sprint folder.
 - One `test_id` maps to one markdown file.
 - One test file verifies one primary behavior contract (`one TC -> one primary requirement`).
+- Run `delta-first` analysis before creating new TC files: reconcile changed/removed behavior on existing active TCs first.
+- If the primary contract is unchanged but behavior changed, keep the same `test_id` and update that file.
 - `Done` stories are historical records; do not rewrite old requirements.
 - Story/sprint files are traceability links (`Added/Modified/Removed`), not full test-body storage.
 - Keep lifecycle states explicit (`draft`, `active`, `deprecated`, `archived`).
 - Coverage target is full story requirements (`AC/BR/EX/NFR`), not AC-only.
 - New stories that change existing behavior must trigger delta analysis and TC updates before adding new files.
+- Do not mix independent module contracts in one TC file; split by primary contract boundary.
 - Enforce `Definition of Ready` and `Definition of Done` as defined in `references/test-case-arrange.md`.
 - Apply risk-based test pyramid: prefer unit/integration for fast feedback, keep E2E focused on critical flows.
 - Flaky tests are defects; quarantine and assign owner/date for stabilization.
@@ -61,23 +64,22 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 
 1. Read the required resources listed above.
 2. Determine target feature/domain.
-3. **Extract all verifiable requirement units** from the story (`AC/BR/EX/NFR`).
+3. **Extract all verifiable requirement units** from the story (`AC/BR/EX/NFR`) as atomic items.
 4. **Find existing TCs** in `tests/<feature>/` and traceability matrix §11a that already cover these requirement units.
 5. Build story delta (`added / changed / removed / unchanged`) per requirement unit.
-6. **For each requirement unit**, decide:
-   - No existing active TC covers it → **create** new TC.
-   - Existing active TC covers it but behavior changed → **update** existing TC, add `superseded_by` for old story mapping.
-   - Existing active TC covers it and behavior unchanged → **skip**.
-   - Existing active TC only covers behavior removed by new story → **deprecate/archive**.
-7. Apply test design techniques (EP/BVA + negative paths; decision table/state transition when needed).
-8. Enforce `one TC file = one primary contract`: split files that verify unrelated contracts.
-9. **Verify requirement coverage completeness**:
+6. Apply `delta-first` reconciliation on existing active TCs:
+   - Behavior changed, same primary contract → **update existing TC** (keep `test_id`) and add `superseded_by` on old mapping.
+   - Behavior removed → **deprecate/archive** TC and remove from blocking suites.
+7. After step 6, create new TC files only for truly uncovered `added` requirements.
+8. If one changed requirement now represents multiple independent contracts, split into multiple TC files (`one file -> one primary contract`).
+9. Apply test design techniques (EP/BVA + negative paths; decision table/state transition when needed).
+10. **Verify requirement coverage completeness**:
    - Every requirement unit has at least one active TC or explicit `Superseded` status in matrix.
    - No active TC still asserts superseded behavior.
-10. Update traceability:
+11. Update traceability:
    - Story `Test Changes` section (`Added/Modified/Removed`).
    - `governance/traceability-matrix.md` §11a (requirement coverage) and §11b (story change log).
-11. Update suite indexes and EXEC checklist as needed.
+12. Update suite indexes and EXEC checklist as needed.
 
 ## Review Workflow
 
@@ -85,12 +87,13 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 2. Check compliance against:
    - `references/test-case-arrange.md`
    - `assets/templates/test-case-template.md`
-3. **One-file-one-contract audit**: each TC has exactly one `primary_cover` and does not mix unrelated contracts.
-4. **Requirement coverage audit**: for each impacted story, verify every requirement unit (`AC/BR/EX/NFR`) has at least one active covering TC or explicit `Superseded` status.
-5. Verify `covers` metadata consistency — no fabricated requirement links, no orphan TCs.
-6. Change-impact audit: when new story changes old behavior, verify old behavior is not still asserted by active tests.
-7. Check test design depth: are equivalence classes, boundaries, and negative paths covered for high-risk requirements?
-8. Report findings by severity:
+3. `delta-first` audit: confirm changed/removed requirements were reconciled on existing active TCs before adding new TCs.
+4. **One-file-one-contract audit**: each TC has exactly one `primary_cover` and does not mix unrelated contracts.
+5. **Requirement coverage audit**: for each impacted story, verify every requirement unit (`AC/BR/EX/NFR`) has at least one active covering TC or explicit `Superseded` status.
+6. Verify `covers` metadata consistency — no fabricated requirement links, no orphan TCs.
+7. Change-impact audit: when new story changes old behavior, verify old behavior is not still asserted by active tests.
+8. Check test design depth: are equivalence classes, boundaries, and negative paths covered for high-risk requirements?
+9. Report findings by severity:
    - `Critical`: uncovered requirement units, fabricated mapping, contradictory contracts, wrong domain placement, stale obsolete behavior still `active`.
    - `Major`: metadata gaps, shallow high-risk coverage, weak traceability links, ambiguous expected results, flaky/non-deterministic definitions, multi-contract TC files.
    - `Minor`: readability/style issues.
@@ -103,6 +106,7 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 - Metadata is complete and lifecycle state is valid.
 - Requirement links are explicit, non-fabricated, and point to valid story requirement units.
 - Impacted story requirement units (`AC/BR/EX/NFR`) are fully covered or explicitly superseded.
+- No unresolved `**GAP**` rows for impacted stories (or approved, unexpired accepted-gap waiver).
 - Story change log + matrix + suites + module execution checklist are aligned.
 - DoR/DoD checks are satisfied for changed tests.
 - Expected results are objective and observable (no vague "works correctly").
@@ -114,6 +118,7 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 |---------|-----|
 | Only adding new TCs without checking existing ones | Delta analysis runs first — classify added/changed/removed/unchanged requirements |
 | Updated TC still asserts old behavior | After modifying TC, verify Objective + Test Data + Expected Result all match current story |
+| Changed behavior creates a new TC while old TC remains active | Keep same `test_id` for same contract; deprecate/split only when contract boundary changes |
 | Old story's matrix row still shows "Covered" after behavior change | Mark as `Superseded by US-xxx` in §11a |
 | Copying full test body into story files | Only put `Added/Modified/Removed` Test ID links in stories |
 | Vague expected results ("system behaves normally") | Use objective, observable assertions ("returns HTTP 400 with error code E001") |
@@ -126,5 +131,6 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 After generation/review, always report:
 - Updated files by layer (`tests`, `stories`, `governance`, `suites`).
 - `Added / Modified / Deprecated / Archived` counts.
+- Requirement-unit coverage result (`Covered / Superseded / GAP/Accepted Gap`) for each impacted story.
 - Coverage/suite impact summary.
 - Open assumptions/questions.

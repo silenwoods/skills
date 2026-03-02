@@ -7,6 +7,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 - Feature/Module: `<feature>`
 - Scope: `<module-only | cross-module>`
 - Impacted Stories: `<US-xxx, US-yyy>`
+- Story Delta Summary: `added=<n>, changed=<n>, removed=<n>, unchanged=<n>`
 - Source Test Case Files:
   - `tests/<feature>/TC-<DOMAIN>-<NNN>.md`
   - `<additional files if cross-module>`
@@ -21,6 +22,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 
 - Include only test cases with `status: active`.
 - Include only test cases that map to impacted story requirements for this run.
+- Ensure changed/removed requirements were reconciled first (delta-first), then include new TCs for added requirements.
 - Default scope includes `priority: high` and `priority: medium`.
 - `priority: low` cases are optional and should be listed in a separate block when included.
 - Global order is strict: `high` block first, then `medium`, then optional `low`.
@@ -30,23 +32,23 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 
 ## 3. High Priority Block (Execute First)
 
-| Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | high | `TC-AUTH-010` | `<title>` | `US-203/AC-1` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
+| Seq | Priority | TC ID | Title | Primary Requirement | Delta Type | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | high | `TC-AUTH-010` | `<title>` | `US-203/AC-1` | `changed` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
 
 ## 4. Medium Priority Block (Execute After High)
 
-| Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | medium | `TC-AUTH-011` | `<title>` | `US-203/BR-1` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
+| Seq | Priority | TC ID | Title | Primary Requirement | Delta Type | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | medium | `TC-AUTH-011` | `<title>` | `US-203/BR-1` | `added` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
 
 ## 5. Low Priority Block (Optional)
 
 _Use this section only if low-priority cases are explicitly required for this run._
 
-| Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | low | `TC-AUTH-099` | `<title>` | `US-301/NFR-1` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
+| Seq | Priority | TC ID | Title | Primary Requirement | Delta Type | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | low | `TC-AUTH-099` | `<title>` | `US-301/NFR-1` | `unchanged` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
 
 ## 6. Execution Summary
 
@@ -64,7 +66,18 @@ _Use this section only if low-priority cases are explicitly required for this ru
 - Overall result: `<PASS | FAIL | INCOMPLETE>`
 - Notes:
 
-## 7. Traceability and Consistency Checks
+## 7. Requirement Coverage Gate (Impacted Stories)
+
+| Story ID | Requirement ID | Type | Covering Active TC(s) | Status |
+|---|---|---|---|---|
+| US-203 | AC-1 | AC | `TC-AUTH-010` | `Covered` |
+| US-203 | BR-1 | BR | `TC-AUTH-011` | `Covered` |
+| US-203 | EX-1 | EX | `-` | `**GAP** / Accepted Gap` |
+
+Gate rule:
+- `**GAP**` blocks completion unless converted to approved, unexpired `Accepted Gap`.
+
+## 8. Traceability and Consistency Checks
 
 - [ ] Every checklist row maps to an existing test case file.
 - [ ] Every listed test case has `status: active`.
@@ -73,6 +86,7 @@ _Use this section only if low-priority cases are explicitly required for this ru
 - [ ] Priority block order is valid (`high -> medium -> low(optional)`).
 - [ ] Sorting is deterministic inside each block (`Owner File`, then `TC ID`).
 - [ ] Placeholder tokens replaced with real values.
-- [ ] Impacted story requirements have no uncovered gaps in this execution scope.
+- [ ] Delta-first ordering is respected (changed/removed reconciled before added TCs).
+- [ ] Impacted story requirements have no unresolved `**GAP**` rows (or have valid accepted-gap waivers).
 - [ ] Execution Summary counts match row-level results.
 - [ ] Failed tests have linked defect/issue IDs or follow-up actions.
