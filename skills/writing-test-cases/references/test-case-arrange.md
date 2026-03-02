@@ -80,8 +80,11 @@ test_id: TC-AUTH-002
 title: Password minimum length validation
 feature: authentication
 component: password_validation
-related_stories:
-  - US-102
+covers:
+  - story: US-102
+    acceptance_criteria:
+      - AC-1   # password minimum length
+      - AC-3   # error message for short password
 requirement_links:
   - REQ-001
 test_level: unit | integration | e2e | manual
@@ -97,6 +100,10 @@ tags:
   - login
   - password
 ```
+
+**Key change:** `covers` replaces flat `related_stories` + `requirement_links` with a structured mapping:
+each entry explicitly declares which story's which acceptance criteria this test covers.
+This is the foundation for AC-level coverage analysis.
 
 ## 8. Lifecycle Model
 
@@ -132,7 +139,22 @@ Do not copy full test body into story file.
 
 ## 10. Traceability Matrix
 
-`governance/traceability-matrix.md` should track story-to-test changes.
+`governance/traceability-matrix.md` must provide AC-level coverage visibility.
+
+### 10a. AC Coverage View (primary — answers "is this story fully covered?")
+
+```text
+| Story ID | AC ID | AC Description | Covering TCs (active) | Status |
+|---|---|---|---|---|
+| US-102 | AC-1 | Password min length | TC-AUTH-002 | Covered |
+| US-102 | AC-2 | Password complexity | - | **GAP** |
+| US-102 | AC-3 | Password history | TC-AUTH-005 | Covered |
+| US-203 | AC-1 | Export CSV format | TC-EXP-010, TC-EXP-011 | Covered |
+```
+
+**Rule:** Every AC must have at least one active TC. Rows with empty `Covering TCs` are gaps that block DoD.
+
+### 10b. Change Log View (secondary — answers "what changed in this sprint?")
 
 ```text
 | Story ID | Added Tests | Modified Tests | Removed Tests |
@@ -323,11 +345,45 @@ Always apply EP + BVA as baseline. Add other techniques based on the situation.
 
 ## 22. Coverage Guidance
 
-Track coverage at the requirement level, not the code level:
+Track coverage at the **acceptance criteria level**, not just story or code level.
 
-- Every `AC-*` (acceptance criterion) must be covered by at least one active test.
-- Every `REQ-*` / `NFR-*` must have traceability in `governance/traceability-matrix.md`.
-- Use `governance/coverage-report.md` to track:
-  - Requirements with zero test coverage (gaps).
-  - Tests with no requirement link (orphans — may indicate fabricated tests).
-  - Risk-weighted coverage: high-risk requirements need deeper coverage (EP + BVA + negative).
+### AC Coverage Verification Workflow
+
+For each user story being tested:
+
+1. **List all ACs** from the story file.
+2. **For each AC**, find active TCs whose `covers[].acceptance_criteria` includes it.
+3. **Mark gaps** (ACs with zero covering TCs) in `governance/traceability-matrix.md` §10a.
+4. **Gaps block DoD** — a story cannot be declared test-complete with uncovered ACs.
+
+### Coverage Report (`governance/coverage-report.md`)
+
+Track three metrics:
+
+- **AC Gap**: ACs with zero active TC coverage — highest priority to fix.
+- **Orphan TCs**: Active TCs whose `covers` links point to no valid story/AC — may indicate fabricated coverage or stale tests.
+- **Depth**: High-risk ACs should have multiple TCs (EP + BVA + negative). A single TC for a high-risk AC is shallow coverage.
+
+### Why Feature-Module Organization Still Works
+
+Tests live in `tests/<feature>/` for maintainability and reuse (a password validation TC serves multiple stories). The `covers` metadata in each TC creates the reverse mapping back to stories and ACs. The traceability matrix §10a aggregates this into a story-centric coverage view.
+
+```text
+                    ┌─────────────────────────────────────┐
+ Story view:        │ US-102                              │
+ (traceability      │   AC-1 → TC-AUTH-002 ✅             │
+  matrix §10a)      │   AC-2 → ???          ← GAP        │
+                    │   AC-3 → TC-AUTH-005 ✅             │
+                    └─────────────────────────────────────┘
+                                    ↕ linked by `covers` metadata
+                    ┌─────────────────────────────────────┐
+ Feature view:      │ tests/authentication/               │
+ (file system)      │   TC-AUTH-002.md  (covers US-102/AC-1) │
+                    │   TC-AUTH-005.md  (covers US-102/AC-3) │
+                    │   TC-AUTH-010.md  (covers US-203/AC-1) │
+                    └─────────────────────────────────────┘
+```
+
+The file system organizes by feature (for maintenance).
+The `covers` metadata organizes by story/AC (for coverage verification).
+Neither alone is sufficient; both together provide full traceability.

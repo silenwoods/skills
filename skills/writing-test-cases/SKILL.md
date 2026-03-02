@@ -57,17 +57,21 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 
 1. Read the required resources listed above.
 2. Determine target feature/domain and impacted stories/requirements.
-3. Classify change type: additive, behavior/rule change, bug fix, or deprecation.
-4. **Derive test cases systematically** (see §21 in `test-case-arrange.md`):
-   - Extract acceptance criteria (Given/When/Then if available).
-   - Apply equivalence partitioning and boundary value analysis.
+3. **List all acceptance criteria (ACs)** from each impacted story — this is the coverage target.
+4. Classify change type: additive, behavior/rule change, bug fix, or deprecation.
+5. **Derive test cases systematically** (see §21 in `test-case-arrange.md`):
+   - Map each AC to one or more test cases (BDD mapping).
+   - Apply equivalence partitioning and boundary value analysis per AC.
    - For complex rules, use decision tables or state transitions.
-5. Create/update canonical test files under `tests/<feature>/` using `test-case-template.md`.
-6. Update traceability link layer:
+6. Create/update canonical test files under `tests/<feature>/` using `test-case-template.md`.
+   - Each TC's `covers` metadata must explicitly declare which story/AC it covers.
+7. **Verify AC coverage completeness** (see §22 in `test-case-arrange.md`):
+   - Every AC must have at least one active TC. Flag gaps before proceeding.
+8. Update traceability link layer:
    - Story `Test Changes` section (`Added/Modified/Removed`).
-   - `governance/traceability-matrix.md`.
-7. Update suite indexes as needed (`suites/smoke.md`, `suites/critical-path.md`, `suites/regression.md`, etc.).
-8. Generate/update `suites/EXEC-module-<feature>-regression.md` using `EXEC-module-template.md`.
+   - `governance/traceability-matrix.md` — update both §10a (AC coverage) and §10b (change log).
+9. Update suite indexes as needed.
+10. Generate/update `suites/EXEC-module-<feature>-regression.md` using `EXEC-module-template.md`.
 
 ## Review Workflow
 
@@ -75,11 +79,12 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 2. Check compliance against:
    - `references/test-case-arrange.md`
    - `assets/templates/test-case-template.md`
-3. Verify traceability consistency with source stories/requirements.
-4. Check test design coverage: are equivalence classes, boundaries, and negative paths covered?
-5. Report findings by severity:
-   - `Critical`: fabricated requirement mapping, contradictory contracts, wrong domain placement, stale obsolete behavior still `active`.
-   - `Major`: metadata gaps, weak traceability links, ambiguous preconditions/expected results, flaky/non-deterministic test definitions, missing equivalence classes or boundary coverage.
+3. **AC coverage audit**: for each impacted story, verify every AC has at least one active TC with matching `covers` metadata. Report uncovered ACs as Critical.
+4. Verify `covers` metadata consistency — no fabricated AC links, no orphan TCs.
+5. Check test design coverage: are equivalence classes, boundaries, and negative paths covered?
+6. Report findings by severity:
+   - `Critical`: uncovered ACs, fabricated requirement mapping, contradictory contracts, wrong domain placement, stale obsolete behavior still `active`.
+   - `Major`: metadata gaps, shallow coverage on high-risk ACs (only 1 TC), weak traceability links, ambiguous expected results, flaky/non-deterministic test definitions.
    - `Minor`: readability/style issues.
 
 ## Quality Gates

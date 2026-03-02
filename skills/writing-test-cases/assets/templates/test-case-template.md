@@ -3,11 +3,13 @@ test_id: TC-<DOMAIN>-<NNN>
 title: <Brief description of what behavior is verified>
 feature: <capability domain, e.g. authentication>
 component: <sub-module>
-related_stories:
-  - US-XXX
+covers:
+  - story: US-XXX
+    acceptance_criteria:
+      - AC-1
+      - AC-3
 requirement_links:
   - REQ-001
-  - AC-001
 test_level: unit | integration | e2e | manual
 test_type: functional | regression | smoke | security | performance | usability
 priority: high | medium | low
