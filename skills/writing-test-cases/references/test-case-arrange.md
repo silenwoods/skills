@@ -47,14 +47,25 @@ Before TC authoring/review is complete, maintain:
 
 1. Requirement Unit Inventory
 - Columns: `Story`, `Requirement ID`, `Type`, `Requirement Text`.
+- Template: `assets/templates/requirement-unit-inventory-template.md`.
+- Recommended path: `governance/coverage/requirement-unit-inventory-<story-set>.md`.
 
 2. Story Delta Reconciliation Table
 - Columns: `Requirement Unit`, `Delta (added/changed/removed/unchanged)`, `TC Decision`, `Owner TC ID`.
 - Ordering rule: changed/removed reconciliation must be complete before any new TC creation.
+- Template: `assets/templates/story-delta-reconciliation-template.md`.
+- Recommended path: `governance/coverage/story-delta-reconciliation-<story-set>.md`.
 
 3. Coverage Closure Summary
 - Columns: `Story`, `Total Units`, `Covered`, `Superseded`, `Removed`, `Accepted Gap`, `GAP`.
 - Gate rule: `GAP` must be `0` before completion unless converted to approved, unexpired `Accepted Gap`.
+- Template: `assets/templates/coverage-closure-summary-template.md`.
+- Recommended path: `governance/coverage/coverage-closure-summary-<story-set>.md`.
+
+Artifact governance rules:
+- Keep all three artifacts in sync with TC changes in the same commit.
+- If story scope changes, update inventory first, then delta table, then closure summary.
+- Accepted gaps expire automatically; expired accepted gaps must be reported as `GAP`.
 
 ## 4. Source of Truth and Layout
 
@@ -85,6 +96,10 @@ suites/
 governance/
   traceability-matrix.md
   coverage-report.md
+  coverage/
+    requirement-unit-inventory-<story-set>.md
+    story-delta-reconciliation-<story-set>.md
+    coverage-closure-summary-<story-set>.md
 
 stories/
   sprint-XX/
@@ -207,21 +222,22 @@ For each requirement unit in the new/changed story:
 When US-new modifies US-old behavior:
 
 1. Build impacted-story set (`US-new` + all affected `US-old` stories).
-2. Create a requirement delta list: `added / changed / removed / unchanged`.
-3. Validate delta-first ordering:
+2. Update Requirement Unit Inventory for the impacted-story set.
+3. Create/update story delta reconciliation table with `added / changed / removed / unchanged`.
+4. Validate delta-first ordering:
    - no new TC creation until changed/removed requirements are reconciled on existing active TCs.
-4. For each `changed` requirement:
+5. For each `changed` requirement:
    - update Objective/Test Data/Expected Result to new behavior,
    - add new story requirement to `covers`,
    - keep old story requirement with `superseded_by`.
-5. For each `removed` requirement:
+6. For each `removed` requirement:
    - set related TC state to `deprecated` or `archived`,
    - remove from blocking suites.
-6. After changed/removed reconciliation, create new TCs only for truly `added` uncovered units.
-7. Update `delta` and `last_updated`.
-8. Add Change Log entry with explicit rule delta.
-9. Update traceability matrix coverage status.
-10. Update Coverage Closure Summary and confirm unresolved `GAP=0` (or approved, unexpired accepted gap).
+7. After changed/removed reconciliation, create new TCs only for truly `added` uncovered units.
+8. Update `delta`, `last_updated`, and `change_reason` in affected TC files.
+9. Add Change Log entry with explicit rule delta.
+10. Update coverage closure summary and confirm unresolved `GAP=0` (or approved, unexpired accepted gap).
+11. Update traceability matrix coverage status (if maintained).
 
 Example:
 
@@ -254,7 +270,7 @@ Never copy test body content into story files.
 
 ## 11. Traceability Matrix Contract
 
-`governance/traceability-matrix.md` has two required views.
+When `governance/traceability-matrix.md` is maintained, it has two required views.
 
 ### 11a. Requirement Coverage View (Primary)
 
@@ -310,9 +326,10 @@ Done only when all are true:
 - metadata complete and state valid,
 - no active TC still asserts superseded behavior,
 - story `Test Changes` links updated,
+- requirement inventory, story delta table, and coverage closure summary updated for impacted story set,
 - traceability matrix updated (`11a`, `11b`) — if maintained,
 - impacted suites and EXEC checklist updated — if maintained,
-- deprecated tests removed from blocking suites.
+- deprecated tests removed from blocking suites,
 - impacted requirement units have no unresolved `**GAP**` (or have approved, unexpired `Accepted Gap` records).
 
 ## 15. Suite Strategy and Agile Cadence
@@ -360,12 +377,14 @@ Not every project needs full governance overhead. Scale governance to project si
 - TC files under `tests/<feature>/<module>/` — canonical behavior truth.
 - One TC per file with complete metadata.
 - Story `Test Changes` section — traceability links.
+- Requirement Unit Inventory + Story Delta Reconciliation + Coverage Closure Summary for impacted stories.
 
 **Recommended** (medium+ projects or regulated domains):
 - `governance/traceability-matrix.md` — requirement coverage view.
 - `suites/` index files — execution grouping.
 - `EXEC-module-<feature>-regression.md` — execution checklists.
 - `governance/coverage-report.md` — coverage summary.
+- Formal risk sign-off on accepted gaps before expiry.
 
 **Optional** (add when team/compliance needs them):
 - Accepted Gap waivers with expiry tracking.
@@ -461,6 +480,7 @@ When writing/reviewing:
 - write under `tests/<feature>/<module>/TC-*.md`,
 - enforce `one test_id = one file = one primary contract`,
 - extract and cover all story requirement units (`AC/BR/EX/NFR`),
+- maintain the three mandatory artifacts (inventory + delta table + closure summary),
 - run story delta (`added/changed/removed/unchanged`) before deciding add vs modify,
 - reconcile changed/removed requirements on existing active TCs before creating new TCs,
 - close coverage with `GAP=0` (or approved, unexpired accepted gaps),

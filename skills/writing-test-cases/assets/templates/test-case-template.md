@@ -33,7 +33,7 @@ last_updated: YYYY-MM-DD
 tags: [login, password]
 suite_membership: [smoke, regression]
 design_technique: EP | BVA | decision-table | state-transition | BDD | exploratory
-change_reason: <optional, required when delta=updated|deprecated|archived>
+change_reason: <required when delta=updated|deprecated|archived>
 ---
 
 # TC-<DOMAIN>-<NNN> <Test Title>
@@ -115,7 +115,10 @@ Full impacted-story closure belongs in story-level inventory/delta/coverage arti
 - Owner:
 - Target fix date:
 
-## 12. Story Delta Reconciliation (Optional; only rows that affect this TC)
+## 12. Story Delta Reconciliation
+
+Required when this file is impacted by a change story (`delta=updated|deprecated|archived`).
+Optional for `delta=new` when no prior story behavior is touched.
 
 | Requirement Unit | Delta | Decision | Resulting TC |
 |------------------|-------|----------|--------------|
@@ -130,3 +133,12 @@ If a row points to another TC file, keep it as a reference only and update that 
 | Date | Version | Change | Related Story |
 |------|---------|--------|---------------|
 | YYYY-MM-DD | v1 | Initial version | US-102 |
+
+## 14. Ready-to-Activate Checklist
+
+- [ ] Filename stem equals `test_id`.
+- [ ] `feature/module` metadata matches file path.
+- [ ] One primary contract only (no second independent contract).
+- [ ] Every mapped requirement unit has a coverage status.
+- [ ] Accepted gaps, if any, include waiver + owner + expiry.
+- [ ] Expected results are objective and observable.

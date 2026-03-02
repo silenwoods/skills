@@ -1,121 +1,130 @@
 ---
 name: writing-test-cases
-description: Use when creating, reviewing, or updating markdown test cases for user stories, ensuring complete requirement coverage and handling changes to existing features
+description: Use when creating, reviewing, or updating markdown test cases for user stories, especially when new stories change existing behavior and require delta-aware test maintenance.
 ---
 
 # Writing Test Cases
 
 ## Overview
 
-**One test case = One markdown file.**
+This skill governs agile test-case design and maintenance for markdown-based test assets.
 
-This skill governs the creation and maintenance of test cases for Agile delivery. Test cases are living documentation of system behavior, organized by functional module, not by sprint or user story execution.
+**Core contract:**
+- one test case file validates one primary behavior contract,
+- test assets are organized by product capability/module,
+- every verifiable user-story requirement is reconciled to a coverage outcome.
 
-**Core Principle:** Test cases verify current system behavior. User stories describe changes to that behavior.
+Use this skill for both greenfield stories and change stories that modify older behavior.
 
-## When to Use
+## Hard Rules (MUST)
 
-- **New Feature:** Writing test cases for a new User Story.
-- **Changed Feature:** Updating test cases when a new User Story modifies existing behavior.
-- **Regression:** verifying system stability.
-- **Audit:** Reviewing test coverage against requirements.
+- **One case, one file:** one `test_id` maps to exactly one markdown file.
+- **One primary contract:** one file validates one primary behavior contract.
+- **Canonical location:** `tests/<feature>/<module>/TC-<DOMAIN>-<NNN>.md`.
+- **Path/metadata consistency:** file path must match YAML `feature` and `module`.
+- **Filename identity:** filename stem must equal `test_id`.
+- **Story full-coverage:** reconcile all verifiable units (`AC`, `BR`, `EX`, `NFR`), not AC-only.
+- **Delta-first:** for change stories, reconcile `changed/removed` requirements on existing active TCs before creating TCs for `added` requirements.
+- **Continuity on changed behavior:** if primary contract stays the same, keep existing `test_id` and update file content to new behavior.
+- **No stale active behavior:** no `active` TC may assert superseded behavior.
+- **Accepted Gap governance:** allowed only with waiver ticket, owner, and expiry date.
 
-## File Organization (Mandatory)
+## Canonical Layout
 
-Test cases MUST be stored in a module-oriented directory structure:
-
-```
+```text
 tests/
-  <feature-name>/
-    <module-name>/
-      TC-001-login-success.md
-      TC-002-login-invalid-password.md
+  <feature>/
+    <module>/
+      TC-<DOMAIN>-<NNN>.md
+
+stories/
+  sprint-XX/
+    US-YYY.md
+
+governance/
+  traceability-matrix.md
+  coverage-report.md
+
+suites/
+  smoke.md
+  critical-path.md
+  regression.md
+  risk-based.md
+  EXEC-module-<feature>-regression.md
 ```
 
-**Anti-Patterns (Forbidden):**
-- `tests/sprint-1/TC-01.md` (Do not organize by time/sprint)
-- `tests/US-101/tests.md` (Do not group multiple cases in one file)
-- `tests/login.md` (Do not mix multiple scenarios in one file)
+## Required Inputs
 
-## Test Case Anatomy
+Before authoring or reviewing test cases, collect:
+- impacted story set (new story + affected old stories),
+- atomic requirement-unit inventory (`AC/BR/EX/NFR`),
+- existing active TCs in impacted modules,
+- story delta classification (`added/changed/removed/unchanged`).
 
-Every test case file MUST follow this structure:
+## Workflow
 
-1.  **Frontmatter:** Metadata for traceability.
-2.  **Title:** Clear, action-oriented summary.
-3.  **Description:** Goal of the test.
-4.  **Preconditions:** System state before test starts.
-5.  **Test Steps:** Actionable steps (Gherkin style recommended).
-6.  **Expected Result:** Observable outcome.
+### 1. Build Requirement Baseline
 
-### Template
+- Create/update requirement inventory for impacted stories.
+- Normalize informal requirements into atomic requirement units.
 
-```markdown
----
-id: TC-XXX
-feature: <feature-name>
-module: <module-name>
-primary_story: <US-ID>
-covered_requirements: [AC-1, AC-2]
-tags: [smoke, regression, positive]
----
+### 2. Run Delta Reconciliation First
 
-# TC-XXX: <Action> <Result>
+- Build story delta reconciliation table.
+- Reconcile each `changed` or `removed` requirement on current active TCs.
+- Do not create new TCs yet.
 
-## Description
-Verify that <actor> can <action> resulting in <outcome>.
+### 3. Update Existing TCs (If Contract Persists)
 
-## Preconditions
-- User is logged in
-- <Data setup>
+- Keep existing `test_id`.
+- Update objective, test data, steps, and expected assertions to new behavior.
+- Add new mapping in `covers`.
+- Keep old mapping with `superseded_by` when behavior was replaced.
+- Set `delta: updated` and provide `change_reason`.
 
-## Test Steps (Gherkin)
-1. **Given** user is on the <page>
-2. **When** user enters <data>
-3. **And** clicks <button>
-4. **Then** system displays <message>
+### 4. Create New TCs Only for Uncovered Added Contracts
 
-## Expected Result
-- <Specific verification point>
-```
+- Create new file only when requirement unit introduces a truly new primary contract.
+- Keep independent contracts split into separate files even if they occur in one user flow.
 
-## Workflow: New Feature
+### 5. Retire Obsolete Contracts
 
-1.  **Analyze Story:** Extract all verifiable requirements (ACs, BRs, NFRs).
-2.  **Identify Module:** Determine where this feature lives in `tests/<feature>/<module>`.
-3.  **Check Existing:** Look for existing TCs in that module.
-4.  **Draft TCs:** Create one file per scenario.
-    - Cover happy paths (Positive).
-    - Cover edge cases/errors (Negative).
-    - Cover boundaries.
-5.  **Review:** Ensure 100% requirement coverage.
+- Mark obsolete files `deprecated` or `archived`.
+- Remove them from blocking suites.
+- Update matrix status to `Superseded` or `Removed`.
 
-## Workflow: Changing Feature (The Delta)
+### 6. Close Coverage
 
-When a new User Story (US-New) modifies an existing feature (US-Old):
+- Update coverage closure summary.
+- Completion gate: unresolved `GAP` must be `0`, unless converted to approved, unexpired `Accepted Gap`.
 
-1.  **Identify Impacted TCs:** Find existing TCs linked to the modified feature/module.
-2.  **Reconcile Changes:**
-    - **Behavior Unchanged:** Keep TC as is.
-    - **Behavior Modified:** Update existing TC file. Update `primary_story` to US-New.
-    - **Behavior Removed:** Delete or Archive the TC file.
-    - **New Behavior:** Create new TC files.
-3.  **Verify Coverage:** Ensure US-New requirements are covered and old, obsolete behaviors are NOT tested.
+### 7. Validate Consistency
 
-## Review Checklist
+Run the fast validation commands in `references/test-case-arrange.md` before handoff.
 
-Use this checklist when reviewing test cases:
+## Story-Change Decision Table
 
-- [ ] **One File Per Case:** Is every file a single test case?
-- [ ] **Module Organization:** Are files in `tests/<feature>/<module>/`?
-- [ ] **Traceability:** Does frontmatter link to User Story and ACs?
-- [ ] **Clarity:** Are steps actionable and reproducible?
-- [ ] **Completeness:** Do TCs cover all ACs, including error states?
-- [ ] **Cleanliness:** Are obsolete TCs removed/updated?
+| Requirement Delta | Action |
+|---|---|
+| `added` + not covered | Create new TC file |
+| `changed` + covered by active TC | Update existing TC file |
+| `removed` + covered by active TC | Deprecate/Archive TC and remove from blocking suites |
+| `unchanged` + covered by active TC | Keep TC unchanged |
 
-## Common Mistakes
+## Done Criteria
 
-- **Duplication:** Creating new TCs for existing features instead of updating old ones.
-- **Vague Steps:** "User uses the system" (Be specific: "User clicks 'Save'").
-- **Missing Preconditions:** Assuming data exists without stating it.
-- **Ignoring Negatives:** Only testing the happy path.
+A test-case change is complete only when:
+- canonical files are updated under module directories,
+- each affected TC still has one primary contract,
+- traceability (`covers`, story links, matrix if maintained) is current,
+- no active TC asserts superseded behavior,
+- coverage gate is closed (`GAP=0` or valid accepted-gap waiver).
+
+## Templates and References
+
+- Main governance: `references/test-case-arrange.md`
+- Test case template: `assets/templates/test-case-template.md`
+- Module execution template: `assets/templates/EXEC-module-template.md`
+- Requirement inventory template: `assets/templates/requirement-unit-inventory-template.md`
+- Delta reconciliation template: `assets/templates/story-delta-reconciliation-template.md`
+- Coverage closure template: `assets/templates/coverage-closure-summary-template.md`

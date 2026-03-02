@@ -10,6 +10,9 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 - Impacted Stories: `<US-xxx, US-yyy>`
 - Delta Summary: `new=<n>, updated=<n>, deprecated=<n>, archived=<n>, unchanged=<n>`
 - Coverage Closure Summary: `covered=<n>, superseded=<n>, removed=<n>, accepted-gap=<n>, gap=<n>`
+- Requirement Inventory Source: `governance/coverage/requirement-unit-inventory-<story-set>.md`
+- Story Delta Source: `governance/coverage/story-delta-reconciliation-<story-set>.md`
+- Coverage Closure Source: `governance/coverage/coverage-closure-summary-<story-set>.md`
 - Source Test Case Files:
   - `tests/<feature>/<module>/TC-<DOMAIN>-<NNN>.md`
   - `<additional files if cross-module>`
@@ -33,6 +36,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 - Keep exactly one row per `TC ID` (deduplicate by `TC ID`).
 - One row represents one TC file (one primary behavior contract).
 - Do not keep rows for superseded behavior still marked as `active`.
+- If an accepted gap is listed, verify waiver, owner, and expiry are present and unexpired.
 
 ## 3. High Priority Block (Execute First)
 
@@ -93,7 +97,9 @@ Gate rule:
 - [ ] Sorting is deterministic inside each block (`Owner File`, then `TC ID`).
 - [ ] Placeholder tokens replaced with real values.
 - [ ] Delta-first ordering is respected (changed/removed reconciled before added TCs).
+- [ ] Requirement inventory, story delta table, and closure summary are updated for impacted stories.
 - [ ] Impacted story requirements have no unresolved `**GAP**` rows (or have valid accepted-gap waivers).
+- [ ] Accepted-gap waivers are approved and unexpired as of execution date.
 - [ ] No `active` test case still asserts superseded behavior.
 - [ ] Execution Summary counts match row-level results.
 - [ ] Failed tests have linked defect/issue IDs or follow-up actions.
