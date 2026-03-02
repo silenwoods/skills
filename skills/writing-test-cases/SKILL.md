@@ -19,6 +19,7 @@ If this file conflicts with that reference, follow `references/test-case-arrange
 
 Read these before any generation/review:
 - Rule summary (single source of truth): `references/test-case-arrange.md`
+- Best-practice supplement: `references/test-case-best-practices.md`
 - Test case template: `assets/templates/test-case-template.md`
 - Module execution checklist template: `assets/templates/EXEC-module-template.md`
 
@@ -37,6 +38,9 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 - Story/sprint files are traceability links (`Added/Modified/Removed`), not full test-body storage.
 - Keep lifecycle states explicit (`draft`, `active`, `deprecated`, `archived`).
 - Treat legacy sprint-shaped templates/artifacts as historical only; do not use them for new outputs.
+- Enforce `Definition of Ready` and `Definition of Done` for test changes as defined in `references/test-case-arrange.md`.
+- Apply risk-based test pyramid heuristics: prefer unit/integration for fast feedback, keep E2E focused on critical flows.
+- Flaky tests are not acceptable as blocking quality gates; quarantine and assign an owner/date for stabilization.
 
 ## Generation Workflow
 
@@ -59,7 +63,7 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 3. Verify traceability consistency with source stories/requirements.
 4. Report findings by severity:
 - `Critical`: fabricated requirement mapping, contradictory contracts, wrong domain placement, stale obsolete behavior still `active`.
-- `Major`: metadata gaps, weak traceability links, ambiguous preconditions/expected results.
+- `Major`: metadata gaps, weak traceability links, ambiguous preconditions/expected results, flaky/non-deterministic test definitions.
 - `Minor`: readability/style issues.
 
 ## Quality Gates
@@ -67,7 +71,9 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 - Canonical test files exist under `tests/<feature>/`.
 - `test_id` and filename are consistent and unique.
 - Metadata is complete and lifecycle state is valid.
+- Requirement links are explicit and non-fabricated.
 - Story change log + matrix + suites + module execution checklist are aligned.
+- DoR/DoD checks are satisfied for changed tests.
 - No sprint-folder test artifact is used as current source of truth.
 
 ## Handoff Summary

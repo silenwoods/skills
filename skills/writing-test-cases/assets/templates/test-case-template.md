@@ -13,13 +13,17 @@ test_type: functional | regression | smoke | security | performance | usability
 priority: high | medium | low
 risk_level: high | medium | low
 automation_status: automated | manual | planned
-status: active | deprecated | archived
+status: draft | active | deprecated | archived
+change_type: added | modified | deprecated | archived
 owner: <负责人>
 created_date: YYYY-MM-DD
 last_updated: YYYY-MM-DD
 tags:
   - login
   - password
+suite_membership:
+  - smoke
+  - regression
 ---
 
 # TC-<DOMAIN>-<NNN> <测试标题>
@@ -131,3 +135,20 @@ tags:
 |------|--------|--------|---------------|
 | YYYY-MM-DD | v1 | 初始版本 | US-102 |
 | YYYY-MM-DD | v2 | 密码规则改为 ≥12 位 | US-203 |
+
+---
+
+## 13. Postconditions / Cleanup（后置条件与清理）
+
+- 测试后系统应恢复到：
+- 必要清理动作：
+- 是否影响后续测试执行顺序：Yes / No
+
+---
+
+## 14. Flaky Risk Notes（稳定性说明，可选）
+
+- 是否存在不稳定依赖（网络/异步/第三方）：Yes / No
+- 如存在，稳定化策略：
+- 负责人：
+- 目标修复日期：

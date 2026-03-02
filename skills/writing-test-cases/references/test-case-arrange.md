@@ -175,3 +175,46 @@ When generating/updating tests:
 - ensure metadata completeness and valid lifecycle state,
 - avoid duplicate behavior contracts across Test IDs.
 
+## 15. Definition of Ready (DoR) for Test Changes
+
+Before creating/updating tests, confirm:
+- A source requirement exists (`US-*`, `REQ-*`, `AC-*`, `NFR-*`).
+- Impacted `feature/component` is identified.
+- Change type is identified (`additive`, `behavior-change`, `bugfix`, `deprecation`).
+- Priority and risk are assigned.
+- Ownership is clear (`owner` field or responsible role).
+
+If any DoR item is missing, stop and request clarification.
+
+## 16. Definition of Done (DoD) for Test Changes
+
+A test change set is done only when:
+- Test files are updated in canonical feature folders.
+- Metadata is complete and lifecycle state is valid.
+- Story `Test Changes` links are updated.
+- `governance/traceability-matrix.md` is updated.
+- Relevant suite membership is updated.
+- Deprecated/archived tests are removed from blocking suites.
+- Execution checklist (`EXEC-module-<feature>-regression.md`) is rebuilt when scope changes.
+
+## 17. Test Pyramid and Execution Cadence
+
+Use a risk-based pyramid heuristic (guideline, not hard law):
+- Unit tests: primary volume (fast feedback).
+- Integration tests: moderate volume (contract/data-flow confidence).
+- E2E/manual tests: focused coverage on critical paths and high-risk journeys.
+
+Recommended cadence:
+- PR/commit gates: smoke + impacted unit/integration tests.
+- Nightly/regular: broader regression.
+- Release gates: critical-path + risk-based suites.
+
+## 18. Flaky Test Governance
+
+Flaky tests reduce release confidence and must be treated as defects.
+
+Rules:
+- Do not keep flaky tests as blocking gates.
+- Mark unstable tests and move them to a quarantine list/suite.
+- Record owner + target fix date.
+- Restore to blocking suites only after deterministic stability is verified.

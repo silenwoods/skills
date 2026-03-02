@@ -1,165 +1,85 @@
-# Test Case Best Practices Reference
+# Test Case Best Practices (Module-Oriented)
 
-This skill applies widely accepted practices from major testing standards and industry documentation.
+This reference aligns with `references/test-case-arrange.md` and captures practical agile testing standards.
 
-## Core Principles Adopted
+## 1. Source of Truth
 
-1. 30-second comprehension
-- Every test case must pass the "30-second rule": a new team member should understand what to test, how to test, and what counts as passing within 30 seconds of reading.
-- If understanding a case requires re-reading or cross-referencing other documents, simplify it.
+- Current behavior truth lives in `tests/<feature>/`.
+- Stories/sprints are traceability layers, not primary test storage.
+- Historical behavior is tracked by Git history/tags, not by keeping obsolete tests active.
 
-2. Requirement traceability
-- Every in-scope requirement (`AC`/`NFR`) should be linked to one or more test cases.
-- Prevents untested scope and supports audit/review.
+## 2. Traceability and Change Control
 
-3. Risk-based testing
-- Prioritize scenarios by business impact and likelihood of failure.
-- Ensure high-risk paths are validated first.
+- Every active test links to explicit requirement identifiers (`US/REQ/AC/NFR`).
+- Story updates must include `Test Changes` (`Added/Modified/Removed`).
+- `governance/traceability-matrix.md` must be kept in sync.
 
-4. Scenario clarity
-- Use explicit preconditions, steps, test data, and expected results.
-- Keep pass/fail decision objective and reproducible.
-- **Separation of Concerns:** Steps are strictly actions (Click, Enter, Select). Expected Results are strictly verifications (Verify, Check, Validate).
+## 3. One Test, One Contract
 
-5. Balanced coverage
-- Include positive, negative, boundary, and exception/recovery scenarios.
-- Add non-functional tests only when tied to story scope and risk.
-- Use measurable outcomes for non-functional checks (thresholds or objective compliance criteria).
+- One `test_id` per file, one stable behavior contract per test.
+- Parameterized variants are allowed inside one test file matrix when assertion logic is the same.
+- Avoid duplicate behavior contracts across multiple Test IDs.
 
-6. Reviewability and maintainability
-- Stable case IDs, consistent naming, and duplicate control.
-- Track automation candidates to accelerate regression building.
-- Add concise, searchable `Keywords/Tags` (typically 2-5 per case) to improve filtering and triage.
-- **Data Abstraction:** Use placeholders (e.g., `{{VALID_USER}}`) instead of hardcoded data to ensure tests are environment-agnostic.
+## 4. Lifecycle Governance
 
-7. Post-conditions and test independence
-- Document expected post-conditions and cleanup actions for state-modifying tests.
-- Ensures subsequent tests start from a known state regardless of execution order.
-- Aligns with IEEE 29119 test case documentation standard.
+Use explicit lifecycle states:
+- `draft`
+- `active`
+- `deprecated`
+- `archived`
 
-8. Automation decision criteria
-- **Automate:** Stable requirements, frequent execution (regression/CI), data-intensive, cross-browser/cross-platform, pure API, deterministic.
-- **Keep manual:** Exploratory, UX/visual judgment, one-time verification, rapidly changing requirements, low ROI.
+Rules:
+- Only `active` tests participate in blocking suites.
+- Deprecated/archived tests must be removed from blocking execution lists.
 
-9. Structured review mode
-- Review existing test artifacts against source requirements before release.
-- Classify findings by severity (`Critical/Major/Minor`) and provide location + evidence + concrete fix action.
+## 5. Risk-Based Prioritization
 
-10. Sprint artifact split discipline
-- For sprint inputs, keep single-story scenarios in `TC-US-xx.md` per story.
-- Keep each `TC-US-xx.md` isolated to that story's requirements only; move any multi-story scenario to `TC-sprint-xx.md`.
-- Use `TC-sprint-xx.md` to index all story files and contain cross-story/sprint-level scenarios only.
-- If no cross-story/sprint-level scenarios exist, keep the index and mark sprint-level scenario sections as `N/A` instead of inventing test cases.
-- Avoid duplicating the same scenario across story-level and sprint-level files.
+- Prioritize high business impact and high failure likelihood first.
+- Critical-path flows must be represented in `smoke` and/or `critical-path` suites.
+- Keep suite membership explicit and review it as behavior evolves.
 
-11. Execution readiness metadata
-- Keep a concise, searchable title for each test case row.
-- Keep context metadata fields (`Module/Feature`, `Test Environment`) populated from source docs; when unavailable, mark `N/A` explicitly.
-- Maintain optional execution metadata fields (`Actual Result`, `Execution Result`, `Defect ID`, `Executor`, `Executed At`, `Evidence`) in artifacts for test-run traceability.
-- When execution metadata is filled, failed cases should link `Defect ID`; executed high-priority (`P0/P1`) cases should keep evidence path when required by policy.
+## 6. Test Pyramid Heuristic
 
-12. Evidence specification for UI/interaction scenarios
-- For test cases involving UI interactions, animations, or visual behavior, specify the expected evidence type in the Expected Result (e.g., "Screenshot: success toast visible", "Video: drag-and-drop completes smoothly").
-- This tells executors what to capture during execution, not just after a failure.
-- Especially important for interaction, animation, and cross-device compatibility scenarios.
+- Unit: primary volume (fast, deterministic feedback).
+- Integration: moderate volume (contracts/data-flow confidence).
+- E2E/manual: focused on critical journeys and high-risk scenarios.
 
-13. Test case lifecycle maintenance
-- When updating existing artifacts, prune obsolete cases (deprecated features, superseded tests).
-- Merge redundant cases that test essentially the same thing with different wording.
-- Downgrade or remove low-value cases that have never failed and carry disproportionate maintenance cost.
-- Aim for a lean, high-signal suite rather than exhaustive case count; real-world experience shows roughly 20% of cases catch 80% of defects.
+Do not over-invest in slow E2E where unit/integration can validate behavior.
 
-## Suggested Priority Policy
+## 7. Definition of Ready / Done
 
-- `P0`: release-blocking core path, security, payment/identity, data consistency.
-- `P1`: major business flow or high-usage path.
-- `P2`: secondary path, moderate impact.
-- `P3`: low-impact edge case.
+Definition of Ready for test work:
+- Requirement source exists.
+- Impacted feature/component is clear.
+- Priority/risk and owner are clear.
 
-## Suggested Risk Scoring Model
+Definition of Done for test work:
+- Canonical test files updated.
+- Metadata complete.
+- Story links + matrix + suites + module execution checklist aligned.
 
-- Impact: `1=Low`, `2=Medium`, `3=High`
-- Likelihood: `1=Low`, `2=Medium`, `3=High`
-- Score: `Impact x Likelihood` (`1..9`)
-- Mapping:
-  - `7-9 => P0`
-  - `5-6 => P1`
-  - `3-4 => P2`
-  - `1-2 => P3`
-- If business criticality overrides model output, record the override reason.
+## 8. Flaky Test Policy
 
-## Suggested Case Type Taxonomy
+- Flaky tests are defects.
+- Do not keep flaky tests as release-blocking gates.
+- Quarantine unstable tests, assign owner/date, and restore only after stability is demonstrated.
 
-- `FUNC` functional / happy path
-- `NEG` negative / invalid input
-- `BND` boundary / edge values
-- `ERR` error-handling
-- `RCV` recovery/resilience
-- `SEC` security
-- `PERF` performance
-- `COMP` compatibility
-- `I18N` localization/internationalization
-- `A11Y` accessibility (WCAG compliance, screen reader, keyboard navigation)
+## 9. Writing Quality Rules
 
-`API`, `Integration`, `E2E`, and `Contract` are **Automation Levels** (used in the `Automation Candidate` column), not Type Codes.
+- Expected results must be objective and observable.
+- Steps should be reproducible for a new team member.
+- Preconditions and cleanup must avoid inter-test coupling.
+- Use concise, searchable titles and tags.
 
-## Suggested Test Design Techniques
+## 10. Anti-Patterns
 
-- Equivalence Partitioning (EP): representative values for valid/invalid classes.
-- Boundary Value Analysis (BVA): values at and around limits.
-- Decision Table Testing: rule combination coverage for multi-condition logic.
-- State Transition Testing: valid/invalid status transitions and guard conditions.
-- Pairwise/Combinatorial Testing: practical interaction coverage when parameter combinations are large.
+- Sprint-folder test files as current truth.
+- Rewriting `Done` stories to represent new behavior.
+- Keeping obsolete behavior tests active after rule changes.
+- Large mixed tables that hide ownership and change history.
 
-### Technique Selection Heuristics
+## References
 
-| AC Characteristic | Primary Technique | Example |
-|---|---|---|
-| Input field with defined range | EP + BVA | Age 0–150, price > 0 |
-| Multi-condition business rule | Decision Table | Discount = f(tier, cart value, coupon) |
-| Entity lifecycle / status flow | State Transition | Order: Draft → Paid → Shipped → Delivered |
-| Configuration matrix | Pairwise | Browser × OS × locale combinations |
-| Mixed | Combine techniques | Payment form: EP for amount + State Transition for order status |
-
-### Negative Test Derivation Patterns
-
-Systematically derive negative cases from these categories (select relevant subset per AC):
-
-- **Missing / empty:** Omit required fields, send null or undefined.
-- **Wrong type:** String where number expected, object where array expected.
-- **Out of range:** Below minimum, above maximum, zero, negative values.
-- **Malicious input:** SQL injection, XSS payloads, path traversal, oversized payloads.
-- **Unauthorized:** Valid request from wrong role/user, expired or missing auth token.
-- **Duplicate operations:** Submit same action twice, re-process already-processed item.
-- **Concurrent conflicts:** Two users editing same resource simultaneously, race conditions on shared state.
-
-## Suggested ID Convention
-
-- Sprint-scoped output directory: `testcases-sp-<2-digit-sprint>/` (example: `testcases-sp-02/`)
-- Sprint file name: `TC-sprint-<2-digit>.md`
-- User story file name: `TC-US-<story-number>.md`
-- Placement rule: single-story cases -> `TC-US-...`; cross-story/sprint-level cases -> `TC-sprint-...`
-- Sprint test case ID: `TC-SP<2-digit-sprint>-<TYPE>-<3-digit-seq>`
-- User story test case ID: `TC-US<story-number>-<TYPE>-<3-digit-seq>`
-- AC ID: `AC-01`, `AC-02`, ...
-- NFR ID: `NFR-01`, `NFR-02`, ...
-- Risk ID: `R-01`, `R-02`, ...
-
-## Suggested Execution Status Vocabulary
-
-- `Pass`: Execution matched expected result.
-- `Fail`: Execution did not meet expected result.
-- `Blocked`: Execution could not continue due to external dependency/blocker.
-- `Not Executed`: Planned but not run yet.
-- `N/A`: Not applicable for current scope/release.
-
-## Public References
-
-- ISTQB CTFL v4.0 Syllabus (risk-based testing and test design)
-  https://istqb-main-web-prod.s3.amazonaws.com/media/documents/ISTQB_CTFL_Syllabus_v4.0.pdf
-- Cucumber docs (Given/When/Then scenario structure)
-  https://cucumber.io/docs/gherkin/reference/
-- ISO/IEC/IEEE 29119 overview (software testing documentation/process family)
-  https://iso25000.com/index.php/en/iso-29119
-- WCAG 2.1 Quick Reference (accessibility testing criteria)
-  https://www.w3.org/WAI/WCAG21/quickref/
+- `references/test-case-arrange.md`
+- `assets/templates/test-case-template.md`
+- `assets/templates/EXEC-module-template.md`
