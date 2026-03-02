@@ -25,12 +25,8 @@ change_type: added | modified | deprecated | archived
 owner: <name>
 created_date: YYYY-MM-DD
 last_updated: YYYY-MM-DD
-tags:
-  - login
-  - password
-suite_membership:
-  - smoke
-  - regression
+tags: [login, password]
+suite_membership: [smoke, regression]
 design_technique: EP | BVA | decision-table | state-transition | BDD | exploratory
 ---
 

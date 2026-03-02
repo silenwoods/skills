@@ -31,13 +31,13 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 ## 3. High Priority Block (Execute First)
 
 | Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
-|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | high | `TC-AUTH-010` | `<title>` | `US-203/AC-1` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
 
 ## 4. Medium Priority Block (Execute After High)
 
 | Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
-|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | medium | `TC-AUTH-011` | `<title>` | `US-203/BR-1` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
 
 ## 5. Low Priority Block (Optional)
@@ -45,7 +45,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 _Use this section only if low-priority cases are explicitly required for this run._
 
 | Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
-|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | low | `TC-AUTH-099` | `<title>` | `US-301/NFR-1` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
 
 ## 6. Execution Summary
