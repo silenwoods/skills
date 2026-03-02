@@ -5,9 +5,10 @@ feature: <capability domain, e.g. authentication>
 component: <sub-module>
 covers:
   - story: US-XXX
-    acceptance_criteria:
-      - AC-1
-      - AC-3
+    acceptance_criteria: [AC-1, AC-3]
+    superseded_by: US-ZZZ          # only if this story's behavior was replaced by a newer story
+  - story: US-ZZZ
+    acceptance_criteria: [AC-1]    # current governing story
 requirement_links:
   - REQ-001
 test_level: unit | integration | e2e | manual

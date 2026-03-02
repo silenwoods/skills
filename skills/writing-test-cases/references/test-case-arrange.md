@@ -24,9 +24,46 @@ Build a long-lived testing system for agile delivery where:
 | Scenario | Story handling | Test handling |
 |---|---|---|
 | Additive feature | Create new story | Keep existing tests; add new tests |
-| Rule/behavior change | Create new story | Update affected tests to current behavior; add boundary/negative coverage |
+| Rule/behavior change | Create new story | **Impact analysis** → update affected tests to current behavior; add boundary/negative coverage |
 | Bug fix | Create bug story/defect item | Fix affected tests and add regression test |
 | Story not done yet | Refine current story | Adjust tests with story refinement |
+
+### 3a. Behavior Change Procedure (Rule/behavior change)
+
+When a new story **changes existing behavior** (e.g., US-305 changes password min length from 8→12):
+
+**Step 1 — Impact analysis: find affected TCs**
+- Identify the feature/component being changed.
+- Scan `tests/<feature>/TC-*.md` for TCs whose `covers` metadata or Objective references the changed behavior.
+- Cross-check `governance/traceability-matrix.md` §10a for TCs covering the old story's related ACs.
+
+**Step 2 — Update affected TCs**
+- Update Objective, Test Data, Expected Result, and Preconditions to reflect the **new behavior**.
+- In `covers` metadata, **append** the new story entry; **keep** the old story entry with `superseded_by` annotation:
+
+```yaml
+covers:
+  - story: US-102
+    acceptance_criteria: [AC-1]
+    superseded_by: US-305       # behavior changed; this TC now reflects US-305
+  - story: US-305
+    acceptance_criteria: [AC-1]  # current governing story
+```
+
+- Update `change_type: modified` and `last_updated`.
+- Add a Change Log entry describing what changed and why (e.g., "Min length changed 8→12 per US-305").
+
+**Step 3 — Update traceability matrix**
+- In §10a, mark the old story's AC row as `Superseded` (see §10a rules).
+- Add a new row for the new story's AC with the covering TC.
+- In §10b, record the TC as `Modified` under the new story.
+
+**Step 4 — Add new TCs if needed**
+- If the new story introduces ACs not covered by existing TCs (e.g., new boundary conditions at 12), create additional TCs.
+
+**Step 5 — Verify coverage completeness**
+- All ACs of the new story must be covered by active TCs.
+- No active TC should still assert the old behavior.
 
 ## 4. What Is Source of Truth
 
@@ -146,13 +183,18 @@ Do not copy full test body into story file.
 ```text
 | Story ID | AC ID | AC Description | Covering TCs (active) | Status |
 |---|---|---|---|---|
-| US-102 | AC-1 | Password min length | TC-AUTH-002 | Covered |
+| US-102 | AC-1 | Password min length (≥8) | TC-AUTH-002 | Superseded by US-305 |
 | US-102 | AC-2 | Password complexity | - | **GAP** |
 | US-102 | AC-3 | Password history | TC-AUTH-005 | Covered |
 | US-203 | AC-1 | Export CSV format | TC-EXP-010, TC-EXP-011 | Covered |
+| US-305 | AC-1 | Password min length (≥12) | TC-AUTH-002 | Covered |
+| US-305 | AC-2 | Boundary at 11/12 chars | TC-AUTH-015 | Covered |
 ```
 
-**Rule:** Every AC must have at least one active TC. Rows with empty `Covering TCs` are gaps that block DoD.
+**Status values:**
+- `Covered`: at least one active TC covers this AC.
+- `**GAP**`: no active TC — blocks DoD.
+- `Superseded by <US-xxx>`: this AC's behavior was replaced by a newer story. The covering TC now reflects the new story's behavior. Kept for audit trail, not an active coverage gap.
 
 ### 10b. Change Log View (secondary — answers "what changed in this sprint?")
 
@@ -222,8 +264,10 @@ If any DoR item is missing, stop and request clarification.
 A test change set is done only when:
 - Test files are updated in canonical feature folders.
 - Metadata is complete and lifecycle state is valid.
+- `covers` metadata accurately reflects current governing story (with `superseded_by` on old entries if behavior changed).
+- **No active TC still asserts superseded/old behavior** — verify Expected Result matches current story.
 - Story `Test Changes` links are updated.
-- `governance/traceability-matrix.md` is updated.
+- `governance/traceability-matrix.md` is updated (§10a AC coverage + supersede status; §10b change log).
 - Relevant suite membership is updated.
 - Deprecated/archived tests are removed from blocking suites.
 - Execution checklist (`EXEC-module-<feature>-regression.md`) is rebuilt when scope changes.

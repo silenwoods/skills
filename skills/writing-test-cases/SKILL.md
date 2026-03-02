@@ -58,20 +58,36 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 1. Read the required resources listed above.
 2. Determine target feature/domain and impacted stories/requirements.
 3. **List all acceptance criteria (ACs)** from each impacted story — this is the coverage target.
-4. Classify change type: additive, behavior/rule change, bug fix, or deprecation.
-5. **Derive test cases systematically** (see §21 in `test-case-arrange.md`):
-   - Map each AC to one or more test cases (BDD mapping).
-   - Apply equivalence partitioning and boundary value analysis per AC.
-   - For complex rules, use decision tables or state transitions.
-6. Create/update canonical test files under `tests/<feature>/` using `test-case-template.md`.
-   - Each TC's `covers` metadata must explicitly declare which story/AC it covers.
-7. **Verify AC coverage completeness** (see §22 in `test-case-arrange.md`):
-   - Every AC must have at least one active TC. Flag gaps before proceeding.
-8. Update traceability link layer:
+4. Classify change type: `additive`, `behavior-change`, `bugfix`, or `deprecation`.
+
+### Branch by change type:
+
+**If additive** (new feature, no existing behavior changes):
+5. Derive new test cases systematically (see §21 in `test-case-arrange.md`).
+6. Create new TC files under `tests/<feature>/`.
+
+**If behavior-change** (new story modifies existing behavior — follow §3a in full):
+5. **Impact analysis**: scan `tests/<feature>/TC-*.md` and traceability matrix to find existing TCs that cover the changed behavior.
+6. **Update affected TCs**: modify Objective/Test Data/Expected Result to reflect new behavior. Append new story to `covers` with `superseded_by` on old entry.
+7. **Add new TCs** for any ACs not covered by existing TCs (e.g., new boundary conditions).
+
+**If bugfix**:
+5. Find TCs that cover the buggy behavior and fix assertions if they were wrong.
+6. Add regression TC for the specific bug scenario.
+
+**If deprecation**:
+5. Set `status: deprecated` on affected TCs. Remove from blocking suites.
+
+### Common completion steps (all change types):
+
+8. **Verify AC coverage completeness** (see §22 in `test-case-arrange.md`):
+   - Every AC of the new story must have at least one active TC. Flag gaps before proceeding.
+   - No active TC should still assert old/superseded behavior.
+9. Update traceability link layer:
    - Story `Test Changes` section (`Added/Modified/Removed`).
-   - `governance/traceability-matrix.md` — update both §10a (AC coverage) and §10b (change log).
-9. Update suite indexes as needed.
-10. Generate/update `suites/EXEC-module-<feature>-regression.md` using `EXEC-module-template.md`.
+   - `governance/traceability-matrix.md` — update both §10a (AC coverage + supersede status) and §10b (change log).
+10. Update suite indexes as needed.
+11. Generate/update `suites/EXEC-module-<feature>-regression.md` using `EXEC-module-template.md`.
 
 ## Review Workflow
 
@@ -102,8 +118,11 @@ generate execution checklist for <feature-name> from <path/to/tests/<feature>>
 
 | Mistake | Fix |
 |---------|-----|
+| Behavior change: only adding new TCs without updating existing ones | **Impact analysis first** — scan existing TCs for old behavior, update them to new behavior (§3a) |
+| Behavior change: updated TC still asserts old behavior in Expected Result | After modifying TC, verify Objective + Test Data + Expected Result all reflect new story's rules |
+| Behavior change: old story's traceability matrix row still shows "Covered" | Mark old row as `Superseded by US-xxx` in §10a |
 | Copying full test body into story files | Only put `Added/Modified/Removed` Test ID links in stories |
-| Keeping obsolete tests as `active` after rule change | Deprecate old, create new test for new behavior |
+| Keeping obsolete tests as `active` after rule change | Update TC to new behavior or deprecate if no longer needed |
 | Vague expected results ("system behaves normally") | Use objective, observable assertions ("returns HTTP 400 with error code E001") |
 | One test covering multiple unrelated behaviors | Split into separate test cases per "one test, one contract" |
 | Generating tests by gut feeling | Apply equivalence partitioning + boundary analysis systematically |
