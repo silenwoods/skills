@@ -1,6 +1,6 @@
 # EXEC-module-<feature>-regression
 
-_Module-oriented regression execution checklist generated from test assets. This file is an ordering index, not an execution log._
+_Module-oriented regression execution checklist. Serves as both ordering index and execution result tracker._
 
 ## 1. Document Control
 
@@ -10,7 +10,7 @@ _Module-oriented regression execution checklist generated from test assets. This
   - `tests/<feature>/TC-<DOMAIN>-<NNN>.md`
   - `<additional files if cross-module>`
 - Included Suites:
-  - `<smoke | critical-path | regression | risk-based>`
+  - `<smoke | critical-path | regression | risk-based | other>`
 - Version: `v1.0`
 - Author: `<name>`
 - Reviewer: `<name>`
@@ -27,25 +27,41 @@ _Module-oriented regression execution checklist generated from test assets. This
 
 ## 3. High Priority Block (Execute First)
 
-| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories |
-|---|---|---|---|---|---|---|---|
-| 1 | high | `TC-AUTH-010` | `<title>` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` |
+| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | high | `TC-AUTH-010` | `<title>` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
 
 ## 4. Medium Priority Block (Execute After High)
 
-| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories |
-|---|---|---|---|---|---|---|---|
-| 1 | medium | `TC-AUTH-011` | `<title>` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` |
+| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | medium | `TC-AUTH-011` | `<title>` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
 
 ## 5. Low Priority Block (Optional)
 
 _Use this section only if low-priority cases are explicitly required for this run._
 
-| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories |
-|---|---|---|---|---|---|---|---|
-| 1 | low | `TC-AUTH-099` | `<title>` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` |
+| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | low | `TC-AUTH-099` | `<title>` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
 
-## 6. Traceability and Consistency Checks
+## 6. Execution Summary
+
+| Metric | Count |
+|--------|-------|
+| Total | |
+| Pass | |
+| Fail | |
+| Blocked | |
+| Skipped | |
+| Not Run | |
+
+- Execution environment: `<env description>`
+- Execution date: `<YYYY-MM-DD>`
+- Overall result: `<PASS | FAIL | INCOMPLETE>`
+- Notes:
+
+## 7. Traceability and Consistency Checks
 
 - [ ] Every checklist row maps to an existing test case file.
 - [ ] Every listed test case has `status: active`.
@@ -53,3 +69,5 @@ _Use this section only if low-priority cases are explicitly required for this ru
 - [ ] Priority block order is valid (`high -> medium -> low(optional)`).
 - [ ] Sorting is deterministic inside each block (`Owner File`, then `TC ID`).
 - [ ] Placeholder tokens replaced with real values.
+- [ ] Execution Summary counts match row-level results.
+- [ ] Failed tests have linked defect/issue IDs or follow-up actions.

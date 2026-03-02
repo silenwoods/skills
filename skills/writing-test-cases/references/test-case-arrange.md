@@ -143,12 +143,21 @@ Do not copy full test body into story file.
 
 ## 11. Suite Strategy
 
+Core suites (always present):
 - `smoke`: fast confidence for key path.
 - `critical-path`: end-to-end core business chain.
 - `regression`: broad active coverage for release confidence.
 - `risk-based`: high-risk/high-change modules first.
 
+Optional suites (add as needed by project):
+- `api`: API contract tests.
+- `security`: security-focused tests.
+- `performance`: performance/load benchmarks.
+- `accessibility`: accessibility compliance.
+- Custom suites for project-specific needs.
+
 Suite membership should be driven by risk and usage, not by sprint boundaries.
+Teams should review suite composition at least once per sprint as behavior evolves.
 
 ## 12. Workflow for a New Story
 
@@ -218,3 +227,107 @@ Rules:
 - Mark unstable tests and move them to a quarantine list/suite.
 - Record owner + target fix date.
 - Restore to blocking suites only after deterministic stability is verified.
+
+## 19. Writing Quality Rules
+
+- Expected results must be objective and observable (no "works correctly").
+- Steps should be reproducible for a new team member without tribal knowledge.
+- Preconditions and cleanup must avoid inter-test coupling.
+- Use concise, searchable titles and tags.
+- Avoid duplicate behavior contracts across multiple Test IDs.
+- Parameterized variants of the same assertion can be placed in one file matrix.
+
+## 20. Anti-Patterns (Extended)
+
+In addition to §13:
+- Large mixed tables that hide ownership and change history.
+- Vague expected results ("system behaves normally").
+- Tests that depend on execution order of other tests.
+- Copy-pasting test bodies into story files instead of linking Test IDs.
+
+## 21. Test Design Techniques
+
+Derive test cases systematically, not by gut feeling.
+
+### From Acceptance Criteria (BDD)
+
+If stories use Given/When/Then format, each scenario maps to one or more test cases:
+
+```text
+AC: Given user has valid credentials, When they submit login, Then they see dashboard
+  → TC-AUTH-001: Successful login with valid credentials
+
+AC: Given user has expired password, When they submit login, Then they see password-reset prompt
+  → TC-AUTH-002: Expired password triggers reset flow
+```
+
+If acceptance criteria are informal, rewrite them as Given/When/Then before deriving tests.
+
+### Equivalence Partitioning (EP)
+
+Divide input space into classes where behavior is expected to be the same. One test per class minimum.
+
+```text
+Input: age field (valid range 18-65)
+  Class 1 (invalid): age < 18  → pick age=10
+  Class 2 (valid):   18 ≤ age ≤ 65 → pick age=30
+  Class 3 (invalid): age > 65  → pick age=70
+```
+
+### Boundary Value Analysis (BVA)
+
+Test at and around boundaries of equivalence classes.
+
+```text
+Input: age field (valid range 18-65)
+  Boundaries: 17, 18, 65, 66
+  → 4 test cases minimum
+```
+
+### Decision Table Testing
+
+For rules with multiple conditions:
+
+```text
+| Condition         | R1  | R2  | R3  | R4  |
+|-------------------|-----|-----|-----|-----|
+| Premium member    | Y   | Y   | N   | N   |
+| Order > $100      | Y   | N   | Y   | N   |
+| → Free shipping   | Y   | Y   | Y   | N   |
+```
+
+Each rule column = one test case.
+
+### State Transition Testing
+
+For features with distinct states:
+
+```text
+States: draft → submitted → approved → published
+Test transitions AND invalid transitions:
+  → TC: draft → submitted (valid)
+  → TC: draft → approved (invalid, should reject)
+```
+
+### Technique Selection Guide
+
+| Situation | Primary technique |
+|-----------|-------------------|
+| Stories with acceptance criteria | BDD mapping |
+| Input fields with ranges/types | EP + BVA |
+| Complex business rules with conditions | Decision table |
+| Features with workflow/status | State transition |
+| Error handling / security | Negative testing (invalid inputs, injections) |
+
+Always apply EP + BVA as baseline. Add other techniques based on the situation.
+
+## 22. Coverage Guidance
+
+Track coverage at the requirement level, not the code level:
+
+- Every `AC-*` (acceptance criterion) must be covered by at least one active test.
+- Every `REQ-*` / `NFR-*` must have traceability in `governance/traceability-matrix.md`.
+- Use `governance/coverage-report.md` to track:
+  - Requirements with zero test coverage (gaps).
+  - Tests with no requirement link (orphans — may indicate fabricated tests).
+  - Risk-weighted coverage: high-risk requirements need deeper coverage (EP + BVA + negative).
