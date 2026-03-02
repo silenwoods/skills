@@ -6,6 +6,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 
 - Feature/Module: `<feature>`
 - Scope: `<module-only | cross-module>`
+- Impacted Stories: `<US-xxx, US-yyy>`
 - Source Test Case Files:
   - `tests/<feature>/TC-<DOMAIN>-<NNN>.md`
   - `<additional files if cross-module>`
@@ -19,31 +20,33 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 ## 2. Selection and Ordering Rules
 
 - Include only test cases with `status: active`.
+- Include only test cases that map to impacted story requirements for this run.
 - Default scope includes `priority: high` and `priority: medium`.
 - `priority: low` cases are optional and should be listed in a separate block when included.
 - Global order is strict: `high` block first, then `medium`, then optional `low`.
 - Within each block, sort by `Owner File` then `TC ID`.
 - Keep exactly one row per `TC ID` (deduplicate by `TC ID`).
+- One row represents one TC file (one primary behavior contract).
 
 ## 3. High Priority Block (Execute First)
 
-| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+| Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | high | `TC-AUTH-010` | `<title>` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
+| 1 | high | `TC-AUTH-010` | `<title>` | `US-203/AC-1` | integration | regression | `tests/authentication/TC-AUTH-010.md` | `US-203` | | | |
 
 ## 4. Medium Priority Block (Execute After High)
 
-| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+| Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | medium | `TC-AUTH-011` | `<title>` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
+| 1 | medium | `TC-AUTH-011` | `<title>` | `US-203/BR-1` | manual | functional | `tests/authentication/TC-AUTH-011.md` | `US-203` | | | |
 
 ## 5. Low Priority Block (Optional)
 
 _Use this section only if low-priority cases are explicitly required for this run._
 
-| Seq | Priority | TC ID | Title | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
+| Seq | Priority | TC ID | Title | Primary Requirement | Test Level | Test Type | Owner File | Related Stories | Result | Tester | Date |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | low | `TC-AUTH-099` | `<title>` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
+| 1 | low | `TC-AUTH-099` | `<title>` | `US-301/NFR-1` | manual | usability | `tests/authentication/TC-AUTH-099.md` | `US-301` | | | |
 
 ## 6. Execution Summary
 
@@ -65,9 +68,11 @@ _Use this section only if low-priority cases are explicitly required for this ru
 
 - [ ] Every checklist row maps to an existing test case file.
 - [ ] Every listed test case has `status: active`.
+- [ ] Every listed test case has a valid `primary_cover` mapping.
 - [ ] No duplicate `TC ID` rows.
 - [ ] Priority block order is valid (`high -> medium -> low(optional)`).
 - [ ] Sorting is deterministic inside each block (`Owner File`, then `TC ID`).
 - [ ] Placeholder tokens replaced with real values.
+- [ ] Impacted story requirements have no uncovered gaps in this execution scope.
 - [ ] Execution Summary counts match row-level results.
 - [ ] Failed tests have linked defect/issue IDs or follow-up actions.
