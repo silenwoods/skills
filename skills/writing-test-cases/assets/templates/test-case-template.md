@@ -1,5 +1,5 @@
 ---
-test_id: TC-<DOMAIN>-<NNN>                       # unique ID = filename stem
+test_id: TC-<DOMAIN>-<NNN>                       # unique ID = filename stem; one file owns one test_id
 title: <Brief description of what behavior is verified>
 feature: <capability domain, e.g. authentication> # maps to tests/<feature>/
 module: <sub-domain, e.g. password-policy>       # maps to tests/<feature>/<module>/
@@ -33,7 +33,7 @@ last_updated: YYYY-MM-DD
 tags: [login, password]
 suite_membership: [smoke, regression]
 design_technique: EP | BVA | decision-table | state-transition | BDD | exploratory
-change_reason: <optional, required when delta=updated>
+change_reason: <optional, required when delta=updated|deprecated|archived>
 ---
 
 # TC-<DOMAIN>-<NNN> <Test Title>
@@ -42,6 +42,7 @@ change_reason: <optional, required when delta=updated>
 
 Single primary behavior contract verified by this file (one TC, one contract).
 State what rule is protected and what risk is mitigated.
+Do not include a second independent behavior contract in this file.
 
 ## 2. Contract Boundary (Must)
 
@@ -57,7 +58,7 @@ State what rule is protected and what risk is mitigated.
 - Change context (if behavior was updated): `Supersedes US-YYY / AC-1`
 - Coverage decision per requirement unit: `Covered | Superseded | Removed | Accepted Gap`
 
-## 4. Requirement Coverage Ledger (Impacted Story Scope)
+## 4. Requirement Coverage Ledger (This TC Scope Only)
 
 | Story | Requirement ID | Type | Covered Case(s) | Status | Notes |
 |------|-----------------|------|-----------------|--------|-------|
@@ -65,6 +66,9 @@ State what rule is protected and what risk is mitigated.
 | US-XXX | EX-1 | EX | 2 | Covered | Negative path |
 | US-YYY | AC-1 | AC | - | Superseded | Superseded by US-XXX |
 | US-XXX | NFR-1 | NFR | - | Accepted Gap | waiver=QA-RISK-1042 expires=YYYY-MM-DD |
+
+Only include requirement units mapped to this TC.
+Full impacted-story closure belongs in story-level inventory/delta/coverage artifacts.
 
 ## 5. Preconditions
 
@@ -111,13 +115,15 @@ State what rule is protected and what risk is mitigated.
 - Owner:
 - Target fix date:
 
-## 12. Story Delta Reconciliation (when behavior changed by a new story)
+## 12. Story Delta Reconciliation (Optional; only rows that affect this TC)
 
 | Requirement Unit | Delta | Decision | Resulting TC |
 |------------------|-------|----------|--------------|
 | `US-YYY/AC-1` | changed | update existing TC | `TC-<DOMAIN>-<NNN>` |
 | `US-YYY/BR-2` | removed | deprecate/archive | `TC-<DOMAIN>-<NNN>` |
 | `US-XXX/EX-2` | added | create new TC | `TC-<DOMAIN>-<NEW>` |
+
+If a row points to another TC file, keep it as a reference only and update that target file separately.
 
 ## 13. Change Log
 

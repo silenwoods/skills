@@ -15,6 +15,7 @@ Build a long-lived agile testing system where:
 - Organize test cases by feature/module: `tests/<feature>/<module>/`.
 - One test case per file: `one test_id -> one markdown file`.
 - One primary behavior contract per test case file.
+- One YAML frontmatter block per file and exactly one `primary_cover` block.
 - Run **delta-first analysis** before writing new files: reconcile existing active TCs first, then create only truly uncovered TCs.
 - If behavior changes but the primary contract stays the same, keep the existing `test_id` and update that file instead of creating a duplicate.
 - `Done` stories are historical records; do not rewrite old story requirements.
@@ -26,6 +27,7 @@ Build a long-lived agile testing system where:
 - Do not mix independent module contracts in one TC file (split into separate TC files, even for one user flow).
 - If one requirement spans multiple modules, place the TC in the module that owns the primary decision/assertion boundary.
 - `Accepted Gap` is valid only with explicit waiver ticket, owner, and expiry date.
+- Unresolved `**GAP**` blocks DoD completion.
 
 ## 3. Requirement Unit Model (Story Full-Coverage)
 
@@ -38,6 +40,21 @@ Requirement units can include:
 - `NFR-*`: non-functional constraints explicitly required by the story.
 
 If story text is informal, normalize it to atomic requirement units before test design.
+
+## 3a. Mandatory Working Artifacts (Per Impacted Story Set)
+
+Before TC authoring/review is complete, maintain:
+
+1. Requirement Unit Inventory
+- Columns: `Story`, `Requirement ID`, `Type`, `Requirement Text`.
+
+2. Story Delta Reconciliation Table
+- Columns: `Requirement Unit`, `Delta (added/changed/removed/unchanged)`, `TC Decision`, `Owner TC ID`.
+- Ordering rule: changed/removed reconciliation must be complete before any new TC creation.
+
+3. Coverage Closure Summary
+- Columns: `Story`, `Total Units`, `Covered`, `Superseded`, `Removed`, `Accepted Gap`, `GAP`.
+- Gate rule: `GAP` must be `0` before completion unless converted to approved, unexpired `Accepted Gap`.
 
 ## 4. Source of Truth and Layout
 
@@ -87,6 +104,7 @@ stories/
 - Test ID format: `TC-<DOMAIN>-<NNN>`.
 - Filename must equal test ID: `TC-<DOMAIN>-<NNN>.md`.
 - Exactly one `test_id` per file.
+- A `test_id` must map to exactly one canonical file path at any time.
 - Parameterized input variants are allowed in one file only when validating the same primary contract.
 
 ## 6. Metadata Contract (YAML)
@@ -130,7 +148,7 @@ last_updated: YYYY-MM-DD
 tags: [login, password]
 suite_membership: [smoke, regression]
 design_technique: EP | BVA | decision-table | state-transition | BDD | exploratory
-change_reason: "US-305 changed min length from 8 to 12"  # required when delta=updated
+change_reason: "US-305 changed min length from 8 to 12"  # required when delta=updated|deprecated|archived
 ```
 
 Field rules:
@@ -140,7 +158,7 @@ Field rules:
 - `status` — lifecycle state (`draft → active → deprecated → archived`).
 - `delta` — file-level change context: `new` (first creation), `updated` (behavior modified), `deprecated` (scheduled for removal), `archived` (retained for audit only).
 - `unchanged` is a requirement-level delta classification (`added/changed/removed/unchanged`) and does not appear in TC file metadata `delta`.
-- `change_reason` — required when `delta=updated`; describes what changed and why.
+- `change_reason` — required when `delta` is `updated`, `deprecated`, or `archived`; describes what changed and why.
 - `accepted_gaps` — required when any requirement-unit status is `Accepted Gap`; each item must include `waiver`, `owner`, and `expires`.
 - Contract boundary and out-of-scope items belong in the body §2 (Contract Boundary), not in YAML metadata.
 
@@ -188,20 +206,22 @@ For each requirement unit in the new/changed story:
 
 When US-new modifies US-old behavior:
 
-1. Create a requirement delta list: `added / changed / removed / unchanged`.
-2. Validate delta-first ordering:
+1. Build impacted-story set (`US-new` + all affected `US-old` stories).
+2. Create a requirement delta list: `added / changed / removed / unchanged`.
+3. Validate delta-first ordering:
    - no new TC creation until changed/removed requirements are reconciled on existing active TCs.
-3. For each `changed` requirement:
+4. For each `changed` requirement:
    - update Objective/Test Data/Expected Result to new behavior,
    - add new story requirement to `covers`,
    - keep old story requirement with `superseded_by`.
-4. For each `removed` requirement:
+5. For each `removed` requirement:
    - set related TC state to `deprecated` or `archived`,
    - remove from blocking suites.
-5. After changed/removed reconciliation, create new TCs only for truly `added` uncovered units.
-6. Update `delta` and `last_updated`.
-7. Add Change Log entry with explicit rule delta.
-8. Update traceability matrix coverage status.
+6. After changed/removed reconciliation, create new TCs only for truly `added` uncovered units.
+7. Update `delta` and `last_updated`.
+8. Add Change Log entry with explicit rule delta.
+9. Update traceability matrix coverage status.
+10. Update Coverage Closure Summary and confirm unresolved `GAP=0` (or approved, unexpired accepted gap).
 
 Example:
 
@@ -286,6 +306,7 @@ If any item is missing, stop and clarify.
 Done only when all are true:
 - canonical test files updated under `tests/<feature>/<module>/`,
 - one primary contract per file remains valid,
+- one `test_id` maps to one file and filename equals `test_id`,
 - metadata complete and state valid,
 - no active TC still asserts superseded behavior,
 - story `Test Changes` links updated,
@@ -442,6 +463,7 @@ When writing/reviewing:
 - extract and cover all story requirement units (`AC/BR/EX/NFR`),
 - run story delta (`added/changed/removed/unchanged`) before deciding add vs modify,
 - reconcile changed/removed requirements on existing active TCs before creating new TCs,
+- close coverage with `GAP=0` (or approved, unexpired accepted gaps),
 - update matrix + suites + EXEC checklist together (when maintained),
 - reject fabricated or orphan requirement mappings.
 
@@ -450,15 +472,42 @@ When writing/reviewing:
 Use lightweight checks before handoff:
 
 ```bash
-# 1) filename == test_id (basic check)
-rg -n "^test_id:" tests | sed 's/:/ /' | awk '{print $1,$3}'
+# 1) filename stem must equal test_id
+find tests -type f -name 'TC-*.md' | while read -r f; do
+  stem="$(basename "$f" .md)"
+  id="$(awk '/^test_id:[[:space:]]*/ {print $2; exit}' "$f")"
+  [ "$stem" = "$id" ] || echo "MISMATCH: $f stem=$stem test_id=$id"
+done
 
-# 2) detect likely multi-contract files (more than one primary_cover block)
-rg -n "^primary_cover:" tests
+# 2) one test_id maps to one canonical file (no duplicates)
+rg -n "^test_id:[[:space:]]*TC-" tests \
+  | awk -F: '{
+      id=$0;
+      sub(/^[^:]+:[0-9]+:[[:space:]]*test_id:[[:space:]]*/, "", id);
+      sub(/[[:space:]]#.*/, "", id);
+      gsub(/[[:space:]]/, "", id);
+      print id, $1
+    }' \
+  | sort \
+  | awk '{
+      id=$1; file=$2;
+      if (id==prev) {count++; files=files "," file}
+      else {
+        if (NR>1 && count>1) print "DUPLICATE_TEST_ID:", prev, files;
+        prev=id; count=1; files=file;
+      }
+    } END { if (count>1) print "DUPLICATE_TEST_ID:", prev, files }'
 
-# 3) detect files outside canonical module structure
+# 3) detect files with multiple primary_cover blocks
+rg -n "^primary_cover:" tests | cut -d: -f1 | sort | uniq -c | awk '$1>1 {print "MULTIPLE_PRIMARY_COVER:", $2, "count=" $1}'
+
+# 4) detect files outside canonical module structure
 rg --files tests | rg -v '^tests/[^/]+/[^/]+/TC-[A-Z0-9-]+\\.md$'
 
-# 4) find Accepted Gap entries missing waiver/owner/expires markers
-rg -n "Accepted Gap|accepted_gaps|waiver|expires|owner" tests
+# 5) accepted_gaps completeness checks (waiver/owner/expires)
+rg -l "^accepted_gaps:" tests | while read -r f; do
+  for key in waiver owner expires; do
+    rg -q "^[[:space:]]+$key:" "$f" || echo "MISSING_${key^^}: $f"
+  done
+done
 ```

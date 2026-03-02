@@ -9,6 +9,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 - Scope: `<module-only | cross-module>`
 - Impacted Stories: `<US-xxx, US-yyy>`
 - Delta Summary: `new=<n>, updated=<n>, deprecated=<n>, archived=<n>, unchanged=<n>`
+- Coverage Closure Summary: `covered=<n>, superseded=<n>, removed=<n>, accepted-gap=<n>, gap=<n>`
 - Source Test Case Files:
   - `tests/<feature>/<module>/TC-<DOMAIN>-<NNN>.md`
   - `<additional files if cross-module>`
@@ -31,6 +32,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 - Within each block, sort by `Owner File` then `TC ID`.
 - Keep exactly one row per `TC ID` (deduplicate by `TC ID`).
 - One row represents one TC file (one primary behavior contract).
+- Do not keep rows for superseded behavior still marked as `active`.
 
 ## 3. High Priority Block (Execute First)
 
@@ -84,6 +86,7 @@ Gate rule:
 - [ ] Every checklist row maps to an existing test case file.
 - [ ] Every listed test case has `status: active`.
 - [ ] Every listed test case has a valid `primary_cover` mapping.
+- [ ] Every listed test case filename equals its `test_id`.
 - [ ] Every listed test case has `feature`/`module` metadata matching its file path.
 - [ ] No duplicate `TC ID` rows.
 - [ ] Priority block order is valid (`high -> medium -> low(optional)`).
@@ -91,5 +94,6 @@ Gate rule:
 - [ ] Placeholder tokens replaced with real values.
 - [ ] Delta-first ordering is respected (changed/removed reconciled before added TCs).
 - [ ] Impacted story requirements have no unresolved `**GAP**` rows (or have valid accepted-gap waivers).
+- [ ] No `active` test case still asserts superseded behavior.
 - [ ] Execution Summary counts match row-level results.
 - [ ] Failed tests have linked defect/issue IDs or follow-up actions.
