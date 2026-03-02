@@ -78,44 +78,48 @@ stories/
 
 ## 6. Metadata Contract (YAML)
 
-Each test file must include complete metadata.
+Each test file must include complete metadata per `assets/templates/test-case-template.md`.
+
+Required fields:
 
 ```yaml
-test_id: TC-AUTH-002
+test_id: TC-AUTH-002                              # unique ID = filename stem
 title: Password minimum length validation
-feature: authentication
+feature: authentication                           # maps to tests/<feature>/
 component: password_validation
-contract_scope: Password length rule for signup submission
-primary_cover:
+primary_cover:                                    # one TC = one primary contract
   story: US-305
   requirement_id: AC-1
-  requirement_type: AC
-covers:
+  requirement_type: AC                            # AC | BR | EX | NFR
+covers:                                           # full traceability (current + superseded)
   - story: US-102
     requirement_ids: [AC-1]
     superseded_by: US-305
   - story: US-305
     requirement_ids: [AC-1, EX-1]
-requirement_links:
-  - REQ-001
 test_level: unit | integration | e2e | manual
 test_type: functional | regression | smoke | security | performance | usability
-priority: high | medium | low
-risk_level: high | medium | low
+priority: high | medium | low                     # drives EXEC block ordering
+risk_level: high | medium | low                   # drives test depth (EP+BVA for high)
 automation_status: automated | manual | planned
-status: draft | active | deprecated | archived
-change_type: added | modified | deprecated | archived
-story_delta: added | changed | unchanged | removed
+status: draft | active | deprecated | archived    # lifecycle state
+delta: new | updated | deprecated | archived      # change context for current cycle
 owner: <name>
 created_date: YYYY-MM-DD
 last_updated: YYYY-MM-DD
 tags: [login, password]
 suite_membership: [smoke, regression]
 design_technique: EP | BVA | decision-table | state-transition | BDD | exploratory
-out_of_scope:
-  - Password complexity regex policy
-change_reason: "US-305 changed min length from 8 to 12"
+change_reason: "US-305 changed min length from 8 to 12"  # required when delta=updated
 ```
+
+Field rules:
+- `primary_cover` — exactly one per TC; defines the primary behavior contract.
+- `covers` — lists all stories/requirement IDs this TC traces to (including superseded ones).
+- `status` — lifecycle state (`draft → active → deprecated → archived`).
+- `delta` — per-cycle change context: `new` (first creation), `updated` (behavior modified), `deprecated` (scheduled for removal), `archived` (retained for audit only).
+- `change_reason` — required when `delta=updated`; describes what changed and why.
+- Contract boundary and out-of-scope items belong in the body §2 (Contract Boundary), not in YAML metadata.
 
 ## 7. Lifecycle and State Flow
 
@@ -172,7 +176,7 @@ When US-new modifies US-old behavior:
    - set related TC state to `deprecated` or `archived`,
    - remove from blocking suites.
 5. After changed/removed reconciliation, create new TCs only for truly `added` uncovered units.
-6. Update `change_type` and `last_updated`.
+6. Update `delta` and `last_updated`.
 7. Add Change Log entry with explicit rule delta.
 8. Update traceability matrix coverage status.
 
@@ -248,7 +252,7 @@ Before changing test assets, confirm:
 - story source is available (`US-*`),
 - all verifiable requirement units are extracted,
 - impacted feature/module is identified,
-- change category is clear (`added|changed|removed|unchanged`),
+- change category is clear (`new|updated|deprecated|archived|unchanged`),
 - owner, priority, and risk are assigned.
 
 If any item is missing, stop and clarify.
@@ -261,8 +265,8 @@ Done only when all are true:
 - metadata complete and state valid,
 - no active TC still asserts superseded behavior,
 - story `Test Changes` links updated,
-- traceability matrix updated (`11a`, `11b`),
-- impacted suites and `EXEC-module-<feature>-regression.md` updated,
+- traceability matrix updated (`11a`, `11b`) — if maintained,
+- impacted suites and EXEC checklist updated — if maintained,
 - deprecated tests removed from blocking suites.
 - impacted requirement units have no unresolved `**GAP**` (or have approved, unexpired `Accepted Gap` records).
 
@@ -303,7 +307,106 @@ Cadence:
 - Vague assertions like "works correctly".
 - Copy-pasting full test bodies into stories.
 
-## 19. Quick Checklist for AI
+## 19. Governance Artifacts: Required vs Optional
+
+Not every project needs full governance overhead. Scale governance to project size and risk.
+
+**Always required** (any project size):
+- TC files under `tests/<feature>/` — canonical behavior truth.
+- One TC per file with complete metadata.
+- Story `Test Changes` section — traceability links.
+
+**Recommended** (medium+ projects or regulated domains):
+- `governance/traceability-matrix.md` — requirement coverage view.
+- `suites/` index files — execution grouping.
+- `EXEC-module-<feature>-regression.md` — execution checklists.
+- `governance/coverage-report.md` — coverage summary.
+
+**Optional** (add when team/compliance needs them):
+- Accepted Gap waivers with expiry tracking.
+- Formal coverage reports with sign-off.
+
+When governance artifacts are not maintained, the DoD checks that reference them (§14) are satisfied by the TC files themselves.
+
+## 20. Bootstrapping (Greenfield Projects)
+
+When no test artifacts exist yet, set up the minimal structure before writing TCs.
+
+**Step 1 — Create directory skeleton:**
+
+```text
+tests/
+  <feature>/          # one directory per capability domain
+```
+
+**Step 2 — Identify feature domains** from the product backlog or architecture. Use short, stable names (e.g., `authentication`, `payment`, `notifications`).
+
+**Step 3 — Write TCs** for the first story using the generation workflow. On a greenfield project, all requirements are `delta: new` — no delta-first reconciliation needed.
+
+**Step 4 — Add governance artifacts as needed.** Start with TC files only. Add `suites/`, `governance/`, and EXEC checklists when the team reaches a size or cadence that benefits from them (see §19).
+
+**Bootstrapping does not require** a pre-existing traceability matrix, suite indexes, or coverage reports. These grow organically as stories are delivered.
+
+## 21. Worked Example
+
+A compact end-to-end example: one user story → requirement extraction → TC file.
+
+**Source story** (US-305): _"As a user, I want the minimum password length to be 12 characters so that my account is more secure."_
+
+**Step 1 — Extract requirement units:**
+
+| ID | Type | Requirement |
+|----|------|-------------|
+| AC-1 | AC | Passwords with 12+ characters are accepted |
+| EX-1 | EX | Passwords with fewer than 12 characters return validation error |
+
+**Step 2 — Delta analysis:** US-305 changes behavior from US-102 (old min length was 8). Existing TC-AUTH-002 covers the old password-length contract → update it (same primary contract, threshold changed).
+
+**Step 3 — Resulting TC file** (`tests/authentication/TC-AUTH-002.md`):
+
+```yaml
+test_id: TC-AUTH-002
+title: Password minimum length validation
+feature: authentication
+component: password_validation
+primary_cover:
+  story: US-305
+  requirement_id: AC-1
+  requirement_type: AC
+covers:
+  - story: US-102
+    requirement_ids: [AC-1]
+    superseded_by: US-305
+  - story: US-305
+    requirement_ids: [AC-1, EX-1]
+test_level: unit
+test_type: functional
+priority: high
+risk_level: high
+automation_status: automated
+status: active
+delta: updated
+owner: QA-Lead
+created_date: 2025-01-15
+last_updated: 2025-03-10
+tags: [login, password, security]
+suite_membership: [smoke, regression]
+design_technique: BVA
+change_reason: "US-305 changed min length from 8 to 12"
+```
+
+Test data (BVA applied to boundary = 12):
+
+| Case | Req | Input | Expected |
+|------|-----|-------|----------|
+| 1 | AC-1 | 12-char password | Accepted (200) |
+| 2 | AC-1 | 13-char password | Accepted (200) |
+| 3 | EX-1 | 11-char password | Rejected (400, error E-PWD-001) |
+| 4 | EX-1 | empty string | Rejected (400, error E-PWD-001) |
+
+**Step 4 — No new TC needed.** EX-1 is covered by cases 3–4 in the same TC (tightly coupled to the same password-length contract). If US-305 had added an independent requirement (e.g., complexity rules), that would need a separate TC file.
+
+## 22. Quick Checklist for AI
 
 When writing/reviewing:
 - write under `tests/<feature>/TC-*.md`,
@@ -311,5 +414,5 @@ When writing/reviewing:
 - extract and cover all story requirement units (`AC/BR/EX/NFR`),
 - run story delta (`added/changed/removed/unchanged`) before deciding add vs modify,
 - reconcile changed/removed requirements on existing active TCs before creating new TCs,
-- update matrix + suites + EXEC checklist together,
+- update matrix + suites + EXEC checklist together (when maintained),
 - reject fabricated or orphan requirement mappings.

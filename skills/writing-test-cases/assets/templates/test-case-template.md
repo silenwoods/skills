@@ -1,38 +1,32 @@
 ---
-test_id: TC-<DOMAIN>-<NNN>
+test_id: TC-<DOMAIN>-<NNN>                       # unique ID = filename stem
 title: <Brief description of what behavior is verified>
-feature: <capability domain, e.g. authentication>
+feature: <capability domain, e.g. authentication> # maps to tests/<feature>/
 component: <sub-module>
-contract_scope: <single primary behavior contract sentence>
-primary_cover:
+primary_cover:                                    # one TC = one primary contract
   story: US-XXX
   requirement_id: AC-1
-  requirement_type: AC            # AC | BR | EX | NFR
-covers:
+  requirement_type: AC                            # AC | BR | EX | NFR
+covers:                                           # full traceability (current + superseded)
   - story: US-XXX
     requirement_ids: [AC-1, BR-1]
-    superseded_by: US-ZZZ          # only if this story's behavior was replaced by a newer story
+    superseded_by: US-ZZZ                         # only if this story's behavior was replaced
   - story: US-ZZZ
-    requirement_ids: [AC-1, EX-1]  # current governing story
-requirement_links:
-  - REQ-001
+    requirement_ids: [AC-1, EX-1]                 # current governing story
 test_level: unit | integration | e2e | manual
 test_type: functional | regression | smoke | security | performance | usability
-priority: high | medium | low
-risk_level: high | medium | low
+priority: high | medium | low                     # drives EXEC block ordering
+risk_level: high | medium | low                   # drives test depth (EP+BVA for high)
 automation_status: automated | manual | planned
-status: draft | active | deprecated | archived
-change_type: added | modified | deprecated | archived
-story_delta: added | changed | unchanged | removed
+status: draft | active | deprecated | archived    # lifecycle state
+delta: new | updated | deprecated | archived      # change context for current cycle
 owner: <name>
 created_date: YYYY-MM-DD
 last_updated: YYYY-MM-DD
 tags: [login, password]
 suite_membership: [smoke, regression]
 design_technique: EP | BVA | decision-table | state-transition | BDD | exploratory
-out_of_scope:
-  - <independent contract not covered by this TC>
-change_reason: <optional, required when story_delta=changed>
+change_reason: <optional, required when delta=updated>
 ---
 
 # TC-<DOMAIN>-<NNN> <Test Title>
@@ -44,7 +38,7 @@ State what rule is protected and what risk is mitigated.
 
 ## 2. Contract Boundary (Must)
 
-- In scope contract: `<same as contract_scope>`
+- In scope contract: `<single primary behavior contract sentence>`
 - Explicitly out of scope contracts:
   - `<contract A>`
   - `<contract B>`
