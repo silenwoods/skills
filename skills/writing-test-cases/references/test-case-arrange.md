@@ -19,27 +19,23 @@ Build a long-lived testing system for agile delivery where:
 - Story/sprint docs keep traceability links only (`Added/Modified/Removed` Test IDs).
 - Regression suites are independent assets; do not bind suite structure to sprint storage.
 
-## 3. Decision Matrix
+## 3. Per-AC Decision Logic
 
-| Scenario | Story handling | Test handling |
-|---|---|---|
-| Additive feature | Create new story | Keep existing tests; add new tests |
-| Rule/behavior change | Create new story | **Impact analysis** → update affected tests to current behavior; add boundary/negative coverage |
-| Bug fix | Create bug story/defect item | Fix affected tests and add regression test |
-| Story not done yet | Refine current story | Adjust tests with story refinement |
+For each AC in the story, the action depends on whether existing TCs already cover it:
 
-### 3a. Behavior Change Procedure (Rule/behavior change)
+| Situation | Action |
+|---|---|
+| No existing TC covers this AC | Create new TC |
+| Existing TC covers it, behavior changed | Update TC to new behavior (see §3a) |
+| Existing TC covers it, behavior unchanged | Skip — no work needed |
+| Existing TC covers behavior being removed | Deprecate TC |
 
-When a new story **changes existing behavior** (e.g., US-305 changes password min length from 8→12):
+### 3a. Updating an Existing TC When Behavior Changes
 
-**Step 1 — Impact analysis: find affected TCs**
-- Identify the feature/component being changed.
-- Scan `tests/<feature>/TC-*.md` for TCs whose `covers` metadata or Objective references the changed behavior.
-- Cross-check `governance/traceability-matrix.md` §10a for TCs covering the old story's related ACs.
+When a TC's covered behavior changes (e.g., US-305 changes password min length from 8→12):
 
-**Step 2 — Update affected TCs**
-- Update Objective, Test Data, Expected Result, and Preconditions to reflect the **new behavior**.
-- In `covers` metadata, **append** the new story entry; **keep** the old story entry with `superseded_by` annotation:
+1. Update Objective, Test Data, Expected Result to reflect **new behavior**.
+2. In `covers` metadata, append the new story; keep old story with `superseded_by`:
 
 ```yaml
 covers:
@@ -50,20 +46,9 @@ covers:
     acceptance_criteria: [AC-1]  # current governing story
 ```
 
-- Update `change_type: modified` and `last_updated`.
-- Add a Change Log entry describing what changed and why (e.g., "Min length changed 8→12 per US-305").
-
-**Step 3 — Update traceability matrix**
-- In §10a, mark the old story's AC row as `Superseded` (see §10a rules).
-- Add a new row for the new story's AC with the covering TC.
-- In §10b, record the TC as `Modified` under the new story.
-
-**Step 4 — Add new TCs if needed**
-- If the new story introduces ACs not covered by existing TCs (e.g., new boundary conditions at 12), create additional TCs.
-
-**Step 5 — Verify coverage completeness**
-- All ACs of the new story must be covered by active TCs.
-- No active TC should still assert the old behavior.
+3. Set `change_type: modified`, update `last_updated`.
+4. Add Change Log entry (e.g., "Min length 8→12 per US-305").
+5. In traceability matrix §10a, mark old story's AC row as `Superseded by US-305`.
 
 ## 4. What Is Source of Truth
 
