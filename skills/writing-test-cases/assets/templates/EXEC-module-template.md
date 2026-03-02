@@ -24,6 +24,7 @@ _Module-oriented regression execution checklist. Serves as both ordering index a
 - Include only test cases with `status: active`.
 - Include only test cases that map to impacted story requirements for this run.
 - Ensure changed/removed requirements were reconciled first (delta-first), then include new TCs for added requirements.
+- `Delta` column is run-level impact classification (`new|updated|deprecated|archived|unchanged`) and is not required to equal TC metadata `delta`.
 - Default scope includes `priority: high` and `priority: medium`.
 - `priority: low` cases are optional and should be listed in a separate block when included.
 - Global order is strict: `high` block first, then `medium`, then optional `low`.
@@ -73,7 +74,7 @@ _Use this section only if low-priority cases are explicitly required for this ru
 |---|---|---|---|---|
 | US-203 | AC-1 | AC | `TC-AUTH-010` | `Covered` |
 | US-203 | BR-1 | BR | `TC-AUTH-011` | `Covered` |
-| US-203 | EX-1 | EX | `-` | `**GAP** / Accepted Gap` |
+| US-203 | EX-1 | EX | `-` | `**GAP** / Accepted Gap (waiver + owner + expiry)` |
 
 Gate rule:
 - `**GAP**` blocks completion unless converted to approved, unexpired `Accepted Gap`.

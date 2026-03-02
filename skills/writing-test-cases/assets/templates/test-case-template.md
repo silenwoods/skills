@@ -14,13 +14,19 @@ covers:                                           # full traceability (current +
     superseded_by: US-ZZZ                         # only if this story's behavior was replaced
   - story: US-ZZZ
     requirement_ids: [AC-1, EX-1]                 # current governing story
+accepted_gaps:                                    # optional; required if any requirement status is Accepted Gap
+  - story: US-ZZZ
+    requirement_id: NFR-1
+    waiver: QA-RISK-1042
+    owner: QA-Lead
+    expires: YYYY-MM-DD
 test_level: unit | integration | e2e | manual
 test_type: functional | regression | smoke | security | performance | usability
 priority: high | medium | low                     # drives EXEC block ordering
 risk_level: high | medium | low                   # drives test depth (EP+BVA for high)
 automation_status: automated | manual | planned
 status: draft | active | deprecated | archived    # lifecycle state
-delta: new | updated | deprecated | archived      # change context for current cycle
+delta: new | updated | deprecated | archived      # file-level change context (requirement-level unchanged is tracked in story delta table)
 owner: <name>
 created_date: YYYY-MM-DD
 last_updated: YYYY-MM-DD
@@ -51,52 +57,69 @@ State what rule is protected and what risk is mitigated.
 - Change context (if behavior was updated): `Supersedes US-YYY / AC-1`
 - Coverage decision per requirement unit: `Covered | Superseded | Removed | Accepted Gap`
 
-## 4. Preconditions
+## 4. Requirement Coverage Ledger (Impacted Story Scope)
+
+| Story | Requirement ID | Type | Covered Case(s) | Status | Notes |
+|------|-----------------|------|-----------------|--------|-------|
+| US-XXX | AC-1 | AC | 1 | Covered | Primary contract |
+| US-XXX | EX-1 | EX | 2 | Covered | Negative path |
+| US-YYY | AC-1 | AC | - | Superseded | Superseded by US-XXX |
+| US-XXX | NFR-1 | NFR | - | Accepted Gap | waiver=QA-RISK-1042 expires=YYYY-MM-DD |
+
+## 5. Preconditions
 
 - System state / data prerequisites
 - Feature flags (if applicable)
 - Dependencies on other components
 
-## 5. Test Data
+## 6. Test Data
 
 | Case | Requirement Unit(s) | Input | Description |
 |------|----------------------|-------|-------------|
 | 1 | `AC-1` | `value_a` | EP/BVA/decision rule for this contract |
 | 2 | `EX-1` | `value_b` | Negative path for this contract |
 
-## 6. Test Steps
+## 7. Test Steps
 
 1. Step description (action)
 2. Step description (action)
 3. Observe result
 
-## 7. Expected Result (Observable Assertions)
+## 8. Expected Result (Observable Assertions)
 
 | Case | Expected Assertion |
 |------|--------------------|
 | 1 | Returns `200` and persists normalized entity state |
 | 2 | Returns `400` with error code `E-XXX` and no state mutation |
 
-## 8. Postconditions / Cleanup
+## 9. Postconditions / Cleanup
 
 - System state after test execution
 - Required cleanup actions
 - Impact on subsequent test execution order: Yes / No
 
-## 9. Automation Notes (optional)
+## 10. Automation Notes (optional)
 
 - Script path:
 - CI execution:
 - Assertion method:
 
-## 10. Flaky Risk (optional)
+## 11. Flaky Risk (optional)
 
 - Unstable dependencies (network/async/third-party): Yes / No
 - If yes, stabilization strategy:
 - Owner:
 - Target fix date:
 
-## 11. Change Log
+## 12. Story Delta Reconciliation (when behavior changed by a new story)
+
+| Requirement Unit | Delta | Decision | Resulting TC |
+|------------------|-------|----------|--------------|
+| `US-YYY/AC-1` | changed | update existing TC | `TC-<DOMAIN>-<NNN>` |
+| `US-YYY/BR-2` | removed | deprecate/archive | `TC-<DOMAIN>-<NNN>` |
+| `US-XXX/EX-2` | added | create new TC | `TC-<DOMAIN>-<NEW>` |
+
+## 13. Change Log
 
 | Date | Version | Change | Related Story |
 |------|---------|--------|---------------|

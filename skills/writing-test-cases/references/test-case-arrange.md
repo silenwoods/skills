@@ -24,6 +24,8 @@ Build a long-lived agile testing system where:
 - When new stories change old behavior, existing test cases must be updated or deprecated; do not keep old behavior as `active`.
 - One TC file may reference multiple requirement IDs only when they are tightly coupled to the same primary contract.
 - Do not mix independent module contracts in one TC file (split into separate TC files, even for one user flow).
+- If one requirement spans multiple modules, place the TC in the module that owns the primary decision/assertion boundary.
+- `Accepted Gap` is valid only with explicit waiver ticket, owner, and expiry date.
 
 ## 3. Requirement Unit Model (Story Full-Coverage)
 
@@ -78,6 +80,7 @@ stories/
 - `<feature>` and `<module>` use stable kebab-case names from product capability/sub-capability, not sprint names.
 - Keep one TC file in exactly one module directory. If architecture changes, move the file and update metadata instead of cloning it.
 - Legacy flat files under `tests/<feature>/TC-*.md` are tolerated only for untouched history; when modified, migrate them into a module directory in the same change.
+- For cross-module user flows, store the TC under the module that enforces the primary contract; represent other module dependencies in Preconditions/Tags rather than duplicating the TC.
 
 ## 5. File Naming and Identity Rules
 
@@ -108,13 +111,19 @@ covers:                                           # full traceability (current +
     superseded_by: US-305
   - story: US-305
     requirement_ids: [AC-1, EX-1]
+accepted_gaps:                                    # optional; required if any requirement uses Accepted Gap
+  - story: US-305
+    requirement_id: NFR-2
+    waiver: QA-RISK-1042
+    owner: QA-Lead
+    expires: 2026-03-31
 test_level: unit | integration | e2e | manual
 test_type: functional | regression | smoke | security | performance | usability
 priority: high | medium | low                     # drives EXEC block ordering
 risk_level: high | medium | low                   # drives test depth (EP+BVA for high)
 automation_status: automated | manual | planned
 status: draft | active | deprecated | archived    # lifecycle state
-delta: new | updated | deprecated | archived      # change context for current cycle
+delta: new | updated | deprecated | archived      # file-level change context; requirement-level unchanged is tracked in story delta tables
 owner: <name>
 created_date: YYYY-MM-DD
 last_updated: YYYY-MM-DD
@@ -129,8 +138,10 @@ Field rules:
 - `covers` — lists all stories/requirement IDs this TC traces to (including superseded ones).
 - `feature` + `module` — must match the physical file path `tests/<feature>/<module>/`.
 - `status` — lifecycle state (`draft → active → deprecated → archived`).
-- `delta` — per-cycle change context: `new` (first creation), `updated` (behavior modified), `deprecated` (scheduled for removal), `archived` (retained for audit only).
+- `delta` — file-level change context: `new` (first creation), `updated` (behavior modified), `deprecated` (scheduled for removal), `archived` (retained for audit only).
+- `unchanged` is a requirement-level delta classification (`added/changed/removed/unchanged`) and does not appear in TC file metadata `delta`.
 - `change_reason` — required when `delta=updated`; describes what changed and why.
+- `accepted_gaps` — required when any requirement-unit status is `Accepted Gap`; each item must include `waiver`, `owner`, and `expires`.
 - Contract boundary and out-of-scope items belong in the body §2 (Contract Boundary), not in YAML metadata.
 
 ## 7. Lifecycle and State Flow
@@ -241,7 +252,7 @@ Status values:
 - `**GAP**` (blocks test DoD)
 - `Superseded by <US-xxx>`
 - `Removed by <US-xxx>`
-- `Accepted Gap (waiver: <ticket>, expires: <YYYY-MM-DD>)` (temporary and time-boxed; requires explicit approval)
+- `Accepted Gap (waiver: <ticket>, owner: <name>, expires: <YYYY-MM-DD>)` (temporary and time-boxed; requires explicit approval)
 
 ### 11b. Story Change Log View (Secondary)
 
@@ -265,7 +276,7 @@ Before changing test assets, confirm:
 - story source is available (`US-*`),
 - all verifiable requirement units are extracted,
 - impacted feature/module is identified,
-- change category is clear (`new|updated|deprecated|archived|unchanged`),
+- file-level change category is clear (`new|updated|deprecated|archived`) and requirement-level story delta is clear (`added|changed|removed|unchanged`),
 - owner, priority, and risk are assigned.
 
 If any item is missing, stop and clarify.
@@ -433,3 +444,21 @@ When writing/reviewing:
 - reconcile changed/removed requirements on existing active TCs before creating new TCs,
 - update matrix + suites + EXEC checklist together (when maintained),
 - reject fabricated or orphan requirement mappings.
+
+## 23. Fast Validation Commands (Optional)
+
+Use lightweight checks before handoff:
+
+```bash
+# 1) filename == test_id (basic check)
+rg -n "^test_id:" tests | sed 's/:/ /' | awk '{print $1,$3}'
+
+# 2) detect likely multi-contract files (more than one primary_cover block)
+rg -n "^primary_cover:" tests
+
+# 3) detect files outside canonical module structure
+rg --files tests | rg -v '^tests/[^/]+/[^/]+/TC-[A-Z0-9-]+\\.md$'
+
+# 4) find Accepted Gap entries missing waiver/owner/expires markers
+rg -n "Accepted Gap|accepted_gaps|waiver|expires|owner" tests
+```
