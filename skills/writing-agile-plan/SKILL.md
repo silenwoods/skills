@@ -42,7 +42,7 @@ When writing user stories, always read the primary template first.
 - If previous sprints already exist for the same initiative, new sprint files MUST be added in that same initiative directory.
 - Sprint numbering MUST continue from the current maximum sprint number. Never restart from `sprint-01.md`.
 - User story numbering MUST continue from the current maximum `US-XX` across existing sprint files. Never restart from `US-01`.
-- Task prefix numbering MUST continue from the current maximum `TASK-XX.Y` prefix (`XX`) across existing sprint files.
+- Task prefix `XX` in `TASK-XX.Y` is always derived from the owning `US-XX`; it is not an independently managed counter. Scan existing `TASK-XX.*` prefixes only to validate baseline consistency (they must match their owning `US-XX`).
 - For each new story, task IDs MUST use the same prefix as the story ID and start from `.1` (for example `US-08` -> `TASK-08.1`, `TASK-08.2`).
 - Historical baseline MUST be internally consistent before appending:
   - No duplicated sprint IDs, `US-XX`, or `TASK-XX.Y` IDs.
@@ -75,10 +75,10 @@ No exceptions:
 - Parse existing files to find:
   - Highest sprint number from `sprint-XX.md`
   - Highest user story number from `US-XX`
-  - Highest task prefix from `TASK-XX.Y`
+  - All `TASK-XX.Y` IDs (for consistency validation only; task prefix is derived from US, not independently managed)
 - Validate baseline consistency:
   - No duplicate sprint IDs, `US-XX`, `TASK-XX.Y`
-  - Existing task prefix `TASK-XX.*` matches owning `US-XX`
+  - Every `TASK-XX.*` prefix matches its owning `US-XX`
 - If baseline is inconsistent, stop and report concrete conflicts instead of generating new IDs.
 - Set next IDs from those maxima (`+1`).
 - Only when no prior sprint files exist, initialize from `sprint-01`, `US-01`, and `TASK-01.*`.
