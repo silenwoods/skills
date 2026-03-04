@@ -25,6 +25,12 @@
 
 ## Epic A: Epic 标题
 
+> 编号规则（必须）：
+> - `US-XX` 中的 `XX` 不是每个 sprint 重置，而是同一 initiative 下全局连续编号。
+> - 如果已有历史 stories，新的 `US-XX` 必须从历史最大值继续递增。
+> - `TASK-XX.Y` 中的 `XX` 必须与所属 story 的 `US-XX` 保持一致。
+> - `TASK` 编号也必须延续历史前缀，禁止在新增 sprint 中回到 `TASK-01.*`。
+
 ### [ ] US-XX 标题（简洁明确，面向价值）
 
 - 角色：作为【<谁>】

@@ -12,6 +12,7 @@ Create an execution-ready agile delivery plan from requirements. Plan in sprints
 Assume the implementer has near-zero context on the codebase and business domain. Every sprint file must be self-contained, testable, and reviewable.
 Assume the implementer is technically capable, but may not design strong tests without explicit guidance.
 Use progressive precision: story-level planning captures business intent and impacted areas; task-level planning captures exact implementation and verification details.
+When extending an initiative that already has sprint files, always continue numbering from existing maximum sprint, story, and task IDs in the same directory.
 
 **Announce at start:** "I'm using the writing-agile-plan skill to create a sprint-based agile plan."
 
@@ -36,6 +37,19 @@ When writing user stories, always read the primary template first.
 - Definition of Ready: story has clear scope, estimate, acceptance criteria, and dependencies.
 - Definition of Done: code, tests, docs, and acceptance evidence are complete.
 
+## Numbering Continuity (Hard Constraint)
+
+- If previous sprints already exist for the same initiative, new sprint files MUST be added in that same initiative directory.
+- Sprint numbering MUST continue from the current maximum sprint number. Never restart from `sprint-01.md`.
+- User story numbering MUST continue from the current maximum `US-XX` across existing sprint files. Never restart from `US-01`.
+- Task numbering MUST continue from the current maximum `TASK-XX.Y` prefix (`XX`) across existing sprint files.
+- For each new story, task prefix `TASK-XX.*` should use the same `XX` as that story's `US-XX`.
+
+No exceptions:
+- Do not create a new date directory for an existing initiative just to restart numbering.
+- Do not reset sprint, US, or TASK IDs in follow-up planning rounds.
+- Do not reuse historical IDs unless the previous file was explicitly removed and renumbering was requested.
+
 ## Planning Fidelity by Level
 
 - User Story level:
@@ -50,33 +64,48 @@ When writing user stories, always read the primary template first.
 
 ## Workflow
 
-1. Clarify scope
+1. Discover continuity baseline
+- Determine the initiative plan directory under `docs/agile-plans/`.
+- If the initiative already has sprint files, reuse that directory.
+- Parse existing files to find:
+  - Highest sprint number from `sprint-XX.md`
+  - Highest user story number from `US-XX`
+  - Highest task prefix from `TASK-XX.Y`
+- Set next IDs from those maxima (`+1`).
+- Only when no prior sprint files exist, initialize from `sprint-01`, `US-01`, and `TASK-01.*`.
+
+2. Clarify scope
 - Summarize goal, constraints, non-goals, and release objective.
 - List assumptions and unresolved questions.
 
-2. Build backlog as user stories
+3. Build backlog as user stories
 - Decompose requirements into small, testable user stories.
 - Every story MUST follow `resources/user-story-template.md`.
-- Use unique IDs such as `US-01`, `US-02`.
+- Use unique IDs that continue from the discovered baseline, such as `US-07`, `US-08`.
 - Write acceptance criteria in Given/When/Then format.
 - Split each story into independently verifiable tasks with clear DoD.
+- For each story `US-XX`, use matching task prefix `TASK-XX.1`, `TASK-XX.2`, etc.
 - At this stage, record impacted modules and optional candidate paths; do not force exact file paths yet.
 
-3. Sequence stories logically
+4. Sequence stories logically
 - Build a dependency map (blocking and blocked stories).
 - Order with this rule: dependencies first, then risk reduction, then business value.
 - Mark stories that can run in parallel.
 
-4. Plan sprints
-- Allocate stories to Sprint 1..N based on priority and capacity.
+5. Plan sprints
+- Allocate stories to the next sprint range from the discovered baseline (for example Sprint 04..N), based on priority and capacity.
 - Keep each sprint goal coherent and demoable.
 - Place integration and high-risk stories early for feedback.
 
-5. Produce output files
-- Create one markdown file per sprint:
+6. Produce output files
+- Create one markdown file per sprint.
+- New initiative (no prior sprints):
   - `docs/agile-plans/YYYY-MM-DD-<initiative>/sprint-01.md`
   - `docs/agile-plans/YYYY-MM-DD-<initiative>/sprint-02.md`
   - Continue sequentially for all sprints.
+- Existing initiative (prior sprints present):
+  - Reuse the existing initiative directory.
+  - Start from next sprint number (for example `sprint-05.md`) and continue sequentially.
 - Do not place multiple sprints in a single markdown file.
 
 ## Sprint File Requirements
@@ -108,7 +137,10 @@ Reference implementation:
 ## Quality Checks Before Handoff
 
 - Every sprint has its own `.md` file.
+- Existing initiatives reuse the same directory and append new sprint files there.
 - Every user story follows `resources/user-story-template.md` exactly.
+- Sprint IDs, `US-XX`, and `TASK-XX.*` are strictly increasing from historical maxima, with no resets or duplicates.
+- For each story, `TASK-XX.*` prefix matches the story ID `US-XX`.
 - Story order is dependency-correct and sprint allocation is capacity-realistic.
 - Every sprint has clear, testable outcomes.
 - Every task has exact files, verification commands, and expected results, or is explicitly a Spike task for path discovery.
@@ -118,5 +150,6 @@ Reference implementation:
 After generating sprint files, report:
 - Number of sprints
 - Story count per sprint
+- ID baseline used (starting sprint number, starting `US-XX`, starting `TASK-XX.*` prefix)
 - Major dependencies and risks
-- Recommended Sprint 1 kickoff focus
+- Recommended kickoff focus for the first newly planned sprint
