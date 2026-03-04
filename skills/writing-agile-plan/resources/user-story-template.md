@@ -32,7 +32,7 @@
   - 如果已有历史 stories，新的 `US-XX` 必须从历史最大值继续递增。
   - `TASK-XX.Y` 中的 `XX` 必须与所属 story 的 `US-XX` 保持一致。
   - 同一 story 内 `TASK-XX.Y` 的 `Y` 从 `1` 开始递增，禁止重复。
-  - `TASK` 编号也必须延续历史前缀，禁止在新增 sprint 中回到 `TASK-01.*`。
+  - 因为 `TASK-XX` 前缀跟随 `US-XX`，只要 `US` 编号不重置，`TASK` 前缀就不会回退到 `TASK-01.*`。
 -->
 
 ### [ ] US-XX 标题（简洁明确，面向价值）

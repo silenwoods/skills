@@ -80,4 +80,4 @@ codex: 专家补充了一个参考文档，reference/testcase-discuss.md。请�
 codex: 现在的writing-agile-plan skill，当项目已经有一些sprint，进行新增功能时，写sprint会重新开始编号。请增加约束，如果已经有了以前的sprint，那么新的sprint应该和以前的sprint放在一个目录，编号继续增  加，而不是重新开始编号。sprint中的user story，TASK的编号，都要延续之前的编号，不能重新开始编号。修改 writing-agile-plan skill, 增加这个约束。
 
 ## 21
-codex: 现在的writing-agile-plan skill，当项目已经有一些sprint，进行新增功能时，写sprint会重新开始编号。现在专家增加了约束，如果已经有了以前的sprint，那么新的sprint应该和以前的sprint放在一个目录，编号继续增加，而不是重新开始编号。sprint中的user story，TASK的编号，都要延续之前的编号，不能重新开始编号。可以从git log中看到做了哪些修改。请对这些修改进行review，检查有没有什么遗漏，不严谨，不合理，错误的地方，如果有，请进行完善。完成后，进行git commit提交。
+codex: 当前工作目录下skills/writing-agile-plan skill，专家进行了修改，修改原因是：当项目已经有一些sprint，进行新增功能时，写sprint会重新开始编号。现在专家增加了约束，如果已经有了以前的sprint，那么新的sprint应该和以前的sprint放在一个目录，编号继续增加，而不是重新开始编号。sprint中的user story，TASK的编号，都要延续之前的编号，不能重新开始编号。可以从git log中看到做了哪些修改。请对这些修改进行review，检查有没有什么遗漏，不严谨，不合理，错误的地方，如果有，请进行完善。完成后，进行git commit提交。
