@@ -45,8 +45,9 @@ When writing user stories, always read the primary template first.
 - Task prefix `XX` in `TASK-XX.Y` is always derived from the owning `US-XX`; it is not an independently managed counter. Scan existing `TASK-XX.*` prefixes only to validate baseline consistency (they must match their owning `US-XX`).
 - For each new story, task IDs MUST use the same prefix as the story ID and start from `.1` (for example `US-08` -> `TASK-08.1`, `TASK-08.2`).
 - Historical baseline MUST be internally consistent before appending:
-  - No duplicated sprint IDs, `US-XX`, or `TASK-XX.Y` IDs.
-  - Existing `TASK-XX.*` prefixes match their owning `US-XX`.
+  - No duplicated sprint IDs, user story definition IDs (`US-XX`), or task definition IDs (`TASK-XX.Y`).
+  - Existing task definition IDs `TASK-XX.*` prefixes match their owning story definition ID `US-XX`.
+  - Duplicate references in dependency notes, risk sections, or examples are allowed; uniqueness checks apply to definition lines only.
 
 No exceptions:
 - Do not create a new date directory for an existing initiative just to restart numbering.
@@ -72,13 +73,13 @@ No exceptions:
 - Determine the initiative plan directory under `docs/agile-plans/`.
 - Locate candidate directories for the same initiative first; if one already has sprint files, reuse that directory.
 - If multiple candidate directories have sprint files, do not guess. Ask which directory is authoritative before continuing.
-- Parse existing files to find:
+- Parse existing `sprint-*.md` files only to find:
   - Highest sprint number from `sprint-XX.md`
-  - Highest user story number from `US-XX`
-  - All `TASK-XX.Y` IDs (for consistency validation only; task prefix is derived from US, not independently managed)
+  - Highest user story number from story definition headings (`### [ ] US-XX ...` or `### [x] US-XX ...`)
+  - All task definition IDs from checklist lines (`- [ ] TASK-XX.Y ...` or `- [x] TASK-XX.Y ...`) for consistency validation only; task prefix is derived from US, not independently managed
 - Validate baseline consistency:
-  - No duplicate sprint IDs, `US-XX`, `TASK-XX.Y`
-  - Every `TASK-XX.*` prefix matches its owning `US-XX`
+  - No duplicate sprint IDs, story definition IDs (`US-XX`), or task definition IDs (`TASK-XX.Y`)
+  - Every task definition ID `TASK-XX.*` prefix matches its owning story definition ID `US-XX`
 - If baseline is inconsistent, stop and report concrete conflicts instead of generating new IDs.
 - Set next sprint ID and next story ID from those maxima (`+1`).
 - Derive each new task prefix directly from its story ID (`US-XX` -> `TASK-XX.*`), with suffix starting at `.1`.
@@ -149,8 +150,8 @@ Reference implementation:
 - Every sprint has its own `.md` file.
 - Existing initiatives reuse the same directory and append new sprint files there.
 - Every user story follows `resources/user-story-template.md` exactly.
-- Sprint IDs, `US-XX`, and `TASK-XX.*` are strictly increasing from historical maxima, with no resets or duplicates.
-- For each story, `TASK-XX.*` prefix matches the story ID `US-XX`.
+- Sprint IDs and story definition IDs (`US-XX`) are strictly increasing from historical maxima, with no resets or duplicate definitions.
+- For each story, task definition IDs use matching prefix `TASK-XX.*` where `XX` equals story ID `US-XX`.
 - For each story, task suffix numbering starts at `.1` and increments without duplicates.
 - Story order is dependency-correct and sprint allocation is capacity-realistic.
 - Every sprint has clear, testable outcomes.
