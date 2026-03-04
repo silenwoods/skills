@@ -77,7 +77,14 @@ opus: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔
 codex: 专家补充了一个参考文档，reference/testcase-discuss.md。请仔细阅读文档，对比当前版本的writing-test-cases skill, 如果有什么值得借鉴的地方， 有值得补充的字段专家已经过个要求，进行了完善和提交。可以从git log中查看修改。如果还有需要完善的地方，请完善writing-test-cases skill。同时不要偏离这个要求：写sprint的test case时，sprint中的User story，如果是只是针对一个user story的test case,那么应该放到TC-USxx.md单独文件中。如果是跨user story的，sprint 范围内的测试用例，才放到TC-sprint-xx.md中。
 
 ## 20
-codex: 现在的writing-agile-plan skill，当项目已经有一些sprint，进行新增功能时，写sprint会重新开始编号。请增加约束，如果已经有了以前的sprint，那么新的sprint应该和以前的sprint放在一个目录，编号继续增  加，而不是重新开始编号。sprint中的user story，TASK的编号，都要延续之前的编号，不能重新开始编号。修改 writing-agile-plan skill, 增加这个约束。
+我计划彻底改写现在的writing-test-case skill。摒弃现在的思路，使用全新的思路。新思路的指导文件，放在writing-test-cases/references/test-case-arrange.md 文件中。
+测试用例的模板，采用writing-test-cases/assets/templates/test-case-template.md。测试用途的组织和形式，都按照writing-test-cases/references/test-case-arrange.md的指导。同时改造EXEC-sprint-template.md，使得这个是面对功能模块，而不是面对sprint。
+请按这个要求，彻底改写writing-test-case skill。
 
 ## 21
+codex: 现在的writing-agile-plan skill，当项目已经有一些sprint，进行新增功能时，写sprint会重新开始编号。请增加约束，如果已经有了以前的sprint，那么新的sprint应该和以前的sprint放在一个目录，编号继续增  加，而不是重新开始编号。sprint中的user story，TASK的编号，都要延续之前的编号，不能重新开始编号。修改 writing-agile-plan skill, 增加这个约束。
+
+## 22
 codex: 当前工作目录下skills/writing-agile-plan skill，专家进行了修改，修改原因是：当项目已经有一些sprint，进行新增功能时，写sprint会重新开始编号。现在专家增加了约束，如果已经有了以前的sprint，那么新的sprint应该和以前的sprint放在一个目录，编号继续增加，而不是重新开始编号。sprint中的user story，TASK的编号，都要延续之前的编号，不能重新开始编号。可以从git log中看到做了哪些修改。请对这些修改进行review，检查有没有什么遗漏，不严谨，不合理，错误的地方，如果有，请进行完善。完成后，进行git commit提交。
+
+
