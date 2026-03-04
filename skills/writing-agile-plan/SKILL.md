@@ -42,13 +42,17 @@ When writing user stories, always read the primary template first.
 - If previous sprints already exist for the same initiative, new sprint files MUST be added in that same initiative directory.
 - Sprint numbering MUST continue from the current maximum sprint number. Never restart from `sprint-01.md`.
 - User story numbering MUST continue from the current maximum `US-XX` across existing sprint files. Never restart from `US-01`.
-- Task numbering MUST continue from the current maximum `TASK-XX.Y` prefix (`XX`) across existing sprint files.
-- For each new story, task prefix `TASK-XX.*` should use the same `XX` as that story's `US-XX`.
+- Task prefix numbering MUST continue from the current maximum `TASK-XX.Y` prefix (`XX`) across existing sprint files.
+- For each new story, task IDs MUST use the same prefix as the story ID and start from `.1` (for example `US-08` -> `TASK-08.1`, `TASK-08.2`).
+- Historical baseline MUST be internally consistent before appending:
+  - No duplicated sprint IDs, `US-XX`, or `TASK-XX.Y` IDs.
+  - Existing `TASK-XX.*` prefixes match their owning `US-XX`.
 
 No exceptions:
 - Do not create a new date directory for an existing initiative just to restart numbering.
 - Do not reset sprint, US, or TASK IDs in follow-up planning rounds.
 - Do not reuse historical IDs unless the previous file was explicitly removed and renumbering was requested.
+- Do not silently renumber historical files to "make it fit"; report inconsistency and ask for explicit migration direction.
 
 ## Planning Fidelity by Level
 
@@ -66,11 +70,16 @@ No exceptions:
 
 1. Discover continuity baseline
 - Determine the initiative plan directory under `docs/agile-plans/`.
-- If the initiative already has sprint files, reuse that directory.
+- Locate candidate directories for the same initiative first; if one already has sprint files, reuse that directory.
+- If multiple candidate directories have sprint files, do not guess. Ask which directory is authoritative before continuing.
 - Parse existing files to find:
   - Highest sprint number from `sprint-XX.md`
   - Highest user story number from `US-XX`
   - Highest task prefix from `TASK-XX.Y`
+- Validate baseline consistency:
+  - No duplicate sprint IDs, `US-XX`, `TASK-XX.Y`
+  - Existing task prefix `TASK-XX.*` matches owning `US-XX`
+- If baseline is inconsistent, stop and report concrete conflicts instead of generating new IDs.
 - Set next IDs from those maxima (`+1`).
 - Only when no prior sprint files exist, initialize from `sprint-01`, `US-01`, and `TASK-01.*`.
 
@@ -141,6 +150,7 @@ Reference implementation:
 - Every user story follows `resources/user-story-template.md` exactly.
 - Sprint IDs, `US-XX`, and `TASK-XX.*` are strictly increasing from historical maxima, with no resets or duplicates.
 - For each story, `TASK-XX.*` prefix matches the story ID `US-XX`.
+- For each story, task suffix numbering starts at `.1` and increments without duplicates.
 - Story order is dependency-correct and sprint allocation is capacity-realistic.
 - Every sprint has clear, testable outcomes.
 - Every task has exact files, verification commands, and expected results, or is explicitly a Spike task for path discovery.
@@ -151,5 +161,6 @@ After generating sprint files, report:
 - Number of sprints
 - Story count per sprint
 - ID baseline used (starting sprint number, starting `US-XX`, starting `TASK-XX.*` prefix)
+- Reused initiative directory path (or explicit new directory rationale if no prior sprints existed)
 - Major dependencies and risks
 - Recommended kickoff focus for the first newly planned sprint
