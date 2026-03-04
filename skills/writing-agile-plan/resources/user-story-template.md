@@ -6,7 +6,7 @@
   - `TDD` 与 `风险` 为可选字段：
     - 未填写 `TDD` 视为 `auto`
     - 未填写 `风险` 视为 `medium`
-!-->
+-->
 
 ---
 
@@ -33,7 +33,7 @@
   - `TASK-XX.Y` 中的 `XX` 必须与所属 story 的 `US-XX` 保持一致。
   - 同一 story 内 `TASK-XX.Y` 的 `Y` 从 `1` 开始递增，禁止重复。
   - `TASK` 编号也必须延续历史前缀，禁止在新增 sprint 中回到 `TASK-01.*`。
-!-->
+-->
 
 ### [ ] US-XX 标题（简洁明确，面向价值）
 
@@ -56,7 +56,7 @@
   - 兼容：例如 向后兼容旧接口
   - 可观测性：例如 metrics/log/tracing 必须补齐
 
-<!-- 验收标准采用 BDD (Behavior-Driven Development) 模式编写，建议写 1~5 条验收标准，可根据实际情况调整数量。每条尽量“可验证、可测试”。 !-->
+<!-- 验收标准采用 BDD (Behavior-Driven Development) 模式编写，建议写 1~5 条验收标准，可根据实际情况调整数量。每条尽量“可验证、可测试”。 -->
 
 - 验收标准（Given / When / Then）
   - Scenario: 验收标准说明一
@@ -93,7 +93,7 @@
 >   - 风险: high|medium|low（默认 medium）
 >     - high：偏向采用 TDD
 >     - low：偏向常规任务流
-!-->
+-->
 
 - [ ] TASK-XX.1 子任务描述（可交付、可验证）
   - 估算：<Xh>
@@ -145,7 +145,7 @@
 
 ---
 
-<!-- story 完成时必须满足的统一标准（适合团队固化）!-->
+<!-- story 完成时必须满足的统一标准（适合团队固化） -->
 
 - Definition of Done（Story 级 DoD，可选但推荐）
   - [ ] 所有 TASK 标记为 [x]
@@ -157,7 +157,7 @@
 
 ## Appendix: Acceptance Evidence（可选，推荐在完成时补齐）
 
-<!-- 完成 US 时可在这里补充“验收标准 → 证据”的映射，便于评审。!-->
+<!-- 完成 US 时可在这里补充“验收标准 → 证据”的映射，便于评审。 -->
 
 - AC1（Given/When/Then 简述）：
   - Evidence：<test name / command / output>

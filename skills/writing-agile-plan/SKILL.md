@@ -80,7 +80,8 @@ No exceptions:
   - No duplicate sprint IDs, `US-XX`, `TASK-XX.Y`
   - Every `TASK-XX.*` prefix matches its owning `US-XX`
 - If baseline is inconsistent, stop and report concrete conflicts instead of generating new IDs.
-- Set next IDs from those maxima (`+1`).
+- Set next sprint ID and next story ID from those maxima (`+1`).
+- Derive each new task prefix directly from its story ID (`US-XX` -> `TASK-XX.*`), with suffix starting at `.1`.
 - Only when no prior sprint files exist, initialize from `sprint-01`, `US-01`, and `TASK-01.*`.
 
 2. Clarify scope
