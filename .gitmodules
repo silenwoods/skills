@@ -1,0 +1,3 @@
+[submodule "reference/superpowers"]
+	path = reference/superpowers
+	url = https://github.com/obra/superpowers.git
