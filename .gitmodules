@@ -4,3 +4,6 @@
 [submodule "reference/gstack"]
 	path = reference/gstack
 	url = https://github.com/garrytan/gstack.git
+[submodule "reference/mattpocock"]
+	path = reference/mattpocock
+	url = https://github.com/mattpocock/skills.git
