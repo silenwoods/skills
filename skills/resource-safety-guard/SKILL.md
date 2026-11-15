@@ -29,7 +29,7 @@ High-resource commands include, but are not limited to:
 Determine whether it is low, medium, or high resource.
 
 2. Precheck machine state.
-Check current load, CPU, memory, and whether other heavy processes are already running.
+Check current load, CPU, memory, and whether other heavy processes are already running. Judge memory by available memory and pressure; read swap as step 6 defines.
 
 3. Minimize scope first.
 Prefer package-level, file-level, or single-target commands before any full-repo command.
@@ -41,7 +41,12 @@ Do not overlap heavy operations.
 Use the narrowest command that can prove or disprove the hypothesis.
 
 6. Stop on stress.
-If the machine starts swapping, becomes slow, or process counts spike unexpectedly, stop and reassess.
+Stop the command you started and reassess when any of these holds:
+- sustained swapping: two consecutive 5-second samples each show at least 1 MiB/s swapped out, or each at least 1 MiB/s swapped in (`pswpout` / `pswpin` deltas in `/proc/vmstat`; 1 MiB = 256 pages of 4 KiB);
+- the machine becomes slow;
+- process counts spike unexpectedly.
+
+Swap occupancy and isolated swap-out are history, not stress: pages evicted during an earlier peak stay in swap until their process touches them, and a heavy job's first file reads evict a few more pages even with tens of GiB available. A full swap device or a burst of a few pages, with available memory ample and memory pressure (`/proc/pressure/memory`) at zero, lets the command continue.
 
 ## Command Policy
 
