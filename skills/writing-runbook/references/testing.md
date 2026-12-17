@@ -22,6 +22,7 @@ Paste lines and structure:
 - Every operator code block is exactly one command followed by `echo $?`.
 - Every console command in the manual equals the console's own paste-line function for its mode, and rehearsal-only commands appear only in rehearsal sections.
 - Step headings A0–An and B0–Bn equal the console headings, and each block runs its own step's command.
+- Each [run sequence](manual-structure.md#run-sequence) lists its paste commands in execution order, which the test pins as a list. No step in it points elsewhere for a paste line.
 - Links, anchors and repository paths resolve; tables are well formed.
 
 Secrets:

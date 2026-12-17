@@ -9,9 +9,9 @@
 ## Overview (one page)         scope; one entry; step table; order and dates; rules that decide success
 ## Scope and rules             exit codes; output shape; common code tables
 ## Secret inputs  ·  Preconditions  ·  Environment (dependencies, clock, logs, tmux)  ·  Field fixes
-## Rehearsal (A0–An)           step blocks; rehearsal-only sections; acceptance checklist; not-covered list
-## Traffic round (optional)
-## Production (B0–Bn)          step blocks; external-actor checklists
+## Rehearsal (A0–An)           run sequence of step blocks; rehearsal-only sections; acceptance checklist; not-covered list
+## Traffic round (optional)    its own run sequence, top to bottom; reference after the steps
+## Production (B0–Bn)          run sequence of step blocks; external-actor checklists
 ## Interruption and recovery
 ## Files and evidence  ·  Handover  ·  Risks and known limits  ·  What has run, what has never run
 ## Developer self-check        labelled "not operator steps"
@@ -59,6 +59,22 @@ Success: `[success] Upgrade executed, verified and unpaused.` Next: B7 `archive`
 | `VERIFY_FAILED` | 3 | Upgrade on chain, a check differs; still paused | Hand the `Full log:` path to a developer. If they choose rollback, the next paste line is `recover rollback` ([Rollback](#rollback)) |
 | `ORDER`, `RUN_BUSY`, `LONG_WAIT`, … | | Shared by phase commands | See [Phase codes](#phase-codes) |
 ````
+
+<a id="run-sequence"></a>
+## Run sequence
+
+The operator executes the manual literally, from the console's printed next line. Anything a run needs that is not on that path gets lost. Example: a traffic round wrote "repeat A0–A5, then T1 `traffic start`". A5's console line pointed to `upgrade`, so the traffic start was skipped, and the round had to be redone.
+
+- **One section per run.** The main rehearsal, each variant round (traffic, drill, redo) and production are each one numbered list in execution order. The operator never leaves the section on the success path.
+- **Each step is complete in place:**
+  - its paste line;
+  - where and when to run it (pane, trigger line);
+  - its success text verbatim.
+  Only failure handling may link out to the code table.
+- **Write shared steps out again** rather than "repeat A0–A5". The order test, not a cross-reference, keeps the copies in step.
+- **Mark where the console's next line differs** from the sequence, for example a variant that inserts a step. Put a bold callout on that step, and a one-line callout on the main-flow step whose next line it overrides. Better: the console knows the variant and prints the variant's next paste line.
+- **Remove dropped steps** from the sequence. Record each dropped step in the not-covered list with its date and the decision.
+- **Reference goes after the step list**, never between steps. This covers traffic kinds, protection rules, record fields and keep/teardown facts.
 
 ## Code tables
 

@@ -26,6 +26,7 @@ Deliver three things that change together: the console (one entry, two modes), t
 | **field fix** | A change to tooling, scripts or the manual made between commands during a live run. |
 | **parity** | The rehearsal runs the production path: same entry, steps, texts and real signing path; only the mode word differs. |
 | **not-covered list** | The paths a rehearsal did not exercise, written down so a pass is never counted as coverage it lacked. |
+| **run sequence** | One section per run (main rehearsal, each variant round, production) that the operator executes top to bottom: every paste line and success text in place, in execution order. |
 
 ## Workflow
 
@@ -44,7 +45,7 @@ Read each step's reference before designing it.
    *Done when* the two modes' paste lines differ only in the mode word, every rehearsal-only convenience is labelled and refused in production, each mode guard is a proof rather than an inference, and real keys sign on the rehearsal behind nonce isolation.
 
 5. **Write the manual.** Read [references/manual-structure.md](references/manual-structure.md).
-   *Done when* every step block has its paste line, what it does, its success text verbatim and its code table, and the front matter states validation status honestly.
+   *Done when* every step block has its paste line, what it does, its success text verbatim and its code table; every run the operator performs is one [run sequence](references/manual-structure.md#run-sequence); and the front matter states validation status honestly.
 
 6. **Write the docs↔code tests.** Read [references/testing.md](references/testing.md).
    *Done when* changing any quoted text, code, heading or paste line on either side makes a test fail, and the tests run with the normal test command. [Design only](references/manual-structure.md#design-only): every test is listed by name as to be written.
@@ -73,6 +74,7 @@ Read each step's reference before designing it.
 | Rehearsal and production pinned to one bundle or commit | Pin the bytecode digest and sealed material; record the code state |
 | Rehearsal refuses real keys and impersonates every role | Real keys with nonce isolation; impersonate throwaway actors only |
 | Developer hands the operator an ad-hoc command | Write it into the manual first |
+| A variant round written as "repeat A0–A5, then T1", or as sections that jump around; the console's next line skips the inserted step | One [run sequence](references/manual-structure.md#run-sequence) per run, with the order pinned by a test |
 | Abandon blocked by the failure it escapes; a finished run needing chain reads; a foreign execution wedging every command | The dead-end review |
 | Fixed deadline after a point of no return | Deadline from a conservative now; re-plan the remaining rows |
 | Silent long steps, no log path | Heartbeat, `Full log:` on every command |
